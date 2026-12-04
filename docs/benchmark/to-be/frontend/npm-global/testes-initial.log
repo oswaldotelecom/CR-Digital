@@ -1,0 +1,27 @@
+
+> cr-digital-frontend@1.0.0 test
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+node:internal/fs/promises:1571
+  return await PromisePrototypeThen(
+         ^
+
+Error: ENOSPC: no space left on device, mkdir '/workspace/CR-Digital/frontend/test-results'
+    at Object.mkdir (node:internal/fs/promises:1571:10)
+    at WorkerHost.start (/workspace/CR-Digital/frontend/node_modules/playwright/lib/runner/index.js:5756:5)
+    at Dispatcher._runJobInWorker (/workspace/CR-Digital/frontend/node_modules/playwright/lib/runner/index.js:5884:20) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'mkdir',
+  path: '/workspace/CR-Digital/frontend/test-results'
+}
+
+Node.js v24.22.3
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

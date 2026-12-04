@@ -1,0 +1,10 @@
+{
+  "version": "11.21.3",
+  "engines": {
+    "node": "^20.17.0 || >=22.9.0"
+  },
+  "dependencies.tar": "^7.5.22",
+  "dependencies.pacote": "^21.5.2",
+  "dependencies.minimatch": "^10.2.5",
+  "dependencies.glob": "^13.0.6"
+}

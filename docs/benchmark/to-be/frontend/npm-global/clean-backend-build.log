@@ -1,0 +1,80 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 955B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 740B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/cr-digital/aspnet:10.0.15
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/cr-digital/dotnet-sdk:10.0.404
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 74B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/cr-digital/dotnet-sdk:10.0.404
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/cr-digital/aspnet:10.0.15
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [stage-1 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [internal] load build context
+#10 transferring context: 404B done
+#10 DONE 0.0s
+
+#11 [build 3/6] COPY CrDigital.Api/CrDigital.Api.csproj CrDigital.Api/
+#11 DONE 5.7s
+
+#12 [build 4/6] RUN --mount=type=secret,id=proxy_ca,required=false     if [ -f /run/secrets/proxy_ca ]; then export SSL_CERT_FILE=/run/secrets/proxy_ca; fi;     dotnet restore CrDigital.Api/CrDigital.Api.csproj
+#12 7.146
+#12 7.149 Welcome to .NET 10.0!
+#12 7.149 ---------------------
+#12 7.149 SDK Version: 10.0.404
+#12 7.395
+#12 7.395 ----------------
+#12 7.395 Installed an ASP.NET Core HTTPS development certificate.
+#12 7.395 To trust the certificate, run 'dotnet dev-certs https --trust'
+#12 7.395 Learn about HTTPS: https://aka.ms/dotnet-https
+#12 7.395
+#12 7.395 ----------------
+#12 7.395 Write your first app: https://aka.ms/dotnet-hello-world
+#12 7.395 Find out what's new: https://aka.ms/dotnet-whats-new
+#12 7.395 Explore documentation: https://aka.ms/dotnet-docs
+#12 7.395 Report issues and find source on GitHub: https://github.com/dotnet/core
+#12 7.395 Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+#12 7.395 --------------------------------------------------------------------------------------
+#12 8.182   Determining projects to restore...
+#12 10.92   Restored /src/CrDigital.Api/CrDigital.Api.csproj (in 2.27 sec).
+#12 DONE 11.1s
+
+#13 [build 5/6] COPY CrDigital.Api/ CrDigital.Api/
+#13 DONE 5.0s
+
+#14 [build 6/6] RUN dotnet publish CrDigital.Api/CrDigital.Api.csproj -c Release --no-restore -o /app
+#14 10.61   CrDigital.Api -> /src/CrDigital.Api/bin/Release/net10.0/CrDigital.Api.dll
+#14 10.69   CrDigital.Api -> /app/
+#14 DONE 10.8s
+
+#15 [stage-1 3/3] COPY --from=build /app .
+#15 DONE 4.5s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.6s done
+#16 writing image sha256:277a4f9769012d0010c497973c8e1e2e077a1ceed2414d3ef43ea067934fd6a8 done
+#16 naming to docker.io/library/npm-global-backend-backend done
+#16 DONE 0.6s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.1s
+ npm-global-backend-backend  Built

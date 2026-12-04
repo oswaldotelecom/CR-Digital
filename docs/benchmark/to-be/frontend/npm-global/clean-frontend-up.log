@@ -1,0 +1,7 @@
+ Container npm-global-frontend-frontend-1  Creating
+ Container npm-global-frontend-frontend-1  Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/a1eb9726f9a4ee6b9ddf32d2f2a959d8d0e4698ecf8c44bd8df5de2efd620657-init/usr/local/lib: no space left on device
+Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/a1eb9726f9a4ee6b9ddf32d2f2a959d8d0e4698ecf8c44bd8df5de2efd620657-init/usr/local/lib: no space left on device
+ Container npm-global-frontend-frontend-1  Creating
+ Container npm-global-frontend-frontend-1  Created
+ Container npm-global-frontend-frontend-1  Starting
+ Container npm-global-frontend-frontend-1  Started
