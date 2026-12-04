@@ -1,0 +1,2 @@
+# CSVs da massa original: checkout em LF em todos os sistemas.
+/sql/dados/*.csv text eol=lf

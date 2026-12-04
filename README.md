@@ -24,20 +24,17 @@ O sistema simula rituais de governança operacional de plantas industriais, cobr
 ## 2. Como Executar o Ambiente
 
 ### Pré-requisitos
-- Docker e Docker Compose instalados e em execução.
+- Docker e Docker Compose v2 instalados e em execução (suporte a `up --wait`).
 - Node.js (versão 20 ou superior).
 - .NET 8 SDK para compilar e executar a aplicação de referência existente em `legado/`.
 
 ### Inicialização e Carga (Linux / macOS / WSL)
 
 ```bash
-# 1. Gerar os dados sintéticos (caso deseje regenerar a massa de dados)
-node scripts/gerar-dados.js
-
-# 2. Subir o banco de dados e carregar os dados
+# 1. Subir o banco e carregar os CSVs versionados, sem regenerar a massa
 PGR_DB_PORT=55432 ./scripts/carga.sh
 
-# 3. Compilar e iniciar a aplicação de referência .NET 8 (porta padrão: 3300)
+# 2. Compilar e iniciar a aplicação de referência .NET 8 (porta padrão: 3300)
 dotnet build legado/Legado.csproj
 PORT=3300 dotnet run --project legado
 ```
@@ -45,18 +42,41 @@ PORT=3300 dotnet run --project legado
 ### Inicialização e Carga (Windows PowerShell)
 
 ```powershell
-# 1. Gerar os dados sintéticos
-node .\scripts\gerar-dados.js
-
-# 2. Configurar a porta e executar a carga
+# 1. Configurar a porta e carregar os CSVs versionados, sem regenerar a massa
 $env:PGR_DB_PORT = "55432"
 .\scripts\carga.ps1
 
-# 3. Compilar e iniciar a aplicação de referência .NET 8
+# 2. Compilar e iniciar a aplicação de referência .NET 8
 $env:PORT = "3300"
 dotnet build .\legado\Legado.csproj
 dotnet run --project .\legado
 ```
+
+### Solução de problemas no Windows — CSVs CRLF
+
+Na homologação Windows, a importação dos CSVs apresentou falha associada a terminações CRLF. A conversão para LF resolveu o problema. A causa provável é a mistura de terminações CRLF dos CSVs (por exemplo, após checkout com `core.autocrlf=true`) e LF dos comandos SQL e do terminador `\.` no fluxo `COPY FROM STDIN` do psql.
+
+O arquivo `.gitattributes` fixa `sql/dados/*.csv` como texto LF, mesmo com conversão automática do Git. O inicializador também normaliza CRLF em memória como defesa para cópias anteriores, sem reescrever os arquivos.
+
+Em uma cópia local antiga, após atualizar a branch contendo a correção:
+
+```powershell
+# Confira primeiro que não existem mudanças de dados locais a preservar.
+git status --short -- sql/dados
+git ls-files --eol -- sql/dados
+```
+
+Se o checkout ainda mostrar `w/crlf` ou `w/mixed`, e você tiver confirmado que não existem alterações locais de conteúdo, normalize apenas os terminadores com Node.js (não use o gerador):
+
+```powershell
+node -e "const fs=require('node:fs');const p='sql/dados/';for(const f of fs.readdirSync(p).filter(x=>x.endsWith('.csv'))){const s=fs.readFileSync(p+f,'utf8');const n=s.replace(/\r\n/g,'\n');if(n!==s)fs.writeFileSync(p+f,n,'utf8')}"
+git ls-files --eol -- sql/dados
+git diff --exit-code -- sql/dados
+.\scripts\carga.ps1
+docker compose ps
+```
+
+O esperado é `i/lf`, `w/lf`, `attr/text eol=lf`, nenhuma alteração de conteúdo no Git e a mensagem `OK: 14 tabelas, 424425 registros, oito indices aprovados`. A carga é reaplicável; não execute `TRUNCATE`, `docker compose down -v` ou `gerar-dados.js` para corrigir a falha. Em qualquer divergência de conteúdo, preserve os arquivos e consulte o Tech Lead. Veja também [validação do PostgreSQL](docs/integracao/database/README.md).
 
 ---
 

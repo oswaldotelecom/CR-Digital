@@ -54,7 +54,9 @@ function bootstrapSQL(empty) {
  if (empty) {
   sql.push('\\echo Inicializando esquema e CSVs versionados',schema);
   for (const [table,cols] of specs) {
-   const csv=read('sql/dados/'+table+'.csv');
+   // COPY via stdin combina SQL e CSV; evite terminadores mistos em checkouts antigos.
+   // Normaliza somente CRLF em memória, sem reescrever os arquivos de origem.
+   const csv=read('sql/dados/'+table+'.csv').replace(/\r\n/g, '\n');
    sql.push('COPY public.'+table+'('+cols+") FROM STDIN WITH (FORMAT csv, HEADER true, NULL '');",csv.replace(/\r?\n$/, ''),'\\.');
   }
  } else sql.push('\\echo Banco existente: preservando dados, sem COPY');
