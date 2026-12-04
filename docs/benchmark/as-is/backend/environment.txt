@@ -1,0 +1,32 @@
+2026-12-04T06:02:45Z
+6a617ef11ca85ce3202e519338b6000863130699
+serjao/issue-2-as-is
+6a617ef11ca85ce3202e519338b6000863130699	refs/heads/develop
+42540047c640d51b40fd97557a9b8c01249ab1ec	refs/tags/baseline-legado
+Linux 6.18.64 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Thread(s) per core:                      1
+Core(s) per socket:                      5
+5
+400000 100000
+34359738368
+               total        used        free      shared  buff/cache   available
+Mem:            33Gi       1.0Gi        32Gi        61Mi       383Mi        32Gi
+Swap:             0B          0B          0B
+v24.22.3
+Python 3.12.14
+8.0.428 [/workspace/.cr-digital-tools/dotnet/sdk]
+10.0.404 [/workspace/.cr-digital-tools/dotnet/sdk]
+Microsoft.AspNetCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+29.9.2
+Docker Compose version v2.40.3
+image=postgres:16-alpine image_id=sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635 memory_limit=0 nano_cpus=0
+PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+128MB
+100
+4MB
