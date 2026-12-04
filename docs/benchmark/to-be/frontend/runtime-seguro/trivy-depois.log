@@ -1,0 +1,5 @@
+2026-12-04T08:54:28Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T08:54:28Z	INFO	Detected OS	family="alpine" version="3.25.0"
+2026-12-04T08:54:28Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-04T08:54:28Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=16
+2026-12-04T08:54:28Z	INFO	Number of language-specific files	num=0

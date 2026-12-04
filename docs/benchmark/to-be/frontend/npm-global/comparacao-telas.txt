@@ -1,0 +1,15 @@
+dashboard: idêntico
+07f2c8be77c1509230b24dbdde560150f762ca2460130bbce9af26c8f7d493c6  docs/benchmark/to-be/frontend/angular-seguro/telas/dashboard.png
+07f2c8be77c1509230b24dbdde560150f762ca2460130bbce9af26c8f7d493c6  docs/benchmark/to-be/frontend/npm-global/telas/dashboard.png
+reunioes: idêntico
+dafc3da2a3f75a4589cdd9f146569870d02ff99f027c826733314e8e14b6c254  docs/benchmark/to-be/frontend/angular-seguro/telas/reunioes.png
+dafc3da2a3f75a4589cdd9f146569870d02ff99f027c826733314e8e14b6c254  docs/benchmark/to-be/frontend/npm-global/telas/reunioes.png
+resumo: idêntico
+c58d71c7429b5c5c86d055603c742fb4903ad0df72eca80442782def132f3527  docs/benchmark/to-be/frontend/angular-seguro/telas/resumo.png
+c58d71c7429b5c5c86d055603c742fb4903ad0df72eca80442782def132f3527  docs/benchmark/to-be/frontend/npm-global/telas/resumo.png
+piaps: idêntico
+bd7c73a5b471efd71a958f2e9983ccbc06e9e08c0d0e9346192d40b10f43c9c7  docs/benchmark/to-be/frontend/angular-seguro/telas/piaps.png
+bd7c73a5b471efd71a958f2e9983ccbc06e9e08c0d0e9346192d40b10f43c9c7  docs/benchmark/to-be/frontend/npm-global/telas/piaps.png
+escalonamentos: idêntico
+abc905c94f1e0c528771da97d5afff75d85837d5e15d6e5b6bd2f6e1b5f0fc07  docs/benchmark/to-be/frontend/angular-seguro/telas/escalonamentos.png
+abc905c94f1e0c528771da97d5afff75d85837d5e15d6e5b6bd2f6e1b5f0fc07  docs/benchmark/to-be/frontend/npm-global/telas/escalonamentos.png

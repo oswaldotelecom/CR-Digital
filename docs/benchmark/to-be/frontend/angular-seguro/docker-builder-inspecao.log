@@ -1,0 +1,41 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.08kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine3.24
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/node:22-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.03kB done
+#5 DONE 0.0s
+
+#6 [build 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [build 3/6] COPY package*.json ./
+#7 CACHED
+
+#8 [build 4/6] RUN --mount=type=secret,id=proxy_ca,required=false if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm ci --strict-ssl=true
+#8 CACHED
+
+#9 [build 5/6] COPY . .
+#9 CACHED
+
+#10 [build 6/6] RUN npm run build
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.4s done
+#11 writing image sha256:51bd499cf31c64e13d4ef61fe0951d727d27d8f38c88ee03f465a550a695ba86 done
+#11 naming to docker.io/library/cr-digital-angular-seguro-builder done
+#11 DONE 2.5s

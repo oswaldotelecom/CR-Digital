@@ -1,0 +1,44 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 309B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25-bookworm
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [build 1/4] FROM docker.io/library/golang:1.25-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 940B done
+#5 DONE 0.0s
+
+#6 [build 2/4] WORKDIR /src
+#6 CACHED
+
+#7 [build 3/4] COPY go.mod main.go ./
+#7 DONE 5.5s
+
+#8 [build 4/4] RUN --mount=type=secret,id=ca,required=true SSL_CERT_FILE=/run/secrets/ca go mod tidy && CGO_ENABLED=0 go build -o /inspect .
+#8 5.171 go: downloading go.etcd.io/bbolt v1.4.3
+#8 5.996 go: downloading github.com/stretchr/testify v1.10.0
+#8 5.996 go: downloading golang.org/x/sys v0.29.0
+#8 5.999 go: downloading golang.org/x/sync v0.10.0
+#8 6.366 go: downloading github.com/davecgh/go-spew v1.1.1
+#8 6.366 go: downloading github.com/pmezard/go-difflib v1.0.0
+#8 6.371 go: downloading gopkg.in/yaml.v3 v3.0.1
+#8 DONE 15.8s
+
+#9 [stage-1 1/1] COPY --from=build /inspect /inspect
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 writing image sha256:aea830a9ebddbbd8d5dcdddb14983520737cd657495aae3490997f25460d8ca7 done
+#10 naming to docker.io/library/cr-trivy-db-origins-inspector done
+#10 DONE 0.0s

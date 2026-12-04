@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from './api';
 import { Envelope,Meeting } from './models';
 import { Badge,Resource,State,levels } from './shared';
-@Component({standalone:true,imports:[RouterLink,Badge,State],template:`
+@Component({standalone:true,imports:[RouterLink,Badge,State],changeDetection: ChangeDetectionStrategy.Eager,
+template:`
 <div class="page-head"><div><div class="eyebrow">RITUAIS DE GOVERNANÇA</div><h1>Reuniões de rotina</h1><p>Consulte os encontros operacionais e suas atas por unidade e nível.</p></div><span class="tag">N1 — N5</span></div>
 <form class="filters" (submit)="$event.preventDefault();load(p.value,n.value,t.value)"><label>Planta (ID)<input #p type="number" min="1" placeholder="Todas"></label><label>Nível<select #n><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><label>Turno<select #t><option value="">Todos</option><option value="A">A · Manhã</option><option value="B">B · Tarde</option><option value="C">C · Noite</option></select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
 <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">

@@ -1,0 +1,63 @@
+
+> cr-digital-frontend@1.0.0 test
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+(node:47781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/frontend.spec.ts:8:2 › integração real: Visão operacional (1.8s)
+  ✓   2 tests/frontend.spec.ts:8:2 › integração real: Reuniões de rotina (646ms)
+  ✓   3 tests/frontend.spec.ts:8:2 › integração real: Resumo da reunião #1 (876ms)
+  ✓   4 tests/frontend.spec.ts:8:2 › integração real: PIAPS (1.1s)
+  ✓   5 tests/frontend.spec.ts:8:2 › integração real: Escalonamentos (741ms)
+  ✓   6 tests/frontend.spec.ts:23:1 › navegação, filtros, estados e tratamento de falha (2.1s)
+  ✓   7 tests/frontend.spec.ts:33:1 › serviço HTTP transmite filtros e consulta somente GET (952ms)
+  ✓   8 tests/frontend.spec.ts:39:1 › viewport móvel e navegação (1.1s)
+  ✓   9 tests/frontend.spec.ts:44:1 › filtros de reunião e escalonamento, abas e 404 (1.8s)
+  ✘  10 tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato (30.4s)
+(node:48956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 tests/integration-docker.spec.ts:17:1 › status e detalhes de PIAPS preservam consulta e histórico (1.1s)
+
+
+  1) tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato ─────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+      10 |  await expect(page.getByRole('heading',{name:'Medições detalhadas'})).toBeVisible();
+      11 |  await expect(page.locator('cr-badge .badge').filter({hasText:/VERDE|AMARELO|VERMELHO/}).first()).toBeVisible();
+    > 12 |  const req=page.waitForResponse(r=>r.url().includes('/api/dashboard/1?dias=20'));
+         |                 ^
+      13 |  await page.getByLabel('Snapshots',{exact:true}).selectOption('20');await page.getByRole('button',{name:'Consultar'}).click();
+      14 |  const response=await req;expect(response.status()).toBe(200);
+      15 |  await expect(page.locator('.kpi')).toHaveCount(4);
+        at /workspace/CR-Digital/frontend/tests/integration-docker.spec.ts:12:17
+
+    Error: locator.selectOption: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Snapshots', { exact: true })
+
+
+      11 |  await expect(page.locator('cr-badge .badge').filter({hasText:/VERDE|AMARELO|VERMELHO/}).first()).toBeVisible();
+      12 |  const req=page.waitForResponse(r=>r.url().includes('/api/dashboard/1?dias=20'));
+    > 13 |  await page.getByLabel('Snapshots',{exact:true}).selectOption('20');await page.getByRole('button',{name:'Consultar'}).click();
+         |                                                  ^
+      14 |  const response=await req;expect(response.status()).toBe(200);
+      15 |  await expect(page.locator('.kpi')).toHaveCount(4);
+      16 | });
+        at /workspace/CR-Digital/frontend/tests/integration-docker.spec.ts:13:50
+
+    Error Context: test-results/integration-docker-dashboa-14259-KPIs-e-gráficos-do-contrato/error-context.md
+
+  1 failed
+    tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato ──────
+  10 passed (46.9s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

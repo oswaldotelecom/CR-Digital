@@ -1,0 +1,14 @@
+UTC 2026-12-04T07:52:39Z
+34e1f728be5b490897e3f19d589feb1acf24d09e
+bc46f957355026d790ae9d9eba32cba5f1d4f8f6
+feat/issue-4-frontend-integracao
+v24.22.3
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+Docker Compose version v2.40.3
+Imports de develop:
+34e1f72 Merge pull request #13 from oswaldotelecom/serjao/integracao-docker
+25761cd Merge pull request #11 from oswaldotelecom/cleitinho/docker-integracao-db
+37accee docs(integracao): registra execução Docker com PostgreSQL otimizado e testes
+29.9.2

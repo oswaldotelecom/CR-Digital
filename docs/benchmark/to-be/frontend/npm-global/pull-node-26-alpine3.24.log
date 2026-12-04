@@ -1,0 +1,13 @@
+26-alpine3.24: Pulling from library/node
+881fc932939e: Already exists
+ae9428408b03: Pulling fs layer
+a40554055df0: Pulling fs layer
+a40554055df0: Verifying Checksum
+a40554055df0: Download complete
+ae9428408b03: Verifying Checksum
+ae9428408b03: Download complete
+ae9428408b03: Pull complete
+a40554055df0: Pull complete
+Digest: sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+Status: Downloaded newer image for node:26-alpine3.24
+docker.io/library/node:26-alpine3.24

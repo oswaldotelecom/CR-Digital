@@ -1,0 +1,8 @@
+22-alpine3.24: Pulling from library/node
+881fc932939e: Already exists
+87aaee1f6667: Already exists
+e868d1035e50: Already exists
+177fffbd7f51: Already exists
+Digest: sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Status: Downloaded newer image for node:22-alpine3.24
+docker.io/library/node:22-alpine3.24

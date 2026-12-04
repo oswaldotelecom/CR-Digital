@@ -1,0 +1,4 @@
+tar.c + pacote.extract: OK
+tar.extract por arquivo e stream (interfaces de node-gyp): OK
+tar 7.5.24
+status=0

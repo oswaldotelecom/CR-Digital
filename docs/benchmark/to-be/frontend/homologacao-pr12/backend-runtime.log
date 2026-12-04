@@ -1,0 +1,8 @@
+backend-1  | info: Microsoft.Hosting.Lifetime[14]
+backend-1  |       Now listening on: http://[::]:3300
+backend-1  | info: Microsoft.Hosting.Lifetime[0]
+backend-1  |       Application started. Press Ctrl+C to shut down.
+backend-1  | info: Microsoft.Hosting.Lifetime[0]
+backend-1  |       Hosting environment: Production
+backend-1  | info: Microsoft.Hosting.Lifetime[0]
+backend-1  |       Content root path: /app

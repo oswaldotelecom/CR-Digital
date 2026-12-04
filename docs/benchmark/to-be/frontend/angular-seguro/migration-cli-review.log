@@ -1,0 +1,26 @@
+Using package manager: npm
+Collecting installed dependencies...
+Found 12 dependencies.
+** Executing migrations of package '@angular/cli' **
+
+❯ Add 'istanbul-lib-instrument' to 'devDependencies' if Karma unit testing is used.
+  Migration completed (No changes made).
+
+❯ Add 'trustProxyHeaders' configuration to 'AngularNodeAppEngine' or 'AngularAppEngine'.
+  For more information see: https://angular.dev/best-practices/security#configuring-trusted-proxy-headers
+  Migration completed (No changes made).
+
+❯ Update the angular workspace configuration.
+  Migration completed (No changes made).
+
+** Optional migrations of package '@angular/cli' **
+
+This package has 3 optional migrations that can be executed.
+❯ Migrate projects using legacy Karma unit-test builder to the new unit-test builder with Vitest.
+  ng update @angular/cli --name migrate-karma-to-vitest
+
+❯ Migrate application projects to the new build system.
+  ng update @angular/cli --name use-application-builder
+
+❯ Migrate library projects from 'ng-packagr' to the new '@angular/build:library' builder.
+  ng update @angular/cli --name use-library-builder

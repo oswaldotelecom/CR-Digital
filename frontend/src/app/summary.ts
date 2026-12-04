@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute,RouterLink } from '@angular/router';
 import { Api } from './api';
 import { Summary } from './models';
 import { Badge,Records,Resource,State } from './shared';
-@Component({standalone:true,imports:[RouterLink,Badge,State,Records],template:`
+@Component({standalone:true,imports:[RouterLink,Badge,State,Records],changeDetection: ChangeDetectionStrategy.Eager,
+template:`
 <a class="back" routerLink="/reunioes">← Reuniões</a><div class="page-head"><div><div class="eyebrow">ATA DE ROTINA</div><h1>Resumo da reunião #{{id}}</h1><p>Histórico consolidado do ritual operacional.</p></div></div>
 <cr-state [loading]="r.loading()" [error]="r.error()" (retry)="r.retry()">
 @if(r.data();as d){<section class="panel summary-top"><div><span class="level">{{d.reuniao.nivel}}</span><h2>{{d.reuniao.planta?.nome || d.reuniao.planta_nome || d.reuniao.planta_id}}</h2><p>{{d.reuniao.data_reuniao}} · {{d.reuniao.dia_semana}}</p></div><cr-badge [label]="d.reuniao.status"/></section>

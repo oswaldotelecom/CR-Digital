@@ -1,0 +1,19 @@
+cr-digital-angular-seguro-frontend-1 cr-digital-angular-seguro-frontend Up 17 seconds 0.0.0.0:4203->4200/tcp, [::]:4203->4200/tcp
+frontend-frontend-1 frontend-frontend Up 12 minutes 0.0.0.0:4202->4200/tcp, [::]:4202->4200/tcp
+backend-backend-1 backend-backend Up 28 minutes (healthy) 0.0.0.0:3303->3300/tcp, [::]:3303->3300/tcp
+pgr-postgres postgres:16-alpine Up 30 minutes (healthy) 0.0.0.0:55432->5432/tcp, [::]:55432->5432/tcp
+pgr-postgres
+cr-digital-angular-seguro-frontend-1
+backend-backend-1
+frontend-frontend-1
+
+Node v22.23.5 API_TARGET http://backend:3300
+HTTP 200
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:21:59.6635338Z","consultasAcumuladas":474}
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+8
+Baseline preservado:
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:22:00.0179309Z","consultasAcumuladas":475}
+Candidato:
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:22:00.0524968Z","consultasAcumuladas":476}

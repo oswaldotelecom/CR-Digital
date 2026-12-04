@@ -1,0 +1,20 @@
+cr-digital-frontend@1.0.0 /workspace/CR-Digital/frontend
+└─┬ @angular/cli@20.3.43
+  └─┬ pacote@21.5.1
+    ├─┬ @npmcli/package-json@7.0.5
+    │ └─┬ glob@13.0.7
+    │   └── minimatch@10.2.6
+    ├─┬ @npmcli/run-script@10.0.4
+    │ └─┬ node-gyp@12.4.0
+    │   └── tar@7.5.24 deduped
+    ├─┬ cacache@20.0.4
+    │ └── glob@13.0.7 deduped
+    ├─┬ npm-packlist@10.0.4
+    │ └─┬ ignore-walk@8.0.0
+    │   └── minimatch@10.2.6 deduped
+    ├─┬ sigstore@4.1.1
+    │ └─┬ @sigstore/tuf@4.0.2
+    │   └─┬ tuf-js@4.1.0
+    │     └─┬ @tufjs/models@4.1.0
+    │       └── minimatch@10.2.6 deduped
+    └── tar@7.5.24

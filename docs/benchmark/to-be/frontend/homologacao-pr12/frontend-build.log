@@ -1,0 +1,92 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 527B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 260.30kB 0.0s done
+#5 DONE 0.0s
+
+#6 [build 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [build 3/6] COPY package*.json ./
+#7 DONE 1.7s
+
+#8 [build 4/6] RUN --mount=type=secret,id=proxy_ca,required=false if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm ci --strict-ssl=true
+#8 11.66
+#8 11.66 added 410 packages, and audited 411 packages in 11s
+#8 11.66
+#8 11.66 103 packages are looking for funding
+#8 11.66   run `npm fund` for details
+#8 11.67
+#8 11.67 11 vulnerabilities (10 moderate, 1 high)
+#8 11.67
+#8 11.67 To address issues that do not require attention, run:
+#8 11.67   npm audit fix
+#8 11.67
+#8 11.67 To address all issues (including breaking changes), run:
+#8 11.67   npm audit fix --force
+#8 11.67
+#8 11.67 Run `npm audit` for details.
+#8 11.68 npm notice
+#8 11.68 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#8 11.68 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 11.68 npm notice To update run: npm install -g npm@12.2.3
+#8 11.68 npm notice
+#8 DONE 11.7s
+
+#9 [build 5/6] COPY . .
+#9 DONE 2.6s
+
+#10 [build 6/6] RUN npm run build
+#10 3.331
+#10 3.331 > cr-digital-frontend@1.0.0 build
+#10 3.331 > ng build
+#10 3.331
+#10 4.334 ❯ Building...
+#10 12.74 ✔ Building...
+#10 12.74 Initial chunk files | Names         |  Raw size | Estimated transfer size
+#10 12.74 chunk-OJBCO7LC.js   | -             | 169.99 kB |                50.03 kB
+#10 12.74 chunk-RRKIKICC.js   | -             |  85.08 kB |                21.68 kB
+#10 12.74 styles-Y5QEEWSF.css | styles        |   7.42 kB |                 2.05 kB
+#10 12.74 main-NQU45522.js    | main          |   3.16 kB |                 1.37 kB
+#10 12.74
+#10 12.74                     | Initial total | 265.65 kB |                75.13 kB
+#10 12.74
+#10 12.74 Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+#10 12.74 chunk-RBGCYOHQ.js   | dashboard     |   5.92 kB |                 2.38 kB
+#10 12.74 chunk-BMSZPKXH.js   | piaps         |   4.25 kB |                 1.80 kB
+#10 12.74 chunk-V2DDNFXI.js   | meetings      |   3.91 kB |                 1.70 kB
+#10 12.74 chunk-LGVFQ5O3.js   | summary       |   3.74 kB |                 1.48 kB
+#10 12.74 chunk-75GSCPDM.js   | escalations   |   3.64 kB |                 1.55 kB
+#10 12.74 chunk-G32SA5IE.js   | -             |   3.45 kB |                 1.44 kB
+#10 12.74
+#10 12.74 Application bundle generation complete. [8.404 seconds] - 2026-12-04T07:52:27.448Z
+#10 12.74
+#10 12.74 Output location: /app/dist/cr-digital
+#10 12.74
+#10 DONE 13.1s
+
+#11 [stage-1 3/4] COPY --from=build --chown=node:node /app/dist ./dist
+#11 CACHED
+
+#12 [stage-1 4/4] COPY --chown=node:node server.cjs ./
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:34d8e8b281017010a0e5886d5cf7f5b1154f31a1e47d4619e91522b5ac916ce6 done
+#13 naming to docker.io/library/frontend-frontend done
+#13 DONE 0.0s

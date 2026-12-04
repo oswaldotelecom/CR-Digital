@@ -1,0 +1,18 @@
+
+> cr-digital-frontend@1.0.0 test
+> playwright test tests/integration-docker.spec.ts
+
+
+Running 2 tests using 1 worker
+
+(node:50308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato (784ms)
+  ✓  2 tests/integration-docker.spec.ts:17:1 › status e detalhes de PIAPS preservam consulta e histórico (715ms)
+
+  2 passed (3.0s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

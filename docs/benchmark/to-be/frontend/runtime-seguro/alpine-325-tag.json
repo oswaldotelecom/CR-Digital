@@ -1,0 +1,621 @@
+[
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+			"size": 1022,
+			"platform": {
+				"architecture": "amd64",
+				"os": "linux"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo0NDQwMThiOTEyNjhiMzA1NDY0ZTk1M2VkMTdjMmEzNmQwZWYxMGYyM2Y0YTYyMWUxZjEyYTkyMjI3MmE3M2NkIiwKICAgICJzaXplIjogNjExCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo5MTZiMGViOTNmZGVlODBjMmZiYTRkYmU5MWU1ZDFiZWM0N2M3ZDg0MjRhM2ExNWFkN2Y3NTI2YjMwMzJhMzBiIiwKICAgICAgInNpemUiOiAzODcwMDg0CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJhbWQ2NCIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmJhc2UubmFtZSI6ICJzY3JhdGNoIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuY3JlYXRlZCI6ICIyMDI2LTEyLTA0VDAxOjI1OjMzWiIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnJldmlzaW9uIjogImE0NGQ5MjJmYjY4YzAxMjE4YTdiZjYzNjdhOGIzMmI3MDk5YWNmYTkiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiAiaHR0cHM6Ly9naXRodWIuY29tL2FscGluZWxpbnV4L2RvY2tlci1hbHBpbmUuZ2l0I2E0NGQ5MjJmYjY4YzAxMjE4YTdiZjYzNjdhOGIzMmI3MDk5YWNmYTk6eDg2XzY0IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudXJsIjogImh0dHBzOi8vaHViLmRvY2tlci5jb20vXy9hbHBpbmUiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZXJzaW9uIjogIjMuMjUuMCIKICB9Cn0=",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd",
+				"size": 611
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b",
+					"size": 3870084
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "amd64",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:25:33Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:x86_64",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo5Nzc3YTE4NWM1ODU5MmM2Y2E4NDBlZjIwMDc2N2NlMGI2YjJkMjNiZGRhZWM4MTRmYTIzYjkxN2Y2YjNhNGQ4IiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjowNmRjZGUwN2E5MmQxM2ZhZjBjOTBjMTE5MWMzYmIzMTQwYmJlOTQ3YWViMzhhYTM3NjYyOGJlZGZkYmI5Njk5IiwKICAgICAgInNpemUiOiA3OTY3NSwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OjQ2ODk1MmI4Yzc1MzgyMmIwZjMwMTRmOTJkMGE0ZTljODJiOGU5ZGYxMzlkY2NjMWIyZGE4MzBhMmNmZDlkOGMiLAogICAgICAic2l6ZSI6IDU2MzgsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699",
+					"size": 79675,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c",
+					"size": 5638,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48",
+			"size": 1023,
+			"platform": {
+				"architecture": "arm",
+				"os": "linux",
+				"variant": "v6"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjozNmI0NjY3YzU3NzIzNjZjYjFmZWRhMzA4OTAyZmFlZjRkYzlhMDRkNTM1MmYwYWI1YzkzNWQ3ZDhlNmVkN2JmIiwKICAgICJzaXplIjogNjIzCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo3ODI2ZmQ4ZjU3ZDYyNGJkOWIyYzVlMGZjMDM5NzhkZDJhN2I2NTJmN2ZhYTY3NmI2ZTMxZjljOWU1ZTUwYmM4IiwKICAgICAgInNpemUiOiAzNTc4MjA0CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJhcm0zMnY2IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDE6MjI6MjZaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTphcm1oZiIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnVybCI6ICJodHRwczovL2h1Yi5kb2NrZXIuY29tL18vYWxwaW5lIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudmVyc2lvbiI6ICIzLjI1LjAiCiAgfQp9",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:36b4667c5772366cb1feda308902faef4dc9a04d5352f0ab5c935d7d8e6ed7bf",
+				"size": 623
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8",
+					"size": 3578204
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "arm32v6",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:22:26Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:armhf",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0",
+			"size": 566,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo3ZGFjYzg4ZmMwNGI4OTY3ZjVmYzkxODY1NzE3NGI1NGZkNDRjYWI4Mjk0NzM0ZjQ1ZjM3NWJlMWQyMDEzZTczIiwKICAgICJzaXplIjogMTY3CiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo0MTIwZTFkZDZhMTViYjFjOWI5MTY2MGVlYTEzMTRiYTg1MWRkMGZjYmJhYWJjYzM1M2M5OWY1NGM5NWJiODRjIiwKICAgICAgInNpemUiOiA1NDY1LAogICAgICAiYW5ub3RhdGlvbnMiOiB7CiAgICAgICAgImluLXRvdG8uaW8vcHJlZGljYXRlLXR5cGUiOiAiaHR0cHM6Ly9zbHNhLmRldi9wcm92ZW5hbmNlL3YwLjIiCiAgICAgIH0KICAgIH0KICBdCn0=",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:7dacc88fc04b8967f5fc918657174b54fd44cab8294734f45f375be1d2013e73",
+				"size": 167
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:4120e1dd6a15bb1c9b91660eea1314ba851dd0fcbbaabcc353c99f54c95bb84c",
+					"size": 5465,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827",
+			"size": 1023,
+			"platform": {
+				"architecture": "arm",
+				"os": "linux",
+				"variant": "v7"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjozY2QwOWI1NjIyZWQ3ZTcwMjA1YzkwZjQ1ZmExNjNmZTcyNGRjNjM0NDVjZDU3YzA3MzVkMDY2NGRjNDYyYzQ1IiwKICAgICJzaXplIjogNjIzCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1NjpiMDNhNmE2MzdiMzdhNTY3YTBkOTdjNmIzZmVkNzUxYzcwYjNjNmRjMTgyYzk2ZGIxZDk5Njk4YmFmYTkzNDYzIiwKICAgICAgInNpemUiOiAzMjg1NTE3CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJhcm0zMnY3IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDE6MjI6MjBaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTphcm12NyIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnVybCI6ICJodHRwczovL2h1Yi5kb2NrZXIuY29tL18vYWxwaW5lIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudmVyc2lvbiI6ICIzLjI1LjAiCiAgfQp9",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:3cd09b5622ed7e70205c90f45fa163fe724dc63445cd57c0735d0664dc462c45",
+				"size": 623
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463",
+					"size": 3285517
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "arm32v7",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:22:20Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:armv7",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjowY2U1MDM2YWJlYWMzZjdjOTM5M2JiODRlZWVhODYxODY3OTQ4MDA2N2U4ZGRhMzJjYmFlNGQxYzYyMDkyZGJkIiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjozY2IyNmQxNmQzYzljYmQzMGUyYzMzNjk2M2JhZGVjNmJlZDJjZGJkNWI1NTFhYWFiZWYyMWZmN2QzOGVlNjJiIiwKICAgICAgInNpemUiOiA3OTA2MSwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OjA5Y2YwZDk5ZjMwNDQyMGYzMDA2NWI2MjJlNTQ3YjEwOWY3Y2FiZDk5ZjhhY2M5YTE0NGZjMzhmODAzNTE2ZGUiLAogICAgICAic2l6ZSI6IDU2ODAsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:0ce5036abeac3f7c9393bb84eeea8618679480067e8dda32cbae4d1c62092dbd",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:3cb26d16d3c9cbd30e2c336963badec6bed2cdbd5b551aaabef21ff7d38ee62b",
+					"size": 79061,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:09cf0d99f304420f30065b622e547b109f7cabd99f8acc9a144fc38f803516de",
+					"size": 5680,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+			"size": 1025,
+			"platform": {
+				"architecture": "arm64",
+				"os": "linux",
+				"variant": "v8"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjoxYzNiYTE3M2UzZmIxNjE3NjMwYjExM2E5Mzg4YTU2ODIyMGNiNTA1YjUyZTViMzU2ZDYzNzEwNTkyNWVhOTk5IiwKICAgICJzaXplIjogNjI3CiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo5ZGE0MzNiMDRkYTU5ZWY5OWMwNGNiNGFkYjE4ZGU0YjI3MmZhNmY1MTE2ZWZhNGViNzc5ODc2ZDk1ZTUwZjM5IiwKICAgICAgInNpemUiOiA0MjA1MzIwCiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJhcm02NHY4IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDE6MjY6MDFaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTphYXJjaDY0IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudXJsIjogImh0dHBzOi8vaHViLmRvY2tlci5jb20vXy9hbHBpbmUiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZXJzaW9uIjogIjMuMjUuMCIKICB9Cn0=",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999",
+				"size": 627
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+					"size": 4205320
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "arm64v8",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:26:01Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:aarch64",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjphNGYyZjFhMWQzOGVhMjE4OGYwNWU0ZmJiNzg4NWJiYzAzOTY1ZTFhYjkzOGNmZjMyYzkwYTk1YTY1OTcxYjk3IiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjpmOWJiMWI0ZThlNTE4Yjk2N2QwMTBhOWI2MjY5MzcyMDIxMmQwYjZmN2NkZTNkNzYwYzBmYzA2NTdjN2E1Zjk2IiwKICAgICAgInNpemUiOiA3OTA4MSwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OmJjOWY5OWE2NDY5NTljZjNkYWNkMTVkNzQ1NTgzNjUxZTU4YjQ1MTVlMzAyNzdhNWQ0MTg2ODc5NWE0YzYzODYiLAogICAgICAic2l6ZSI6IDU3MDYsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96",
+					"size": 79081,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386",
+					"size": 5706,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e",
+			"size": 1018,
+			"platform": {
+				"architecture": "386",
+				"os": "linux"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo5Zjc0Yjg5YTA1MjNlYTA0MTZiZjZhYTgxZGEyYTgwNWM2OGY1M2E4MjdlYTQ5NjI3YzFmNmNhYmNlOGJiMWIyIiwKICAgICJzaXplIjogNjA2CiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1NjowODdmY2ZkM2RhNzgyMWU1YjNiMTRkNmI1OWRiMzdiZDlhYjliNTRmNTc4ZGVkY2UxYjU4YmRjZDk4YzViMTU4IiwKICAgICAgInNpemUiOiAzNjkzOTU2CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJpMzg2IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDE6MjI6MjBaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTp4ODYiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS51cmwiOiAiaHR0cHM6Ly9odWIuZG9ja2VyLmNvbS9fL2FscGluZSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlcnNpb24iOiAiMy4yNS4wIgogIH0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:9f74b89a0523ea0416bf6aa81da2a805c68f53a827ea49627c1f6cabce8bb1b2",
+				"size": 606
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158",
+					"size": 3693956
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "i386",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:22:20Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:x86",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjpkZWMxNmY2NjgwNDM4MmY3MjZlOTk0YTRlMmZkODRmZDBkZmU5MTI1YzcyNjQzYmQ1M2U2Y2M4N2YwYWJhYTliIiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjplMTMwNTRjYjYxNWFkNDA1NmJmYmRkMzYyZjNjNzk2NmViNzc2NTQ2YjAyNjliYTIwMGExMzY2MTdmOTE4MTVlIiwKICAgICAgInNpemUiOiA3OTY1MCwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2Ojc2YzkzYjUzNzg0MTY0M2IwNDhhYTUxZjAyZmMzYTFlOGEzNTk2NGMyZWVjNDU3NDc1OTZkZjU1OTJkYzM2YmIiLAogICAgICAic2l6ZSI6IDU2MDAsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:dec16f66804382f726e994a4e2fd84fd0dfe9125c72643bd53e6cc87f0abaa9b",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:e13054cb615ad4056bfbdd362f3c7966eb776546b0269ba200a136617f91815e",
+					"size": 79650,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:76c93b537841643b048aa51f02fc3a1e8a35964c2eec45747596df5592dc36bb",
+					"size": 5600,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214",
+			"size": 1025,
+			"platform": {
+				"architecture": "ppc64le",
+				"os": "linux"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo4ZTg2MTZlZGE3N2U0MDcyYTY0M2ZmNGQ3ZWVkMTU3YjQ5MTFkNzZjNmYzYWQwNjRhZjVmYjc3YTVjYjg4ZTFmIiwKICAgICJzaXplIjogNjE0CiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1NjoyNzU2Njg2MWEzOTIyZDAwYzU0YzY0M2FiMGVjZGU2OTBiNWU1MWNmYzU0ODEzMDBlZWQxZDU2ZmRiYzRhNmQ5IiwKICAgICAgInNpemUiOiAzODM3MjE3CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJwcGM2NGxlIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDE6NDY6MDFaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTpwcGM2NGxlIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudXJsIjogImh0dHBzOi8vaHViLmRvY2tlci5jb20vXy9hbHBpbmUiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZXJzaW9uIjogIjMuMjUuMCIKICB9Cn0=",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:8e8616eda77e4072a643ff4d7eed157b4911d76c6f3ad064af5fb77a5cb88e1f",
+				"size": 614
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9",
+					"size": 3837217
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "ppc64le",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T01:46:01Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:ppc64le",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo5MjVkZWZhNDkyY2QyMDM0ODRmYTVhOGI0NDI1MTJiYjIzMzdhZDRkYTg4MTliZTg5ZWZjYzVkMjE2NGY4ZjVmIiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo4OWYwNGNjMTg1MDliZGVjY2Y5MDM0MTM0YWI1M2VjOTNjZmFmYjRiMTE5YzVkNzQyMzU0ZWY2MDcwMzVhOTQ3IiwKICAgICAgInNpemUiOiA3OTA1OCwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OjZlYjZkYjRhZTdiMWY0Y2U5N2FlMDE1YzIyNGRhYzcxMjA4NzU1ZDc0MzJhNjU2NDhlMjhlZWJhNjBlNTM4M2YiLAogICAgICAic2l6ZSI6IDU2NzQsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:925defa492cd203484fa5a8b442512bb2337ad4da8819be89efcc5d2164f8f5f",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:89f04cc18509bdeccf9034134ab53ec93cfafb4b119c5d742354ef607035a947",
+					"size": 79058,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:6eb6db4ae7b1f4ce97ae015c224dac71208755d7432a65648e28eeba60e5383f",
+					"size": 5674,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:080660c3b2fed47b182bba56da3be7b2156ec1551c1d79c5cfcfc27c7c3ca219",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:080660c3b2fed47b182bba56da3be7b2156ec1551c1d79c5cfcfc27c7c3ca219",
+			"size": 1025,
+			"platform": {
+				"architecture": "riscv64",
+				"os": "linux"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo3ZWFlNDM3N2UwMmRmZTNkNTBkMjhiNTI2Yjg3MmJhNDg2M2U4M2JiMDY1NTEyYzg2ZGQ0ZjRmYTcyOWQ5MTY0IiwKICAgICJzaXplIjogNjE0CiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1NjowZDE3MDFmZmJiODBmMTYzYWZlMjYzMWRkODIzZWQ1Nzg1ZTdkYjAxNDQ0NjRhYWY4NWIzODM4MzI2YWU4ZDViIiwKICAgICAgInNpemUiOiAzNTk1OTg4CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJyaXNjdjY0IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYmFzZS5uYW1lIjogInNjcmF0Y2giLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjogIjIwMjYtMTItMDRUMDM6MTY6MjFaIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb24iOiAiYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6ICJodHRwczovL2dpdGh1Yi5jb20vYWxwaW5lbGludXgvZG9ja2VyLWFscGluZS5naXQjYTQ0ZDkyMmZiNjhjMDEyMThhN2JmNjM2N2E4YjMyYjcwOTlhY2ZhOTpyaXNjdjY0IiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudXJsIjogImh0dHBzOi8vaHViLmRvY2tlci5jb20vXy9hbHBpbmUiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZXJzaW9uIjogIjMuMjUuMCIKICB9Cn0=",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:7eae4377e02dfe3d50d28b526b872ba4863e83bb065512c86dd4f4fa729d9164",
+				"size": 614
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b",
+					"size": 3595988
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "riscv64",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T03:16:21Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:riscv64",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:2064ef12bbef440e591d87768f5fda818e6aa7529f42d6c338f969b7ecc11077",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:2064ef12bbef440e591d87768f5fda818e6aa7529f42d6c338f969b7ecc11077",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1Njo4YmI2ZWE0NzJlYzZiOWNiY2MzNWM3ZTZhMWFiNDZkMmZmNzhjZjIxMzgzOThjOWYzZmU3ODZmMDk3ODZlN2QzIiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjpmOWY3MTMyOTM3NGFhY2EyMWZlODQwMDA0MDhjZDFlODk3NGY0N2M1NDNiN2VjZmIwZmZlM2E0M2JmMGVjMjNlIiwKICAgICAgInNpemUiOiA3OTA1NCwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OmVjN2Q1MzU4OWU5NjFmMDcyMTU3OWE0ZDAyNzczNDFhZmNjZTZjZDBkZDdhNjY4Mjc0MmQ0NWI1ZTI5NDYzZDUiLAogICAgICAic2l6ZSI6IDU2NzUsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:8bb6ea472ec6b9cbcc35c7e6a1ab46d2ff78cf2138398c9f3fe786f09786e7d3",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:f9f71329374aaca21fe84000408cd1e8974f47c543b7ecfb0ffe3a43bf0ec23e",
+					"size": 79054,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:ec7d53589e961f0721579a4d0277341afcce6cd0dd7a6682742d45b5e29463d5",
+					"size": 5675,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95",
+			"size": 1021,
+			"platform": {
+				"architecture": "s390x",
+				"os": "linux"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjplYjlkZTE2YjZjODA1ODdiOWU3MThjZDc5NzJmNGQ4N2U3ZjE2NTM4MTZiMDRjOTU3OTI5MWNhMGM1ZjkxZWQ2IiwKICAgICJzaXplIjogNjEwCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubGF5ZXIudjEudGFyK2d6aXAiLAogICAgICAiZGlnZXN0IjogInNoYTI1Njo2NzhkZDhhZTcxMmRjMzcwZjhmYzA4ZGViNTYzMDQyZGQ1NWNhY2YzNjcwMzA4NmM5Yzc2Y2Q5MjhlMjNiNGYyIiwKICAgICAgInNpemUiOiAzNzI5NDA5CiAgICB9CiAgXSwKICAiYW5ub3RhdGlvbnMiOiB7CiAgICAiY29tLmRvY2tlci5vZmZpY2lhbC1pbWFnZXMuYmFzaGJyZXcuYXJjaCI6ICJzMzkweCIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmJhc2UubmFtZSI6ICJzY3JhdGNoIiwKICAgICJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuY3JlYXRlZCI6ICIyMDI2LTEyLTA0VDAyOjAwOjQ1WiIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnJldmlzaW9uIjogImE0NGQ5MjJmYjY4YzAxMjE4YTdiZjYzNjdhOGIzMmI3MDk5YWNmYTkiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiAiaHR0cHM6Ly9naXRodWIuY29tL2FscGluZWxpbnV4L2RvY2tlci1hbHBpbmUuZ2l0I2E0NGQ5MjJmYjY4YzAxMjE4YTdiZjYzNjdhOGIzMmI3MDk5YWNmYTk6czM5MHgiLAogICAgIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS51cmwiOiAiaHR0cHM6Ly9odWIuZG9ja2VyLmNvbS9fL2FscGluZSIsCiAgICAib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlcnNpb24iOiAiMy4yNS4wIgogIH0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:eb9de16b6c80587b9e718cd7972f4d87e7f1653816b04c9579291ca0c5f91ed6",
+				"size": 610
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+					"digest": "sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2",
+					"size": 3729409
+				}
+			],
+			"annotations": {
+				"com.docker.official-images.bashbrew.arch": "s390x",
+				"org.opencontainers.image.base.name": "scratch",
+				"org.opencontainers.image.created": "2026-12-04T02:00:45Z",
+				"org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+				"org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:s390x",
+				"org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+				"org.opencontainers.image.version": "3.25.0"
+			}
+		}
+	},
+	{
+		"Ref": "docker.io/library/alpine:3.25.0@sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d",
+		"Descriptor": {
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"digest": "sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d",
+			"size": 838,
+			"platform": {
+				"architecture": "unknown",
+				"os": "unknown"
+			}
+		},
+		"Raw": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5vY2kuaW1hZ2UubWFuaWZlc3QudjEranNvbiIsCiAgImNvbmZpZyI6IHsKICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsCiAgICAiZGlnZXN0IjogInNoYTI1NjpkZjAyZDNkNWFlNzE2YjY5YTBiMDk4NTBiN2FlNmZkNDUzNjgxZmE4MjMxODJkNjhiNWM2YTNhMGUyMTMzYzg3IiwKICAgICJzaXplIjogMjQxCiAgfSwKICAibGF5ZXJzIjogWwogICAgewogICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5pbi10b3RvK2pzb24iLAogICAgICAiZGlnZXN0IjogInNoYTI1NjpkZmYyZmM4MzY1YmJhNmFlNDUwMjFmMTA5NGU4OGJiOWNjMjY5MTUzNjRiNzBiYmYwZWU2MGNjYTE5YzU2ODg1IiwKICAgICAgInNpemUiOiA3OTAyNCwKICAgICAgImFubm90YXRpb25zIjogewogICAgICAgICJpbi10b3RvLmlvL3ByZWRpY2F0ZS10eXBlIjogImh0dHBzOi8vc3BkeC5kZXYvRG9jdW1lbnQiCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmluLXRvdG8ranNvbiIsCiAgICAgICJkaWdlc3QiOiAic2hhMjU2OmEwZTZkMTY4MWY3ZTI5N2MwNWNhYjc3ZjNhNDlhNTIyZjc2YWMwZmUxN2IyMzFkMzcxNWQ3NTI0YTc1ODIwMjkiLAogICAgICAic2l6ZSI6IDU2MzUsCiAgICAgICJhbm5vdGF0aW9ucyI6IHsKICAgICAgICAiaW4tdG90by5pby9wcmVkaWNhdGUtdHlwZSI6ICJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjAuMiIKICAgICAgfQogICAgfQogIF0KfQ==",
+		"OCIManifest": {
+			"schemaVersion": 2,
+			"mediaType": "application/vnd.oci.image.manifest.v1+json",
+			"config": {
+				"mediaType": "application/vnd.oci.image.config.v1+json",
+				"digest": "sha256:df02d3d5ae716b69a0b09850b7ae6fd453681fa823182d68b5c6a3a0e2133c87",
+				"size": 241
+			},
+			"layers": [
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:dff2fc8365bba6ae45021f1094e88bb9cc26915364b70bbf0ee60cca19c56885",
+					"size": 79024,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://spdx.dev/Document"
+					}
+				},
+				{
+					"mediaType": "application/vnd.in-toto+json",
+					"digest": "sha256:a0e6d1681f7e297c05cab77f3a49a522f76ac0fe17b231d3715d7524a7582029",
+					"size": 5635,
+					"annotations": {
+						"in-toto.io/predicate-type": "https://slsa.dev/provenance/v0.2"
+					}
+				}
+			]
+		}
+	}
+]

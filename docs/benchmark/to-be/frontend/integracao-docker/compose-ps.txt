@@ -1,0 +1,5 @@
+NAME                  IMAGE               COMMAND                  SERVICE    CREATED          STATUS        PORTS
+frontend-frontend-1   frontend-frontend   "docker-entrypoint.s…"   frontend   13 seconds ago   Up 1 second   0.0.0.0:4202->4200/tcp, [::]:4202->4200/tcp
+uid=1000(node) gid=1000(node) groups=1000(node),1000(node)
+v22.23.5
+sha256:34d8e8b281017010a0e5886d5cf7f5b1154f31a1e47d4619e91522b5ac916ce6 168550046

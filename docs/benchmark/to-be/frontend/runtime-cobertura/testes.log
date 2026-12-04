@@ -1,0 +1,22 @@
+
+> cr-digital-frontend@1.0.0 test
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+(node:150326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/frontend.spec.ts:8:2 › integração real: Visão operacional (779ms)
+  ✓   2 tests/frontend.spec.ts:8:2 › integração real: Reuniões de rotina (527ms)
+  ✓   3 tests/frontend.spec.ts:8:2 › integração real: Resumo da reunião #1 (432ms)
+  ✓   4 tests/frontend.spec.ts:8:2 › integração real: PIAPS (469ms)
+  ✓   5 tests/frontend.spec.ts:8:2 › integração real: Escalonamentos (887ms)
+  ✓   6 tests/frontend.spec.ts:23:1 › navegação, filtros, estados e tratamento de falha (2.3s)
+  ✓   7 tests/frontend.spec.ts:33:1 › serviço HTTP transmite filtros e consulta somente GET (534ms)
+  ✓   8 tests/frontend.spec.ts:39:1 › viewport móvel e navegação (772ms)
+  ✓   9 tests/frontend.spec.ts:44:1 › filtros de reunião e escalonamento, abas e 404 (1.6s)
+  ✓  10 tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato (675ms)
+  ✓  11 tests/integration-docker.spec.ts:17:1 › status e detalhes de PIAPS preservam consulta e histórico (630ms)
+
+  11 passed (11.5s)

@@ -23,6 +23,8 @@ O sistema simula rituais de governança operacional de plantas industriais, cobr
 
 ## 2. Como Executar o Ambiente
 
+Para a solução modernizada (frontend Angular, API .NET 10 e PostgreSQL otimizado), consulte as [instruções integradas](frontend/README.md#integração-via-docker-compose) e o [parecer de homologação do frontend](docs/benchmark/to-be/frontend/entrega-final/README.md). As instruções abaixo preservam o ambiente de referência legado.
+
 ### Pré-requisitos
 - Docker e Docker Compose v2 instalados e em execução (suporte a `up --wait`).
 - Node.js (versão 20 ou superior).

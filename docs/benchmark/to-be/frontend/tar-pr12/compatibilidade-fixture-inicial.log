@@ -1,0 +1,9 @@
+Error: DirFetcher requires either a tree or an Arborist constructor to pack
+    at [pacote.Fetcher._tarballFromResolved] (/workspace/CR-Digital/frontend/node_modules/pacote/lib/dir.js:62:13)
+    at promiseRetry.retries (/workspace/CR-Digital/frontend/node_modules/pacote/lib/fetcher.js:323:64)
+    at RetryOperation.<anonymous> (/workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/index.js:46:30)
+    at RetryOperation.attempt (/workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/retry.js:106:13)
+    at /workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/index.js:44:15
+    at new Promise (<anonymous>)
+    at promiseRetry (/workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/index.js:43:10)
+    at /workspace/CR-Digital/frontend/node_modules/pacote/lib/fetcher.js:322:40

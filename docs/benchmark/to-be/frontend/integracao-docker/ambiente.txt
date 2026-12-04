@@ -1,0 +1,24 @@
+UTC 2026-12-04T07:31:43Z
+f4887d39a4c1ca4460a22841dcd6b95aeb60d08f
+42540047c640d51b40fd97557a9b8c01249ab1ec
+29.9.2
+Docker Compose version v2.40.3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Microsoft.AspNetCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+pgr_issue4_integracao
+pgr_issue4_integracao|2
+8
+Base original (contagem de índices adicionais):
+0
+OpenAPI .NET 10:
+3.1.1
+/health
+/api/reunioes
+/api/dashboard/{plantaId}
+/api/piaps
+/api/escalonamentos
+/api/reunioes/{id}/resumo

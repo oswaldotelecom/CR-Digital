@@ -1,0 +1,17 @@
+/workspace/CR-Digital/frontend/node_modules/tar/dist/commonjs/server/index.min.js:2
+[linha minificada de código omitida]
+
+
+TypeError: extract needs input or file
+    at Fn (/workspace/CR-Digital/frontend/node_modules/tar/dist/commonjs/server/index.min.js:2:58399)
+    at Object.Bo (/workspace/CR-Digital/frontend/node_modules/tar/dist/commonjs/server/index.min.js:2:58566)
+    at Object.$a (/workspace/CR-Digital/frontend/node_modules/tar/dist/commonjs/server/index.min.js:2:71844)
+    at #extract (/workspace/CR-Digital/frontend/node_modules/pacote/lib/fetcher.js:385:27)
+    at /workspace/CR-Digital/frontend/node_modules/pacote/lib/fetcher.js:360:57
+    at promiseRetry.retries (/workspace/CR-Digital/frontend/node_modules/pacote/lib/fetcher.js:323:9)
+    at RetryOperation.<anonymous> (/workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/index.js:46:30)
+    at RetryOperation.attempt (/workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/retry.js:106:13)
+    at /workspace/CR-Digital/frontend/node_modules/@gar/promise-retry/lib/index.js:44:15
+    at new Promise (<anonymous>)
+
+Node.js v24.22.3
