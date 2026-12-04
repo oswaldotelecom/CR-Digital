@@ -1,0 +1,39 @@
+alpine 3.10 keys=2793 buckets=285
+alpine 3.11 keys=3190 buckets=321
+alpine 3.12 keys=3921 buckets=365
+alpine 3.13 keys=4512 buckets=429
+alpine 3.14 keys=5226 buckets=462
+alpine 3.15 keys=6081 buckets=503
+alpine 3.16 keys=6990 buckets=548
+alpine 3.17 keys=7426 buckets=576
+alpine 3.18 keys=8191 buckets=603
+alpine 3.19 keys=8523 buckets=644
+alpine 3.2 keys=360 buckets=58
+alpine 3.20 keys=8945 buckets=674
+alpine 3.21 keys=9967 buckets=697
+alpine 3.22 keys=10708 buckets=713
+alpine 3.23 keys=11948 buckets=745
+alpine 3.24 keys=11951 buckets=782
+alpine 3.25 keys=12371 buckets=825
+alpine 3.3 keys=560 buckets=94
+alpine 3.4 keys=794 buckets=119
+alpine 3.5 keys=1095 buckets=152
+alpine 3.6 keys=1290 buckets=168
+alpine 3.7 keys=1721 buckets=203
+alpine 3.8 keys=1985 buckets=225
+alpine 3.9 keys=2342 buckets=247
+alpine edge keys=12371 buckets=825
+rapidfort alpine 3.20 keys=11963 buckets=663
+rapidfort alpine 3.21 keys=12018 buckets=664
+rapidfort alpine 3.22 keys=11613 buckets=659
+rapidfort alpine 3.23 keys=11001 buckets=645
+rapidfort alpine 3.24 keys=10391 buckets=639
+root.io alpine 3.15 keys=11 buckets=5
+root.io alpine 3.16 keys=15 buckets=7
+root.io alpine 3.17 keys=80 buckets=11
+root.io alpine 3.18 keys=511 buckets=57
+root.io alpine 3.19 keys=289 buckets=31
+root.io alpine 3.20 keys=136 buckets=27
+root.io alpine 3.22 keys=43 buckets=3
+root.io alpine 3.23 keys=85 buckets=3
+seal alpine keys=538 buckets=37
