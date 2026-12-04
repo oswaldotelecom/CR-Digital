@@ -1,0 +1,8 @@
+2026-12-04T07:30:48Z
+f4887d39a4c1ca4460a22841dcd6b95aeb60d08f
+cleitinho/docker-integracao-db
+29.9.2
+Docker Compose version v2.40.3
+v24.22.3
+Linux 6.18.64 x86_64
+image=postgres:16-alpine image_id=sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635

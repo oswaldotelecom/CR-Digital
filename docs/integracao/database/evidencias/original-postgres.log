@@ -1,0 +1,25 @@
+pgr-postgres  | 
+pgr-postgres  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+pgr-postgres  | 
+pgr-postgres  | 2026-12-04 07:30:06.003 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres  | 2026-12-04 07:30:06.003 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres  | 2026-12-04 07:30:06.003 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres  | 2026-12-04 07:30:06.006 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres  | 2026-12-04 07:30:06.011 UTC [29] LOG:  database system was shut down at 2026-12-04 07:30:05 UTC
+pgr-postgres  | 2026-12-04 07:30:06.016 UTC [1] LOG:  database system is ready to accept connections
+pgr-postgres  | 2026-12-04 07:30:17.009 UTC [1] LOG:  received fast shutdown request
+pgr-postgres  | 2026-12-04 07:30:17.010 UTC [1] LOG:  aborting any active transactions
+pgr-postgres  | 2026-12-04 07:30:17.012 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+pgr-postgres  | 2026-12-04 07:30:17.013 UTC [27] LOG:  shutting down
+pgr-postgres  | 2026-12-04 07:30:17.013 UTC [27] LOG:  checkpoint starting: shutdown immediate
+pgr-postgres  | 2026-12-04 07:30:17.019 UTC [27] LOG:  checkpoint complete: wrote 17 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.004 s, total=0.007 s; sync files=24, longest=0.001 s, average=0.001 s; distance=3987 kB, estimate=3987 kB; lsn=0/FF19E90, redo lsn=0/FF19E90
+pgr-postgres  | 2026-12-04 07:30:17.025 UTC [1] LOG:  database system is shut down
+pgr-postgres  | 
+pgr-postgres  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+pgr-postgres  | 
+pgr-postgres  | 2026-12-04 07:30:17.358 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres  | 2026-12-04 07:30:17.359 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres  | 2026-12-04 07:30:17.359 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres  | 2026-12-04 07:30:17.361 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres  | 2026-12-04 07:30:17.365 UTC [29] LOG:  database system was shut down at 2026-12-04 07:30:17 UTC
+pgr-postgres  | 2026-12-04 07:30:17.370 UTC [1] LOG:  database system is ready to accept connections
