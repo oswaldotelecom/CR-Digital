@@ -54,11 +54,13 @@ dotnet run --project .\legado
 
 ### Solução de problemas no Windows — CSVs CRLF
 
+**LF** (Line Feed, byte `0A` ou `\n`) é a quebra de linha típica de Linux/macOS. **CRLF** (Carriage Return + Line Feed, bytes `0D 0A` ou `\r\n`) é comum no Windows. Os dois formatos representam o fim de uma linha, mas misturá-los em um mesmo fluxo de importação pode fazer o PostgreSQL interpretar uma quebra como parte inválida do registro.
+
 Na homologação Windows, a importação dos CSVs apresentou falha associada a terminações CRLF. A conversão para LF resolveu o problema. A causa provável é a mistura de terminações CRLF dos CSVs (por exemplo, após checkout com `core.autocrlf=true`) e LF dos comandos SQL e do terminador `\.` no fluxo `COPY FROM STDIN` do psql.
 
-O arquivo `.gitattributes` fixa `sql/dados/*.csv` como texto LF, mesmo com conversão automática do Git. O inicializador também normaliza CRLF em memória como defesa para cópias anteriores, sem reescrever os arquivos.
+A solução definitiva é a regra `/sql/dados/*.csv text eol=lf` no arquivo `.gitattributes`, que fixa os CSVs em LF mesmo com conversão automática do Git, sem mudar as regras de outros arquivos. O inicializador também normaliza CRLF em memória como defesa para cópias anteriores, sem reescrever os arquivos.
 
-Em uma cópia local antiga, após atualizar a branch contendo a correção:
+Em instalações existentes, atualize primeiro para a revisão que contém a correção e preserve o volume Docker atual. Em seguida:
 
 ```powershell
 # Confira primeiro que não existem mudanças de dados locais a preservar.
@@ -71,12 +73,13 @@ Se o checkout ainda mostrar `w/crlf` ou `w/mixed`, e você tiver confirmado que 
 ```powershell
 node -e "const fs=require('node:fs');const p='sql/dados/';for(const f of fs.readdirSync(p).filter(x=>x.endsWith('.csv'))){const s=fs.readFileSync(p+f,'utf8');const n=s.replace(/\r\n/g,'\n');if(n!==s)fs.writeFileSync(p+f,n,'utf8')}"
 git ls-files --eol -- sql/dados
-git diff --exit-code -- sql/dados
+git diff --exit-code HEAD -- sql/dados
+# Prossiga somente se não houver diferenças (exit code 0).
 .\scripts\carga.ps1
 docker compose ps
 ```
 
-O esperado é `i/lf`, `w/lf`, `attr/text eol=lf`, nenhuma alteração de conteúdo no Git e a mensagem `OK: 14 tabelas, 424425 registros, oito indices aprovados`. A carga é reaplicável; não execute `TRUNCATE`, `docker compose down -v` ou `gerar-dados.js` para corrigir a falha. Em qualquer divergência de conteúdo, preserve os arquivos e consulte o Tech Lead. Veja também [validação do PostgreSQL](docs/integracao/database/README.md).
+O esperado é `i/lf`, `w/lf`, `attr/text eol=lf`, nenhuma alteração de conteúdo no Git e a mensagem `OK: 14 tabelas, 424425 registros, oito indices aprovados`. A carga é reaplicável; não execute `TRUNCATE`, `docker compose down -v` ou `gerar-dados.js` para corrigir a falha. Em qualquer divergência de conteúdo, preserve os arquivos e consulte o Tech Lead. Veja também [validação do PostgreSQL](docs/integracao/database/README.md) e [evidências da correção CRLF](docs/integracao/database/crlf/README.md).
 
 ---
 

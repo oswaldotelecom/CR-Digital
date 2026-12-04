@@ -45,3 +45,7 @@ Os snapshots incluem contagens, MD5 agregado ordenado por tabela, colunas e cons
 Logs reais nesta pasta. Consulte validacao-final.log para resultado final; antes-correcao.log corresponde à falha reproduzida intencionalmente, não a uma falha pendente.
 
 Aguardar revisão técnica; sem merge.
+
+## Homologação complementar
+
+A carga limpa a partir de checkout LF com core.autocrlf=true e volume exclusivo foi executada e comprovada em [homologacao/README.md](homologacao/README.md).

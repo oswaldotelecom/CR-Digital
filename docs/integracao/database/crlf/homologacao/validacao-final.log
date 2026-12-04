@@ -1,0 +1,16 @@
+comentario 25000 5cd7fdc3826f5f0e2dc86e04cb7e211f
+dashboard_snapshot 12000 d46d4e9de9c9201e9135e03e3f2af036
+escalonamento 13223 9a6ef49a55132984af4c4443931493f1
+indicador 4 00b8e8feeaff15b63593161d66785559
+indicador_valor 64000 befa9917365021aa399f52d39d0b4b95
+meta_indicador 64000 4997630b4df66673a79cb2f4dc83099c
+pessoa 180 03076d96bce12f07d58dd4a6d7d58e00
+piap 8000 335e273332f85cebe176134c373bc9c0
+pilar 6 9bbad6834782ba7efcc3746dc713d604
+plano_acao 18000 57419e800ef03f648684a1e947ed13d0
+planta 12 c7d78095a2c7666d6b8141378dbcd2b4
+reuniao 20000 b3122b48002b4628663470e02f7f3378
+reuniao_pilar 120000 c76ff0155e54173d0245aba16d968ebf
+reuniao_usuario 80000 fc4bc36d783cb7f5572e9542a27593da
+8 índices adicionais aprovados: idx_comentario_entidade, idx_dashboard_snapshot_planta_periodo_id, idx_escalonamento_piap_id, idx_indicador_valor_planta_periodo, idx_indicador_valor_reuniao, idx_meta_indicador_planta_indicador_periodo, idx_piap_reuniao, idx_plano_acao_reuniao
+OK: 14 tabelas, 424425 registros, 23 índices válidos (8 adicionais), hashes CSV e checksums idênticos, 0 volumes removidos, health healthy

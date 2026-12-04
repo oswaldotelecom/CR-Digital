@@ -1,0 +1,2 @@
+volume cr-digital-homologacao-lf_pgr_postgres_data /var/lib/postgresql/data
+
