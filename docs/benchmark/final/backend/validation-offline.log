@@ -1,76 +1,4 @@
-test_compare_synthetic_artifacts (test_preparation.PreparationTests.test_compare_synthetic_artifacts) ... /workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c1-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c1-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c1-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c1-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c1-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c1-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c1-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c1-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c1-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c1-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c1-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c1-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c4-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c4-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c4-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-1-c4-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c4-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c4-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c4-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-2-c4-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c4-as-is/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c4-as-is/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c4-to-be/summary.csv' mode='r' encoding='UTF-8'>
-  summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/workspace/CR-Digital/docs/benchmark/final/backend/compare.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_cyp2y_6/round-3-c4-to-be/responses.jsonl' mode='r' encoding='UTF-8'>
-  for line in (path/"responses.jsonl").open():
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_compare_synthetic_artifacts (test_preparation.PreparationTests.test_compare_synthetic_artifacts) ... ok
 test_gain (test_preparation.PreparationTests.test_gain) ... ok
 test_health_aggregate (test_preparation.PreparationTests.test_health_aggregate) ... ok
 test_health_metrics (test_preparation.PreparationTests.test_health_metrics) ... ok
@@ -79,7 +7,7 @@ test_normalize (test_preparation.PreparationTests.test_normalize) ... ok
 test_percentiles (test_preparation.PreparationTests.test_percentiles) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.023s
+Ran 7 tests in 0.013s
 
 OK
 PASS: bash -n run_pair.sh

@@ -13,13 +13,15 @@ def gain(metric,a,b):
 def read_run(path):
     manifest=json.loads((path/"manifest.json").read_text())
     if not manifest.get("complete"): raise ValueError(f"Execução incompleta: {path}")
-    summaries={r["route"]:r for r in csv.DictReader((path/"summary.csv").open())}
+    with (path/"summary.csv").open() as source:
+        summaries={r["route"]:r for r in csv.DictReader(source)}
     records={}
-    for line in (path/"responses.jsonl").open():
-        item=json.loads(line);req=item["request"]
-        key=(req["route"],req["phase"],req["iteration"])
-        if key in records: raise ValueError(f"Chave duplicada: {key}")
-        records[key]=(req["http"],normalized(item["response"]))
+    with (path/"responses.jsonl").open() as source:
+        for line in source:
+            item=json.loads(line);req=item["request"]
+            key=(req["route"],req["phase"],req["iteration"])
+            if key in records: raise ValueError(f"Chave duplicada: {key}")
+            records[key]=(req["http"],normalized(item["response"]))
     expected={(name,phase,i) for name,_ in ROUTES for phase,count in [("warmup",manifest["warmup"]),("measure",manifest["repeat"])] for i in range(1,count+1)}
     if records.keys()!=expected or summaries.keys()!={n for n,_ in ROUTES}: raise ValueError(f"Amostras incompletas: {path}")
     return manifest,summaries,records
