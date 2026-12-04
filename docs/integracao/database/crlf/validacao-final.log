@@ -1,0 +1,6 @@
+dados-crlf.txt OK: 14 tabelas, 424425 registros, checksums, constraints e colunas idênticos
+dados-original.txt OK: 14 tabelas, 424425 registros, checksums, constraints e colunas idênticos
+dados-reaplicados.txt OK: 14 tabelas, 424425 registros, checksums, constraints e colunas idênticos
+indices-crlf.txt OK: 23 índices válidos, incluindo os oito aprovados
+indices-original.txt OK: 23 índices válidos, incluindo os oito aprovados
+Rollback da tentativa antiga confirmado: 0 tabelas

@@ -1,0 +1,2 @@
+NAME                      IMAGE                COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+pgr-postgres-crlf-teste   postgres:16-alpine   "docker-entrypoint.s…"   pgr-postgres   32 seconds ago   Up 29 seconds (healthy)   127.0.0.1:55441->5432/tcp
