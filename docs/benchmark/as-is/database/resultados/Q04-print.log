@@ -1,0 +1,14 @@
+BEGIN
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Seq Scan on indicador_valor  (cost=0.00..2248.00 rows=3 width=121) (actual time=0.029..5.138 rows=4 loops=1)
+   Filter: (reuniao_id = 2)
+   Rows Removed by Filter: 63996
+   Buffers: shared hit=1448
+ Planning:
+   Buffers: shared hit=81
+ Planning Time: 0.561 ms
+ Execution Time: 5.241 ms
+(8 rows)
+
+ROLLBACK

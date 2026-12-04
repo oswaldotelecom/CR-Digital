@@ -1,0 +1,15 @@
+consulta	primeira_ms	mediana_2a6_ms	min_ms	max_ms	linhas	hits	reads	varredura	removidas
+Q01	0.103	0.076	0.068	0.271	12	6	0	Limit / Index Scan	135
+Q02	0.299	0.117	0.096	0.134	4	6	0	Index Scan	0
+Q03	0.164	0.099	0.097	0.127	6	7	0	Index Scan	0
+Q04	73.502	4.138	3.854	4.733	4	1448	0	Seq Scan	63996
+Q05	3.891	1.358	1.222	1.646	1	408	0	Seq Scan	17999
+Q06	13.349	0.806	0.634	0.965	1	275	0	Seq Scan	7999
+Q07	2.69	1.054	0.947	1.202	10	315	0	Limit / Sort / Seq Scan	11006
+Q08	2.871	2.219	2.116	2.447	8	630	0	Limit / Seq Scan	29002
+Q09	0.995	0.520	0.408	0.618	1	70	0	Limit / Seq Scan	9388
+Q10	2.12	0.829	0.778	0.962	1	250	0	Sort / Seq Scan	13222
+Q11	4.163	2.273	2.196	4.244	2	547	0	Limit / Sort / Seq Scan	24998
+Q12	0.085	0.086	0.083	0.087	12	3	0	Limit / Index Scan	0
+Q13	0.117	0.078	0.075	0.093	15	3	0	Limit / Index Scan	0
+Q14	0.226	0.190	0.167	0.314	1	6	0	Index Scan	0
