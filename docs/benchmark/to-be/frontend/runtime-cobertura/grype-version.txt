@@ -1,0 +1,10 @@
+Application:         grype
+Version:             0.122.1
+BuildDate:           2026-11-18T14:07:06Z
+GitCommit:           8f3ddeddc4a4ed6314248aaf0a7c510f98db8882
+GitDescription:      v0.122.1
+Platform:            linux/amd64
+GoVersion:           go1.27.3
+Compiler:            gc
+Syft Version:        v1.57.2
+Supported DB Schema: 6
