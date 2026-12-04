@@ -1,0 +1,16 @@
+# Optional base for environments where MCR image blobs cannot be downloaded.
+# dotnet.tar.gz is a Microsoft distribution checked against the release SHA-512.
+FROM debian:bookworm-slim
+ARG DOTNET_SHA512
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu72 libssl3 libstdc++6 tzdata zlib1g \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 1654 app && useradd --uid 1654 --gid 1654 --create-home app
+COPY dotnet.tar.gz /tmp/dotnet.tar.gz
+RUN echo "$DOTNET_SHA512  /tmp/dotnet.tar.gz" | sha512sum -c - \
+    && mkdir -p /usr/share/dotnet && tar -xzf /tmp/dotnet.tar.gz -C /usr/share/dotnet \
+    && rm /tmp/dotnet.tar.gz
+ENV DOTNET_ROOT=/usr/share/dotnet \
+    PATH=/usr/share/dotnet:$PATH \
+    DOTNET_RUNNING_IN_CONTAINER=true \
+    DOTNET_CLI_TELEMETRY_OPTOUT=1

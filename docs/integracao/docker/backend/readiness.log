@@ -1,0 +1,24 @@
+API container: 565fcf5b48b0d0982015b43c903060a172bb5e415775f12197c444d700625a19
+Network at startup (DB not attached):
+cr-docker-integration-backend-1
+
+curl: (52) Empty reply from server
+Initial HTTP=500
+{"status":"erro","servico":"cr-digital-legado","banco":"offline","detalhe":"Falha ao verificar banco"}
+2026-12-04T07:29:48Z health=starting
+2026-12-04T07:29:51Z health=starting
+2026-12-04T07:29:54Z health=starting
+2026-12-04T07:29:57Z health=starting
+2026-12-04T07:30:00Z health=starting
+2026-12-04T07:30:03Z health=starting
+2026-12-04T07:30:06Z health=starting
+2026-12-04T07:30:09Z health=unhealthy
+Connecting existing test DB to temporary network (no database restart)...
+2026-12-04T07:30:09Z health=unhealthy
+2026-12-04T07:30:12Z health=healthy
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T07:30:12.6202195Z","consultasAcumuladas":7}
+id=565fcf5b48b0d0982015b43c903060a172bb5e415775f12197c444d700625a19 state=running health=healthy restarts=0
+172.19.0.3      pgr-postgres
+cr-docker-integration-backend-1 172.19.0.2/16
+pgr-postgres 172.19.0.3/16
+
