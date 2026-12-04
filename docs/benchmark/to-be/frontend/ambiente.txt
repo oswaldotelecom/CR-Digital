@@ -1,0 +1,15 @@
+UTC 2026-12-04T06:37:33Z
+fe42e9a19eac385fc1cd9ebb97ef388da9cacb22
+42540047c640d51b40fd97557a9b8c01249ab1ec
+v24.22.3
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Linux 6.18.64 x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+400000 100000
+17179869184
+16.16
+20000
+8000
+12000
+291513	frontend/dist/cr-digital/browser
