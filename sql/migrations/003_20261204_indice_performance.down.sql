@@ -1,0 +1,10 @@
+BEGIN;
+DROP INDEX public.idx_comentario_entidade_criado_em;
+DROP INDEX public.idx_escalonamento_piap_id;
+DROP INDEX public.idx_dashboard_snapshot_planta_periodo_id;
+DROP INDEX public.idx_piap_reuniao;
+DROP INDEX public.idx_plano_acao_reuniao;
+DROP INDEX public.idx_meta_indicador_planta_indicador_periodo;
+DROP INDEX public.idx_indicador_valor_planta_periodo;
+DROP INDEX public.idx_indicador_valor_reuniao;
+COMMIT;
