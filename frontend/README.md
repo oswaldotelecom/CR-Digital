@@ -16,7 +16,7 @@ docker build -t cr-digital-frontend .
 docker run --rm -p 4200:4200 --add-host=host.docker.internal:host-gateway -e API_TARGET=http://host.docker.internal:3300 cr-digital-frontend
 ```
 ## Testes
-Com build servido e API legada disponível:
+Com build servido e API .NET 10 disponível (ou a API legada de referência):
 ```sh
 npx playwright install chromium
 npm test
@@ -25,17 +25,20 @@ Alternativamente defina CHROMIUM_PATH para Chromium instalado. FRONTEND_URL alte
 ## Limitações e decisões
 Sem escrita, sem endpoints novos. Planta consultada por identificador numérico (não há catálogo); listagens mostram somente o subconjunto retornado e não oferecem paginação fictícia. Dashboard usa valores de snapshot para cards e gráficos e medições detalhadas separadamente, sem agregar registros conflitantes. O parâmetro dias limita quantidade de snapshots; não representa intervalo exato. Autor não é apresentado como responsável formal do PIAP, pois não existe esse campo. Cadeias incompletas são explicitamente identificadas. A consulta de saúde é feita uma vez na abertura do aplicativo. Nenhum dado ausente é sintetizado.
 ## Integração
-Para API .NET 10, alterar API_TARGET e repetir testes/medidas no mesmo build e base equivalente. A validação depende de disponibilidade do backend refatorado. Documentação TO-BE no diretório docs/benchmark/to-be/frontend.
+A API .NET 10 e o PostgreSQL otimizado foram validados simultaneamente com o frontend em Docker. Consulte o [parecer final e evidências](../docs/benchmark/to-be/frontend/entrega-final/README.md).
 
 ### Integração via Docker Compose
 
 O arquivo `frontend/compose.yml` integra somente o frontend à rede externa já usada pelo PostgreSQL e pelo Compose da API. O navegador acessa o frontend (porta publicada); o servidor Node encaminha GETs pela rede interna, sem CORS. Por padrão `API_TARGET=http://backend:3300`. Não há mudança em design, contratos, banco ou backend. Use `PGR_DOCKER_NETWORK` para outra rede e `CR_FRONTEND_PORT` para outra porta publicada.
 
-Com a API .NET 10 e o PostgreSQL preparados na rede (ver backend/README.md), execute na raiz:
+Na raiz, com Docker Compose v2 e Node 20+ para o bootstrap do banco, execute os comandos abaixo (não é necessário instalar SDK .NET nem Angular CLI globalmente). Use a massa versionada; não regenere os CSVs. Consulte [bootstrap do banco](../docs/integracao/database/README.md) e [backend](../backend/README.md):
 
 ```sh
+bash scripts/carga.sh # Windows: .\scripts\carga.ps1
+docker compose -f backend/compose.yml up --build -d --wait --wait-timeout 60
 docker compose -f frontend/compose.yml up --build -d
 curl http://localhost:4200/health
+# Abra http://localhost:4200 após health OK
 # finalizar somente o serviço frontend
 docker compose -f frontend/compose.yml down
 ```
@@ -59,4 +62,4 @@ Em ambiente Cloud com daemon separado, `host.docker.internal` pode não apontar 
 
 ### Candidato de segurança Angular 22
 
-A linha 22 remove a cadeia vulnerável do Angular CLI, conforme a auditoria do projeto. O runtime Docker usa Alpine da mesma versão do builder e copia somente o executável Node, bibliotecas necessárias e os artefatos da aplicação; não incorpora npm, npx ou node_modules. A etapa de build continua utilizando npm da imagem Node e não deve ser confundida com o runtime entregue. Consulte as evidências e ressalvas em docs/benchmark/to-be/frontend/angular-seguro.
+A linha 22 remove a cadeia vulnerável do Angular CLI, conforme a auditoria do projeto. O builder usa Node 22.23.5 com Alpine 3.24 e npm 10.9.9; o runtime usa Alpine 3.25.0, Node 22.23.5 e UID 1000, sem npm, npx ou node_modules. Ambas as bases estão fixadas por digest no Dockerfile. npm audit do projeto e de produção: zero nos relatórios de 04/12/2026. O npm global do builder ainda contém tar 7.5.22 vulnerável; a imagem final não o contém. O Trivy 0.77.0 reportou zero achados de pacotes OS no runtime, com cobertura comprovada dos 28 achados anteriores, mas metadados EOL/repositório incompletos e cobertura insuficiente de bibliotecas incorporadas ao Node. Isso não é garantia de ausência de vulnerabilidades. Consulte o [parecer consolidado](../docs/benchmark/to-be/frontend/entrega-final/README.md).

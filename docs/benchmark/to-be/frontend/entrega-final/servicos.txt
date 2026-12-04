@@ -1,0 +1,5 @@
+Fri Dec  4 09:17:51 UTC 2026
+/cr-digital-runtime-seguro-frontend-1 status=running image=sha256:045fe1a09f9c805665ffb7111e2c84acbe79837ff70d6ad860a0bce52485f978 networks=cr-digital-db-integracao-final_default 
+/npm-global-backend-backend-1 status=running image=sha256:277a4f9769012d0010c497973c8e1e2e077a1ceed2414d3ef43ea067934fd6a8 networks=cr-digital-db-integracao-final_default 
+/pgr-postgres-integracao-final status=running image=sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635 networks=cr-digital-db-integracao-final_default 
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T09:17:51.2720139Z","consultasAcumuladas":793}
