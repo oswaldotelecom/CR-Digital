@@ -1,0 +1,17 @@
+# Reutiliza a rede do PostgreSQL e da API (backend/compose.yml).
+services:
+  frontend:
+    build: .
+    environment:
+      PORT: 4200
+      API_TARGET: ${API_TARGET:-http://backend:3300}
+    ports:
+      - "${CR_FRONTEND_PORT:-4200}:4200"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - postgres
+networks:
+  postgres:
+    external: true
+    name: ${PGR_DOCKER_NETWORK:-cr-digital_default}
