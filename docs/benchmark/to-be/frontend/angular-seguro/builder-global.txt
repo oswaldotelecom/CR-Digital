@@ -1,0 +1,2 @@
+Node v22.23.5
+npm global 10.9.9 tar global 7.5.22
