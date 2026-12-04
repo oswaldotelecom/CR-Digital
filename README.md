@@ -6,6 +6,15 @@ O sistema simula rituais de governança operacional de plantas industriais, cobr
 
 > **Importante:** Todos os dados contidos neste repositório são fictícios e gerados sinteticamente para fins de avaliação técnica, não representando informações nem código proprietário.
 
+## Resultado da modernização — entrega v1.0.0
+
+- Backend ASP.NET Core .NET 10, seis contratos de leitura; frontend Angular, cinco telas; PostgreSQL 16, oito índices adicionais com migrations reversíveis.
+- Evidências anteriores: [55 testes de backend](docs/integracao/docker/backend/tests.log), [39 comparações de regressão](docs/integracao/docker/backend/regression.log), [11 testes de frontend](docs/benchmark/to-be/frontend/entrega-final/testes.log) e [validação de integridade do banco](docs/integracao/database/crlf/homologacao/validacao-final.log).
+- Benchmark definitivo de 04/12/2026: 28.800 requisições medidas, zero erros observados; redução de 98,34% no tempo acumulado das fases e de 94,42% nas consultas SQL. Aceleração de 49,2× no controle e 77,4× no cenário integrado.
+- [Relatório final de desempenho](docs/benchmark/final/backend/RELATORIO-FINAL-BENCHMARK.md) · [CSV consolidado](docs/benchmark/final/backend/benchmark-evidencias.csv) · [Decisões técnicas](backend/DECISOES.md) · [Instruções de execução e testes](frontend/README.md) · [Backend](backend/README.md).
+- Limites: exclusividade contínua da máquina não verificada; percentis agregados são médias dos resumos; o CSV não prova equivalência semântica. Riscos residuais de runtime/build estão registrados no [parecer do frontend](docs/benchmark/to-be/frontend/entrega-final/README.md). A entrega é um desafio técnico de consulta, não uma certificação para produção; autenticação/autorização de produção não faz parte dos seis requisitos oficiais.
+
+
 ---
 
 ## 1. Conteúdo do Repositório
