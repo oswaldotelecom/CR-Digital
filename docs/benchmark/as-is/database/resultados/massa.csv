@@ -1,0 +1,16 @@
+tabela,csv,postgres,diferenca
+comentario,25000,25000,0
+dashboard_snapshot,12000,12000,0
+escalonamento,13223,13223,0
+indicador,4,4,0
+indicador_valor,64000,64000,0
+meta_indicador,64000,64000,0
+pessoa,180,180,0
+piap,8000,8000,0
+pilar,6,6,0
+plano_acao,18000,18000,0
+planta,12,12,0
+reuniao,20000,20000,0
+reuniao_pilar,120000,120000,0
+reuniao_usuario,80000,80000,0
+TOTAL,424425,424425,0

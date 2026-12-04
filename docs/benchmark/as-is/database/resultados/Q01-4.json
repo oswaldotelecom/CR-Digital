@@ -1,0 +1,75 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.29,
+      "Total Cost": 19.18,
+      "Plan Rows": 12,
+      "Plan Width": 157,
+      "Actual Startup Time": 0.022,
+      "Actual Total Time": 0.128,
+      "Actual Rows": 12,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 6,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "reuniao_pkey",
+          "Relation Name": "reuniao",
+          "Alias": "reuniao",
+          "Startup Cost": 0.29,
+          "Total Cost": 1159.29,
+          "Plan Rows": 736,
+          "Plan Width": 157,
+          "Actual Startup Time": 0.020,
+          "Actual Total Time": 0.123,
+          "Actual Rows": 12,
+          "Actual Loops": 1,
+          "Filter": "((planta_id = 1) AND ((nivel)::text = 'N1'::text))",
+          "Rows Removed by Filter": 135,
+          "Shared Hit Blocks": 6,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 103,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.583,
+    "Triggers": [
+    ],
+    "Execution Time": 0.271
+  }
+]
