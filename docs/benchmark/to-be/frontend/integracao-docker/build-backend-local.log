@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored /workspace/CR-Digital/backend/CrDigital.Api/CrDigital.Api.csproj (in 1.48 sec).
+  CrDigital.Api -> /workspace/.cr-digital-tools/issue4-integration-build/bin/CrDigital.Api/release/CrDigital.Api.dll
+  CrDigital.Api -> /workspace/.cr-digital-tools/issue4-integration-api/
