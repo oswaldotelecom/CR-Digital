@@ -1,0 +1,6 @@
+sql-controle 84 planos válidos
+sql-otimizado 84 planos válidos
+candidato-ordenacao/sql-otimizado 84 planos válidos
+controle-http 198/198 HTTP válidos
+otimizado-http 198/198 HTTP válidos
+360/360 comparações funcionais, 424425 registros

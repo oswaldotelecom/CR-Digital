@@ -1,0 +1,2 @@
+OK: dados, colunas e constraints idênticos; rollback restaurou índices originais; reaplicação reproduziu índices.
+OK: dados do clone e original preservados após HTTP; índices originais intactos

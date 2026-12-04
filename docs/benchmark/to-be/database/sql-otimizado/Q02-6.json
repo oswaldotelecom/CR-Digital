@@ -1,0 +1,49 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Index Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "reuniao_usuario_pkey",
+      "Relation Name": "reuniao_usuario",
+      "Alias": "reuniao_usuario",
+      "Startup Cost": 0.29,
+      "Total Cost": 13.61,
+      "Plan Rows": 4,
+      "Plan Width": 17,
+      "Actual Startup Time": 0.035,
+      "Actual Total Time": 0.038,
+      "Actual Rows": 4,
+      "Actual Loops": 1,
+      "Index Cond": "(reuniao_id = 2)",
+      "Rows Removed by Index Recheck": 0,
+      "Shared Hit Blocks": 6,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 78,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.530,
+    "Triggers": [
+    ],
+    "Execution Time": 0.108
+  }
+]
