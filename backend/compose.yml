@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: .
+    environment:
+      ASPNETCORE_URLS: http://+:3300
+      PGR_DB_HOST: pgr-postgres
+      PGR_DB_PORT: 5432
+      PGR_DB_NAME: pgr_teste
+      PGR_DB_USER: pgr_dev
+      PGR_DB_PASSWORD: ${PGR_DB_PASSWORD:-pgr_dev_password}
+    ports:
+      - "${CR_API_PORT:-3300}:3300"
+    networks:
+      - postgres
+networks:
+  postgres:
+    external: true
+    name: ${PGR_DOCKER_NETWORK:-cr-digital_default}
