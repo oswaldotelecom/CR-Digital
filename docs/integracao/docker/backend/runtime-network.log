@@ -1,0 +1,10 @@
+image=sha256:fc28e84b734f487dfd1f130843f7d0d9866584310c3a4a00efcd60e77c934fd0 state=running health=healthy restarts=0
+uid=1654(app) gid=1654(app) groups=1654(app)
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+pgr-postgres
+5432
+pgr_docker_integration
+pgr_dev
+172.19.0.3      pgr-postgres
+pgr_docker_integration|pgr_dev|172.19.0.2|idle
