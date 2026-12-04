@@ -1,0 +1,9 @@
+frontend-frontend-1 frontend-frontend Up 12 seconds 0.0.0.0:4202->4200/tcp, [::]:4202->4200/tcp
+backend-backend-1 backend-backend Up 16 minutes (healthy) 0.0.0.0:3303->3300/tcp, [::]:3303->3300/tcp
+pgr-postgres postgres:16-alpine Up 18 minutes (healthy) 0.0.0.0:55432->5432/tcp, [::]:55432->5432/tcp
+API_TARGET=http://backend:3300
+200
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:10:08.0835289Z","consultasAcumuladas":268}
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+8

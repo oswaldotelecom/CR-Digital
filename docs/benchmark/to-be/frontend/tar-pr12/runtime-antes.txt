@@ -1,0 +1,2 @@
+/usr/local/lib/node_modules/npm/node_modules/tar/package.json 7.5.22
+/app/node_modules/tar/package.json ausente
