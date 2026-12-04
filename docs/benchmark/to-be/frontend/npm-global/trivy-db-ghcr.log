@@ -1,0 +1,8 @@
+2026-12-04T08:32:39Z	INFO	[vulndb] Need to update DB
+2026-12-04T08:32:39Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-04T08:32:39Z	INFO	[vulndb] Downloading artifact...	repo="ghcr.io/aquasecurity/trivy-db:2"
+2026-12-04T08:32:39Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from ghcr.io/aquasecurity/trivy-db:2: OCI repository error: 1 error occurred:
+	* Get "https://ghcr.io/v2/": tls: failed to verify certificate: x509: certificate signed by unknown authority
+
+
+db status=1
