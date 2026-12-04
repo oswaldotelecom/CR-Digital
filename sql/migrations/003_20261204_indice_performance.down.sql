@@ -1,5 +1,5 @@
 BEGIN;
-DROP INDEX public.idx_comentario_entidade_criado_em;
+DROP INDEX public.idx_comentario_entidade;
 DROP INDEX public.idx_escalonamento_piap_id;
 DROP INDEX public.idx_dashboard_snapshot_planta_periodo_id;
 DROP INDEX public.idx_piap_reuniao;
