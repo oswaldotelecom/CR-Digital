@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from './api';
 import { Envelope,Piap } from './models';
 import { Badge,Resource,State,Records } from './shared';
-@Component({standalone:true,imports:[RouterLink,Badge,State,Records],template:`
+@Component({standalone:true,imports:[RouterLink,Badge,State,Records],changeDetection: ChangeDetectionStrategy.Eager,
+template:`
 <div class="page-head"><div><div class="eyebrow">DESVIOS OPERACIONAIS</div><h1>PIAPS</h1><p>Consulte problemas, contenções e evolução das tratativas.</p></div><span class="tag">Problema · Impacto · Ação</span></div>
 <form class="filters" (submit)="$event.preventDefault();load(s.value,t.value)"><label>Status<select #s><option value="">Todos</option>@for(v of statuses;track v){<option>{{v}}</option>}</select></label><label>Top 3<select #t><option value="">Todos</option><option value="true">Somente Top 3</option><option value="false">Fora do Top 3</option></select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
 <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">

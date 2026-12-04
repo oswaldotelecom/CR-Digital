@@ -1,7 +1,7 @@
 # CR Digital — Frontend Angular
-Interface somente de consulta para os seis GETs existentes. Angular 20 standalone, TypeScript estrito, signals, carregamento lazy por rota, HttpClient centralizado, cancelamento de consultas anteriores e componentes compartilhados.
+Interface somente de consulta para os seis GETs existentes. Angular 22 standalone, TypeScript estrito, signals, carregamento lazy por rota, HttpClient centralizado, cancelamento de consultas anteriores e componentes compartilhados.
 ## Executar
-Node 22+ (testado com 24), npm e API disponível. Na pasta frontend:
+Node ^22.22.3, ^24.15.0 ou >=26 (validado com 24.22.3 no host e 22.23.5 em Docker), npm e API disponível. Na pasta frontend:
 ```sh
 npm ci
 npm start
@@ -56,3 +56,7 @@ FRONTEND_URL=http://localhost:4202 npm test
 Os testes adicionais verificam quatro KPIs, gráficos, semáforos e consulta de snapshots, além de status e detalhes de PIAPS. Evidências da integração e topologia efetivamente validada: `docs/benchmark/to-be/frontend/integracao-docker/`.
 
 Em ambiente Cloud com daemon separado, `host.docker.internal` pode não apontar para a máquina que executa a API. Nesse caso, configure API_TARGET com o endereço alcançável do executor validado por uma consulta health; não altere URLs no bundle Angular.
+
+### Candidato de segurança Angular 22
+
+A linha 22 remove a cadeia vulnerável do Angular CLI, conforme a auditoria do projeto. O runtime Docker usa Alpine da mesma versão do builder e copia somente o executável Node, bibliotecas necessárias e os artefatos da aplicação; não incorpora npm, npx ou node_modules. A etapa de build continua utilizando npm da imagem Node e não deve ser confundida com o runtime entregue. Consulte as evidências e ressalvas em docs/benchmark/to-be/frontend/angular-seguro.
