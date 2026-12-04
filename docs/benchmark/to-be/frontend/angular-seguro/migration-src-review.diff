@@ -1,0 +1,146 @@
+diff -ru src/app/dashboard.ts /tmp/tmp.gTIBU6iCwW/src/app/dashboard.ts
+--- src/app/dashboard.ts	2026-12-04 03:37:14.051151457 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/dashboard.ts	2026-12-04 05:20:41.811761197 -0300
+@@ -1,14 +1,15 @@
+-import { Component, inject, signal } from '@angular/core';
++import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+ import { CommonModule } from '@angular/common';
+ import { Api } from './api';
+ import { DashboardData, Snapshot } from './models';
+ import { Badge, Resource, State } from './shared';
+-@Component({standalone:true,imports:[CommonModule,State,Badge],template:`
++@Component({standalone:true,imports:[CommonModule,State,Badge],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+ <div class="page-head"><div><div class="eyebrow">MONITORAMENTO DE PERFORMANCE</div><h1>Visão operacional</h1><p>Acompanhe a eficiência e os desvios da unidade industrial.</p></div><span class="tag">Indicadores industriais</span></div>
+ <form class="filters" (submit)="$event.preventDefault();load(plant.value,days.value)">
+ <label>Identificador da planta<input #plant type="number" min="1" required value="1"></label><label>Snapshots<select #days><option value="10">10 registros</option><option value="20">20 registros</option><option value="30">30 registros</option></select></label><button class="primary">Consultar</button><small>Consulta por ID · sem catálogo de plantas na API</small></form>
+ <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.snapshots?.length" (retry)="r.retry()">
+-@if(r.data();as d){<div class="section-head"><div><h2>{{d.planta.nome}}</h2><p>{{d.planta.codigo}} · Último snapshot: {{d.snapshots[0]?.periodo}}</p></div><cr-badge [label]="d.snapshots[0]?.tendencia"/></div>
++@if(r.data();as d){<div class="section-head"><div><h2>{{d.planta.nome}}</h2><p>{{d.planta.codigo}} · Último snapshot: {{d.snapshots[0]?.periodo}}</p></div><cr-badge [label]="$safeNavigationMigration(d.snapshots[0]?.tendencia)"/></div>
+ <div class="kpi-grid">@for(k of keys;track k.key){<article class="kpi"><span>{{k.label}}</span><strong>{{value(d.snapshots[0],k.key) | number:'1.2-2'}}<small>%</small></strong><svg viewBox="0 0 240 70" role="img" [attr.aria-label]="'Histórico de '+k.label"><path d="M0 65 H240 M0 35 H240 M0 5 H240" stroke="#e4e8ed" fill="none"/><polyline [attr.points]="points(d.snapshots,k.key)" fill="none" [attr.stroke]="k.color" stroke-width="3" stroke-linejoin="round"/></svg><small>{{d.snapshots.length}} snapshots · escala própria</small></article>}</div>
+ <section class="panel"><div class="section-head"><div><h2>Medições detalhadas</h2><p>Selecione um snapshot · medições retornadas, sem agregação arbitrária.</p></div><label class="snapshot-select">Snapshot <select (change)="detail.set(+snapshot.value)" #snapshot>@for(s of d.snapshots;track s.id;let i=$index){<option [value]="i" [selected]="detail()===i">{{s.periodo}} · #{{s.id}}</option>}</select></label></div><div class="table-wrap"><table><thead><tr><th>Indicador</th><th>Realizado</th><th>Meta</th><th>Acumulado</th><th>Efetivo</th><th>Override</th><th>Status</th></tr></thead><tbody>@for(k of d.snapshots[detail()]?.kpis;track $index){<tr><td><b>{{k.nome}}</b><small>{{k.tipo_periodo || '—'}} · {{k.origem}}</small></td><td>{{k.real}} {{k.unidade}}</td><td>{{k.meta ?? '—'}}</td><td>{{k.acumulado}}</td><td>{{k.valor_efetivo ?? '—'}}</td><td>{{k.override_valor ?? '—'}}</td><td><cr-badge [label]="k.semaforo"/></td></tr>}</tbody></table></div></section>
+ <section class="panel"><h2>Histórico de snapshots</h2><div class="table-wrap"><table><thead><tr><th>Período</th><th>Delay (%)</th><th>Speed Loss (%)</th><th>Waste (%)</th><th>OEE (%)</th><th>Tendência</th><th>Recalculado</th></tr></thead><tbody>@for(s of d.snapshots;track s.id){<tr><td>{{s.periodo}}</td><td>{{s.delay}}</td><td>{{s.speed_loss}}</td><td>{{s.waste}}</td><td>{{s.oee}}</td><td>{{s.tendencia}}</td><td>{{s.recalculado?'Sim':'Não'}}</td></tr>}</tbody></table></div></section>}
+diff -ru src/app/escalations.ts /tmp/tmp.gTIBU6iCwW/src/app/escalations.ts
+--- src/app/escalations.ts	2026-12-04 03:34:25.192902203 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/escalations.ts	2026-12-04 05:20:41.811761197 -0300
+@@ -1,10 +1,11 @@
+-import { Component, inject } from '@angular/core';
++import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+ import { Api } from './api';
+ import { Envelope,Escalation } from './models';
+ import { Badge,Resource,State,levels } from './shared';
+-@Component({standalone:true,imports:[Badge,State],template:`
++@Component({standalone:true,imports:[Badge,State],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+ <div class="page-head"><div><div class="eyebrow">GOVERNANÇA HIERÁRQUICA</div><h1>Escalonamentos</h1><p>Rastreie a evolução de desvios entre níveis de decisão.</p></div><span class="tag">N1 → N5</span></div>
+ <form class="filters" (submit)="$event.preventDefault();load(o.value,d.value)"><label>Nível de origem<select #o><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><label>Nível de destino<select #d><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
+ <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">
+-@if(r.data();as d){<div class="section-head"><div><h2>{{d.total}} eventos retornados</h2><p>Vínculos reais por identificador; a consulta pode conter apenas parte da cadeia.</p></div></div><div class="timeline">@for(e of d.itens;track e.id){<article class="panel event" [id]="'event-'+e.id"><div class="event-head"><div class="movement"><span class="level">{{e.nivel_origem}}</span><span>→</span><span class="level">{{e.nivel_destino}}</span></div><small>Evento #{{e.id}} · PIAP #{{e.piap_id}} · {{e.criado_em}}</small><cr-badge [label]="e.piap_resumo?.status"/></div><h3>{{e.piap_resumo?.problema || 'Problema não informado'}}</h3><p>{{e.motivo}}</p><p class="muted">@if(e.campo_escalonado_id){Evento anterior: #{{e.campo_escalonado_id}} @if(e.escalonamento_anterior){· {{e.escalonamento_anterior.nivel_origem}} → {{e.escalonamento_anterior.nivel_destino}} · {{e.escalonamento_anterior.motivo}}}}@else{Sem vínculo anterior informado.}</p></article>}</div>}</cr-state>`})
++@if(r.data();as d){<div class="section-head"><div><h2>{{d.total}} eventos retornados</h2><p>Vínculos reais por identificador; a consulta pode conter apenas parte da cadeia.</p></div></div><div class="timeline">@for(e of d.itens;track e.id){<article class="panel event" [id]="'event-'+e.id"><div class="event-head"><div class="movement"><span class="level">{{e.nivel_origem}}</span><span>→</span><span class="level">{{e.nivel_destino}}</span></div><small>Evento #{{e.id}} · PIAP #{{e.piap_id}} · {{e.criado_em}}</small><cr-badge [label]="$safeNavigationMigration(e.piap_resumo?.status)"/></div><h3>{{e.piap_resumo?.problema || 'Problema não informado'}}</h3><p>{{e.motivo}}</p><p class="muted">@if(e.campo_escalonado_id){Evento anterior: #{{e.campo_escalonado_id}} @if(e.escalonamento_anterior){· {{e.escalonamento_anterior.nivel_origem}} → {{e.escalonamento_anterior.nivel_destino}} · {{e.escalonamento_anterior.motivo}}}}@else{Sem vínculo anterior informado.}</p></article>}</div>}</cr-state>`})
+ export class Escalations {api=inject(Api);r=new Resource<Envelope<Escalation>>();levels=levels;constructor(){this.load()}load(nivelOrigem='',nivelDestino=''){this.r.load(()=>this.api.escalations({nivelOrigem,nivelDestino}))}}
+diff -ru src/app/meetings.ts /tmp/tmp.gTIBU6iCwW/src/app/meetings.ts
+--- src/app/meetings.ts	2026-12-04 03:34:25.187597166 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/meetings.ts	2026-12-04 05:20:39.763787417 -0300
+@@ -1,9 +1,10 @@
+-import { Component, inject } from '@angular/core';
++import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+ import { RouterLink } from '@angular/router';
+ import { Api } from './api';
+ import { Envelope,Meeting } from './models';
+ import { Badge,Resource,State,levels } from './shared';
+-@Component({standalone:true,imports:[RouterLink,Badge,State],template:`
++@Component({standalone:true,imports:[RouterLink,Badge,State],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+ <div class="page-head"><div><div class="eyebrow">RITUAIS DE GOVERNANÇA</div><h1>Reuniões de rotina</h1><p>Consulte os encontros operacionais e suas atas por unidade e nível.</p></div><span class="tag">N1 — N5</span></div>
+ <form class="filters" (submit)="$event.preventDefault();load(p.value,n.value,t.value)"><label>Planta (ID)<input #p type="number" min="1" placeholder="Todas"></label><label>Nível<select #n><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><label>Turno<select #t><option value="">Todos</option><option value="A">A · Manhã</option><option value="B">B · Tarde</option><option value="C">C · Noite</option></select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
+ <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">
+diff -ru src/app/piaps.ts /tmp/tmp.gTIBU6iCwW/src/app/piaps.ts
+--- src/app/piaps.ts	2026-12-04 03:37:14.051252559 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/piaps.ts	2026-12-04 05:20:39.763787417 -0300
+@@ -1,9 +1,10 @@
+-import { Component, inject } from '@angular/core';
++import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+ import { RouterLink } from '@angular/router';
+ import { Api } from './api';
+ import { Envelope,Piap } from './models';
+ import { Badge,Resource,State,Records } from './shared';
+-@Component({standalone:true,imports:[RouterLink,Badge,State,Records],template:`
++@Component({standalone:true,imports:[RouterLink,Badge,State,Records],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+ <div class="page-head"><div><div class="eyebrow">DESVIOS OPERACIONAIS</div><h1>PIAPS</h1><p>Consulte problemas, contenções e evolução das tratativas.</p></div><span class="tag">Problema · Impacto · Ação</span></div>
+ <form class="filters" (submit)="$event.preventDefault();load(s.value,t.value)"><label>Status<select #s><option value="">Todos</option>@for(v of statuses;track v){<option>{{v}}</option>}</select></label><label>Top 3<select #t><option value="">Todos</option><option value="true">Somente Top 3</option><option value="false">Fora do Top 3</option></select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
+ <cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">
+diff -ru src/app/shared.ts /tmp/tmp.gTIBU6iCwW/src/app/shared.ts
+--- src/app/shared.ts	2026-12-04 03:32:13.596924265 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/shared.ts	2026-12-04 05:20:39.763787417 -0300
+@@ -1,4 +1,4 @@
+-import { Component, Input, Output, EventEmitter, signal, DestroyRef, inject } from '@angular/core';
++import { Component, Input, Output, EventEmitter, signal, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
+ import { Observable, Subscription } from 'rxjs';
+ import { CommonModule } from '@angular/common';
+ export class Resource<T> {
+@@ -9,16 +9,19 @@
+  this.active=fn().subscribe({next:v=>{this.data.set(v);this.loading.set(false)},error:e=>{this.loading.set(false);this.error.set(e.status===404?'Registro não encontrado.':'Não foi possível carregar os dados. Verifique a conexão e tente novamente.')}})}
+  retry(){if(this.last)this.load(this.last)}
+ }
+-@Component({selector:'cr-state',standalone:true,template:`
++@Component({selector:'cr-state',standalone:true,changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+  @if(loading){<div class="state" role="status"><span class="spinner"></span> Carregando dados…</div>}
+  @else if(error){<div class="state error" role="alert"><strong>{{error}}</strong><button (click)="retry.emit()">Tentar novamente</button></div>}
+  @else if(empty){<div class="state" role="status"><strong>Nenhum registro encontrado</strong><span>Revise os filtros e tente outra consulta.</span></div>}
+  @else{<ng-content/>}
+  `})
+ export class State { @Input() loading=false; @Input() error=''; @Input() empty=false; @Output() retry=new EventEmitter<void>(); }
+-@Component({selector:'cr-badge',standalone:true,template:'<span class="badge" [class]="tone">{{label || "Não informado"}}</span>'})
++@Component({selector:'cr-badge',standalone:true,changeDetection: ChangeDetectionStrategy.Eager,
++template:'<span class="badge" [class]="tone">{{label || "Não informado"}}</span>'})
+ export class Badge { @Input() label?:string; get tone(){const s=(this.label||'').toUpperCase();return /VERDE|CONCLUI|PRESENTE|NO_PRAZO/.test(s)?'good':/VERMELHO|ATRASO|ABERTO/.test(s)?'bad':/AMARELO|ATENCAO|ANALISE|TRATATIVA/.test(s)?'warn':'neutral'} }
+-@Component({selector:'cr-records',standalone:true,imports:[CommonModule],template:`
++@Component({selector:'cr-records',standalone:true,imports:[CommonModule],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+  @if(!rows.length){<p class="muted">Nenhum registro disponível.</p>}
+  @for(row of rows;track $index){<article class="record">
+  @for(entry of entries(row);track entry[0]){<div><small>{{label(entry[0])}}</small><p>{{format(entry[1])}}</p></div>}
+diff -ru src/app/summary.ts /tmp/tmp.gTIBU6iCwW/src/app/summary.ts
+--- src/app/summary.ts	2026-12-04 03:34:25.188902258 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/app/summary.ts	2026-12-04 05:20:39.763787417 -0300
+@@ -1,9 +1,10 @@
+-import { Component, inject, signal } from '@angular/core';
++import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+ import { ActivatedRoute,RouterLink } from '@angular/router';
+ import { Api } from './api';
+ import { Summary } from './models';
+ import { Badge,Records,Resource,State } from './shared';
+-@Component({standalone:true,imports:[RouterLink,Badge,State,Records],template:`
++@Component({standalone:true,imports:[RouterLink,Badge,State,Records],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+ <a class="back" routerLink="/reunioes">← Reuniões</a><div class="page-head"><div><div class="eyebrow">ATA DE ROTINA</div><h1>Resumo da reunião #{{id}}</h1><p>Histórico consolidado do ritual operacional.</p></div></div>
+ <cr-state [loading]="r.loading()" [error]="r.error()" (retry)="r.retry()">
+ @if(r.data();as d){<section class="panel summary-top"><div><span class="level">{{d.reuniao.nivel}}</span><h2>{{d.reuniao.planta?.nome || d.reuniao.planta_nome || d.reuniao.planta_id}}</h2><p>{{d.reuniao.data_reuniao}} · {{d.reuniao.dia_semana}}</p></div><cr-badge [label]="d.reuniao.status"/></section>
+diff -ru src/main.ts /tmp/tmp.gTIBU6iCwW/src/main.ts
+--- src/main.ts	2026-12-04 03:35:49.450117553 -0300
++++ /tmp/tmp.gTIBU6iCwW/src/main.ts	2026-12-04 05:20:40.319780299 -0300
+@@ -1,9 +1,10 @@
+ import { bootstrapApplication } from '@angular/platform-browser';
+-import { Component, inject, signal, provideZonelessChangeDetection } from '@angular/core';
+-import { provideHttpClient } from '@angular/common/http';
++import { Component, inject, signal, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
++import { provideHttpClient, withXhr } from '@angular/common/http';
+ import { provideRouter, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+ import { Api } from './app/api';
+-@Component({selector:'cr-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet],template:`
++@Component({selector:'cr-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet],changeDetection: ChangeDetectionStrategy.Eager,
++template:`
+  <a class="skip" href="#main">Ir para conteúdo</a>
+  <aside [class.open]="menu()"><div class="brand"><span class="brand-mark">CR</span><div><strong>CR Digital</strong><small>EXCELÊNCIA OPERACIONAL</small></div></div>
+  <div class="nav-caption">GESTÃO INDUSTRIAL</div>
+@@ -13,7 +14,7 @@
+  <div class="workspace"><header><button class="menu-toggle" aria-label="Alternar menu" [attr.aria-expanded]="menu()" (click)="menu.set(!menu())">☰</button><div class="breadcrumb">Operação industrial <span>/</span> Central de rotinas</div><div class="health"><i [class.up]="health()==='Disponível'"></i>{{health()}}</div></header><main id="main"><router-outlet/></main><footer>CR Digital · Gestão de rotinas industriais <span>Somente consulta</span></footer></div>
+  `})
+ class App { menu=signal(false); health=signal('Verificando serviço'); links=[{path:'/dashboard',label:'Visão operacional',icon:'▥'},{path:'/reunioes',label:'Reuniões',icon:'▤'},{path:'/piaps',label:'PIAPS',icon:'◉'},{path:'/escalonamentos',label:'Escalonamentos',icon:'⇧'}]; constructor(){inject(Api).health().subscribe({next:x=>this.health.set(x.status==='ok'?'Disponível':'Indisponível'),error:()=>this.health.set('Indisponível')})}}
+-bootstrapApplication(App,{providers:[provideZonelessChangeDetection(),provideHttpClient(),provideRouter([
++bootstrapApplication(App,{providers:[provideZonelessChangeDetection(),provideHttpClient(withXhr()),provideRouter([
+  {path:'',pathMatch:'full',redirectTo:'dashboard'},
+  {path:'dashboard',loadComponent:()=>import('./app/dashboard').then(m=>m.Dashboard)},
+  {path:'reunioes',loadComponent:()=>import('./app/meetings').then(m=>m.Meetings)},

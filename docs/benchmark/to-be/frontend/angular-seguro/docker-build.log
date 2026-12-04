@@ -1,0 +1,114 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.08kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.24
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine3.24
+#3 DONE 0.6s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.24
+#2 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 98B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/node:22-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 234.38kB 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/9] FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#7 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 0.0s done
+#7 sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 9.22kB / 9.22kB done
+#7 sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b 1.02kB / 1.02kB done
+#7 sha256:3ea06e4cb95e726ea6c6cc4377570ac4c4050d78710004cbd631ca809daf7e8e 611B / 611B done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [stage-1 2/9] RUN addgroup -g 1000 node && adduser -D -u 1000 -G node node
+#9 DONE 0.7s
+
+#10 [build 3/6] COPY package*.json ./
+#10 DONE 1.5s
+
+#11 [build 4/6] RUN --mount=type=secret,id=proxy_ca,required=false if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm ci --strict-ssl=true
+#11 8.803
+#11 8.803 added 267 packages, and audited 268 packages in 8s
+#11 8.803
+#11 8.803 79 packages are looking for funding
+#11 8.803   run `npm fund` for details
+#11 8.804
+#11 8.804 found 0 vulnerabilities
+#11 8.805 npm notice
+#11 8.805 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#11 8.805 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 8.805 npm notice To update run: npm install -g npm@12.2.3
+#11 8.805 npm notice
+#11 DONE 8.9s
+
+#12 [build 5/6] COPY . .
+#12 DONE 2.7s
+
+#13 [build 6/6] RUN npm run build
+#13 3.395
+#13 3.395 > cr-digital-frontend@1.0.0 build
+#13 3.395 > ng build
+#13 3.395
+#13 4.293 ❯ Building...
+#13 8.793 ✔ Building...
+#13 8.795 Initial chunk files | Names         |  Raw size | Estimated transfer size
+#13 8.795 main-JCPHRQ7O.js    | main          | 272.72 kB |                74.90 kB
+#13 8.795 styles-Y5QEEWSF.css | styles        |   7.42 kB |                 2.05 kB
+#13 8.795
+#13 8.795                     | Initial total | 280.14 kB |                76.94 kB
+#13 8.795
+#13 8.795 Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+#13 8.795 chunk-DcNeyJ-t.js   | dashboard     |   6.01 kB |                 2.38 kB
+#13 8.795 chunk-CmN9af4g.js   | piaps         |   4.21 kB |                 1.80 kB
+#13 8.795 chunk-B1lIjQdz.js   | meetings      |   3.91 kB |                 1.69 kB
+#13 8.795 chunk-Bw58myCX.js   | summary       |   3.79 kB |                 1.49 kB
+#13 8.795 chunk-B_9V5rQn.js   | escalations   |   3.64 kB |                 1.57 kB
+#13 8.795 chunk--555afR5.js   | -             |   3.52 kB |                 1.47 kB
+#13 8.795
+#13 8.795 Application bundle generation complete. [4.500 seconds] - 2026-12-04T08:20:14.836Z
+#13 8.795
+#13 8.796 Output location: /app/dist/cr-digital
+#13 8.796
+#13 DONE 8.9s
+
+#14 [stage-1 3/9] COPY --from=build /usr/local/bin/node /usr/local/bin/node
+#14 DONE 0.2s
+
+#15 [stage-1 4/9] COPY --from=build /usr/lib/libstdc++.so.6* /usr/lib/
+#15 DONE 0.4s
+
+#16 [stage-1 5/9] COPY --from=build /usr/lib/libgcc_s.so.1 /usr/lib/
+#16 DONE 0.4s
+
+#17 [stage-1 6/9] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#17 DONE 0.5s
+
+#18 [stage-1 7/9] WORKDIR /app
+#18 DONE 0.5s
+
+#19 [stage-1 8/9] COPY --from=build --chown=node:node /app/dist ./dist
+#19 DONE 0.4s
+
+#20 [stage-1 9/9] COPY --chown=node:node server.cjs ./
+#20 DONE 0.4s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 1.0s done
+#21 writing image sha256:9474a0d720df43b1d2d2e460075e4f865186c3216f84684da54da973e02e9f3d done
+#21 naming to docker.io/library/cr-digital-angular-seguro-frontend done
+#21 DONE 1.0s

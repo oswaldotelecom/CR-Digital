@@ -1,0 +1,31 @@
+--- tsconfig.json	2026-12-04 03:32:13.587262411 -0300
++++ /tmp/tmp.gTIBU6iCwW/tsconfig.json	2026-12-04 05:20:41.819761095 -0300
+@@ -1 +1,27 @@
+-{"compilerOptions":{"target":"ES2022","module":"ES2022","moduleResolution":"bundler","strict":true,"experimentalDecorators":true,"skipLibCheck":true,"lib":["ES2022","DOM"],"useDefineForClassFields":false},"angularCompilerOptions":{"strictTemplates":true},"files":["src/main.ts"]}
++{
++  "compilerOptions": {
++    "target": "ES2022",
++    "module": "ES2022",
++    "moduleResolution": "bundler",
++    "strict": true,
++    "experimentalDecorators": true,
++    "skipLibCheck": true,
++    "lib": [
++      "ES2022",
++      "DOM"
++    ],
++    "useDefineForClassFields": false
++  },
++  "angularCompilerOptions": {
++    "extendedDiagnostics": {
++      "checks": {
++        "nullishCoalescingNotNullable": "suppress",
++        "optionalChainNotNullable": "suppress"
++      }
++    },
++    "strictTemplates": true
++  },
++  "files": [
++    "src/main.ts"
++  ]
++}
