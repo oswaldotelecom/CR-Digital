@@ -1,0 +1,102 @@
+diff --git a/frontend/Dockerfile b/frontend/Dockerfile
+index 66a691a..f05f889 100644
+--- a/frontend/Dockerfile
++++ b/frontend/Dockerfile
+@@ -5,6 +5,8 @@ RUN --mount=type=secret,id=proxy_ca,required=false if [ -f /run/secrets/proxy_ca
+ COPY . .
+ RUN npm run build
+ FROM node:22-alpine
++# The runtime uses only Node and built-in modules, not the bundled npm toolchain.
++RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+ WORKDIR /app
+ COPY --from=build --chown=node:node /app/dist ./dist
+ COPY --chown=node:node server.cjs ./
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index 6dfb97e..782c038 100644
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -1679,19 +1679,6 @@
+         }
+       }
+     },
+-    "node_modules/@isaacs/fs-minipass": {
+-      "version": "4.0.1",
+-      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+-      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+-      "dev": true,
+-      "license": "ISC",
+-      "dependencies": {
+-        "minipass": "^7.0.4"
+-      },
+-      "engines": {
+-        "node": ">=18.0.0"
+-      }
+-    },
+     "node_modules/@istanbuljs/schema": {
+       "version": "0.1.6",
+       "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
+@@ -3871,16 +3858,6 @@
+         "url": "https://paulmillr.com/funding/"
+       }
+     },
+-    "node_modules/chownr": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+-      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/cli-cursor": {
+       "version": "5.0.0",
+       "resolved": "https://registry.npmjs.org/cli-cursor/-/cli-cursor-5.0.0.tgz",
+@@ -7032,30 +7009,13 @@
+       }
+     },
+     "node_modules/tar": {
+-      "version": "7.5.24",
+-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+-      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "@isaacs/fs-minipass": "^4.0.0",
+-        "chownr": "^3.0.0",
+-        "minipass": "^7.1.2",
+-        "minizlib": "^3.1.0",
+-        "yallist": "^5.0.0"
+-      },
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+-    "node_modules/tar/node_modules/yallist": {
+-      "version": "5.0.0",
+-      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+-      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
++      "version": "8.1.2",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.1.2.tgz",
++      "integrity": "sha512-yzdgDKPqRFlEYBtTJVP91hT2zyTwadRzAALlGccmGhNYucV2iJyShQLTdSAh/YY9efLmjNjkktsvAwhVg6Sifw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "engines": {
+-        "node": ">=18"
++        "node": ">=22"
+       }
+     },
+     "node_modules/tinyglobby": {
+diff --git a/frontend/package.json b/frontend/package.json
+index 38a4c02..6710d00 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -28,5 +28,8 @@
+     "@angular/compiler-cli": "^20.3.36",
+     "@playwright/test": "^1.65.2",
+     "typescript": "~5.9.2"
++  },
++  "overrides": {
++    "tar": "8.1.2"
+   }
+ }

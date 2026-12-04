@@ -1,0 +1,14 @@
+inicial-dados.txt OK: checksums, colunas, constraints idênticos
+original-antes-dados.txt OK: checksums, colunas, constraints idênticos
+original-aplicado-dados.txt OK: checksums, colunas, constraints idênticos
+original-reaplicado-dados.txt OK: checksums, colunas, constraints idênticos
+original-reiniciado-dados.txt OK: checksums, colunas, constraints idênticos
+reaplicado-dados.txt OK: checksums, colunas, constraints idênticos
+reiniciado-dados.txt OK: checksums, colunas, constraints idênticos
+inicial-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+original-aplicado-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+original-reaplicado-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+original-reiniciado-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+reaplicado-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+reiniciado-indices.txt OK: 23 definições válidas, idênticas às da issue #3
+Total 424425; CSVs originais confirmados; nenhuma duplicidade ou perda observada

@@ -1,0 +1,2 @@
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O        PIDS
+e10a71789850   pgr-postgres   7.88%     197.3MiB / 16GiB    1.20%     1.32kB / 126B   1.84MB / 287MB   123

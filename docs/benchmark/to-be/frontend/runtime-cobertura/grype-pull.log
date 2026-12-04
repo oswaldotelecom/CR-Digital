@@ -1,0 +1,15 @@
+latest: Pulling from anchore/grype
+6ef857b47787: Pulling fs layer
+4f85ae0922d9: Pulling fs layer
+cd43ac078bfc: Pulling fs layer
+6ef857b47787: Verifying Checksum
+6ef857b47787: Download complete
+6ef857b47787: Pull complete
+4f85ae0922d9: Download complete
+4f85ae0922d9: Pull complete
+cd43ac078bfc: Verifying Checksum
+cd43ac078bfc: Download complete
+cd43ac078bfc: Pull complete
+Digest: sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
+Status: Downloaded newer image for anchore/grype:latest
+docker.io/anchore/grype:latest

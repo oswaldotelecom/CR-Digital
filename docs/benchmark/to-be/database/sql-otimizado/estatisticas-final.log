@@ -1,0 +1,23 @@
+      relname       | n_live_tup | n_dead_tup | last_analyze | last_autoanalyze 
+--------------------+------------+------------+--------------+------------------
+ comentario         |          0 |          0 |              | 
+ dashboard_snapshot |          0 |          0 |              | 
+ escalonamento      |          0 |          0 |              | 
+ indicador          |          0 |          0 |              | 
+ indicador_valor    |          0 |          0 |              | 
+ meta_indicador     |          0 |          0 |              | 
+ pessoa             |          0 |          0 |              | 
+ piap               |          0 |          0 |              | 
+ pilar              |          0 |          0 |              | 
+ plano_acao         |          0 |          0 |              | 
+ planta             |          0 |          0 |              | 
+ reuniao            |          0 |          0 |              | 
+ reuniao_pilar      |          0 |          0 |              | 
+ reuniao_usuario    |          0 |          0 |              | 
+(14 rows)
+
+ outras_sessoes_ativas 
+-----------------------
+                     0
+(1 row)
+

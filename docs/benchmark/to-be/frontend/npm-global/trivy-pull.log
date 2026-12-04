@@ -1,0 +1,19 @@
+latest: Pulling from aquasec/trivy
+7b229517ed22: Pulling fs layer
+82ef52dae778: Pulling fs layer
+7bf7b88f0919: Pulling fs layer
+80797454ceb7: Pulling fs layer
+80797454ceb7: Waiting
+7b229517ed22: Download complete
+82ef52dae778: Verifying Checksum
+82ef52dae778: Download complete
+7b229517ed22: Pull complete
+80797454ceb7: Download complete
+82ef52dae778: Pull complete
+7bf7b88f0919: Verifying Checksum
+7bf7b88f0919: Download complete
+7bf7b88f0919: Pull complete
+80797454ceb7: Pull complete
+Digest: sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+Status: Downloaded newer image for aquasec/trivy:latest
+docker.io/aquasec/trivy:latest

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CrDigital.Api/CrDigital.Api.csproj" />
+  <Project Path="CrDigital.Tests/CrDigital.Tests.csproj" />
+</Solution>

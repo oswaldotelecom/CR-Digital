@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      args:
+        DOTNET_SDK_IMAGE: ${DOTNET_SDK_IMAGE:-mcr.microsoft.com/dotnet/sdk:10.0}
+        DOTNET_ASPNET_IMAGE: ${DOTNET_ASPNET_IMAGE:-mcr.microsoft.com/dotnet/aspnet:10.0}
+    environment:
+      ASPNETCORE_URLS: http://+:3300
+      PGR_DB_HOST: ${PGR_DB_HOST:-pgr-postgres}
+      PGR_DB_PORT: ${CR_DB_PORT:-5432}
+      PGR_DB_NAME: ${PGR_DB_NAME:-pgr_teste}
+      PGR_DB_USER: ${PGR_DB_USER:-pgr_dev}
+      PGR_DB_PASSWORD: ${PGR_DB_PASSWORD:-pgr_dev_password}
+    ports:
+      - "${CR_API_PORT:-3300}:3300"
+    networks:
+      - postgres
+    # The database lives in an external Compose project; depends_on cannot refer to it.
+    # Readiness uses the real DB-backed /health, not just an open TCP port.
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/3300; printf 'GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; IFS= read -r status <&3; [[ \"$$status\" == *' 200 '* ]]"]
+      interval: 5s
+      timeout: 15s
+      retries: 4
+      start_period: 5s
+networks:
+  postgres:
+    external: true
+    name: ${PGR_DOCKER_NETWORK:-cr-digital_default}

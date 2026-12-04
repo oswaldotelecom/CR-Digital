@@ -1,0 +1,21 @@
+frontend-1  | node:fs:440
+frontend-1  |     return binding.readFileUtf8(path, stringToFlags(options.flag));
+frontend-1  |                    ^
+frontend-1  |
+frontend-1  | Error: EACCES: permission denied, open '/app/server.cjs'
+frontend-1  |     at Object.readFileSync (node:fs:440:20)
+frontend-1  |     at defaultLoadImpl (node:internal/modules/cjs/loader:1122:17)
+frontend-1  |     at loadSource (node:internal/modules/cjs/loader:1808:20)
+frontend-1  |     at Object..js (node:internal/modules/cjs/loader:1906:44)
+frontend-1  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
+frontend-1  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
+frontend-1  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+frontend-1  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+frontend-1  |     at node:internal/main/run_main_module:36:49 {
+frontend-1  |   errno: -13,
+frontend-1  |   code: 'EACCES',
+frontend-1  |   syscall: 'open',
+frontend-1  |   path: '/app/server.cjs'
+frontend-1  | }
+frontend-1  |
+frontend-1  | Node.js v22.23.5

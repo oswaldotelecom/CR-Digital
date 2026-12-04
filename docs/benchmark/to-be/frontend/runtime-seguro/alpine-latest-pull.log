@@ -1,0 +1,8 @@
+latest: Pulling from library/alpine
+916b0eb93fde: Pulling fs layer
+916b0eb93fde: Verifying Checksum
+916b0eb93fde: Download complete
+916b0eb93fde: Pull complete
+Digest: sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+Status: Downloaded newer image for alpine:latest
+docker.io/library/alpine:latest

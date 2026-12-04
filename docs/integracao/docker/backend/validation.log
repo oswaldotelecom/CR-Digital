@@ -1,0 +1,5 @@
+PASS: checksums, contagens, constraints e colunas do clone correspondem ao original pelo SQL versionado de Cleitinho
+PASS: índices da base original inalterados
+PASS: código da API, contratos, testes, frontend, SQL, legado e benchmarks inalterados
+PASS: configuração padrão Compose válida
+PASS: 6 corpos, 39 comparações, health offline e recuperado

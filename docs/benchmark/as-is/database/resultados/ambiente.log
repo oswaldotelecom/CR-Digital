@@ -1,0 +1,30 @@
+2026-12-04T05:59:47Z
+6a617ef11ca85ce3202e519338b6000863130699
+cleitinho/issue-3-as-is
+42540047c640d51b40fd97557a9b8c01249ab1ec
+Linux 6.18.64 x86_64
+5
+               total        used        free      shared  buff/cache   available
+Mem:           18007         810       17188          19         326       17197
+Swap:              0           0           0
+29.9.2
+Docker Compose version v2.40.3
+image=sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635 configured_image=postgres:16-alpine cpus=0 memory=0 shm=67108864
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O        PIDS
+e10a71789850   pgr-postgres   1.66%     143.4MiB / 16GiB    0.88%     1.25kB / 126B   1.82MB / 287MB   119
+/run/postgresql:5432 - accepting connections
+82a24992794e3e493c873e0c121468c55ea82759ed47b25864db54690158380b  sql/schema.sql
+5f2e9e622d457f67592dcd924219d349eb3e3059b840fc46830d296a1147fd23  sql/dados/comentario.csv
+a1bdf85cbdf6ebfae5ac12eb119e116a618894aa952a3afca57d56bcdfedbc3a  sql/dados/dashboard_snapshot.csv
+21b5b58d07975308d30b31305affd97fb0c94e0c373c33a6874c8a007719eb48  sql/dados/escalonamento.csv
+0e5ff6c970db301c27610a75bc632dc3233cd32555c4022f03864288c477a369  sql/dados/indicador.csv
+3d0569f165f34d2a86d25bac004201dfe049bd0e7f34ae9f49ed58388569a6c9  sql/dados/indicador_valor.csv
+056b207c188e987a7af4aea99cd469b58f86c48f2a64b7ccd7f38902155eedc7  sql/dados/meta_indicador.csv
+84830a968905fdddf6fdd454703cfe1db1c795459e79e4e7e9d8ad58d92e91bc  sql/dados/pessoa.csv
+66d50b02036d5ffbaea90fe691c7ef3ac2ee876746cba899e8f3b22c34ffcd96  sql/dados/piap.csv
+883f4b5d2a0758b3ce7063f8bbc0f60505250983f4f4cc94641c44f895a25314  sql/dados/pilar.csv
+ece5eee766eead3bdbb3a6800e7fbdba0e0e4762dcefcb5fa8f648c11a43150c  sql/dados/plano_acao.csv
+b47bfca21ad3802623c69fc5729b9a2b368cb3157addbd733f9cc34b316bd174  sql/dados/planta.csv
+ee08fd962108a2a9e13befd5f6f5ec585b2e1cec439a69633f145546d25d3d21  sql/dados/reuniao.csv
+36a489feebbc6f2281d2e3abfe5bcf687ab5344332066c2fd01e812791eae1ed  sql/dados/reuniao_pilar.csv
+d274afc145853e092d45fae5677bd030159005f56d2c5e8b6652762d359e9e53  sql/dados/reuniao_usuario.csv

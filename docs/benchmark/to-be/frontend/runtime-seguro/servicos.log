@@ -1,0 +1,19 @@
+cr-digital-runtime-seguro-frontend-1 cr-digital-runtime-seguro-frontend Up 24 seconds 0.0.0.0:4205->4200/tcp, [::]:4205->4200/tcp
+npm-global-frontend-frontend-1 npm-global-frontend-frontend Up 19 minutes 0.0.0.0:4204->4200/tcp, [::]:4204->4200/tcp
+npm-global-backend-backend-1 npm-global-backend-backend Up 21 minutes (healthy) 0.0.0.0:3304->3300/tcp, [::]:3304->3300/tcp
+pgr-postgres-integracao-final postgres:16-alpine Up 23 minutes (healthy) 127.0.0.1:55440->5432/tcp
+cr-digital-angular-seguro-frontend-1 cr-digital-angular-seguro-frontend Up 33 minutes 0.0.0.0:4203->4200/tcp, [::]:4203->4200/tcp
+frontend-frontend-1 frontend-frontend Up 44 minutes 0.0.0.0:4202->4200/tcp, [::]:4202->4200/tcp
+backend-backend-1 backend-backend Up About an hour (healthy) 0.0.0.0:3303->3300/tcp, [::]:3303->3300/tcp
+pgr-postgres postgres:16-alpine Up About an hour (healthy) 0.0.0.0:55432->5432/tcp, [::]:55432->5432/tcp
+cr-digital-runtime-seguro-frontend-1
+pgr-postgres-integracao-final
+npm-global-backend-backend-1
+npm-global-frontend-frontend-1
+
+Node v22.23.5 UID 1000 OpenSSL Node 3.5.9 zlib Node 1.3.1-e00f703 API_TARGET http://backend:3300
+HTTP 200
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:54:48.8390104Z","consultasAcumuladas":390}
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+{"status":"ok","servico":"cr-digital-legado","banco":"postgres","ultimaRequisicaoEm":"2026-12-04T08:54:49.0129213Z","consultasAcumuladas":391}

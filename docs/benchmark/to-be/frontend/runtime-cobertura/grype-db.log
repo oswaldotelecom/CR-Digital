@@ -1,0 +1,3 @@
+[0000]  WARN unable to check for vulnerability database update
+[0000] ERROR unable to update vulnerability database: check for vulnerability database update failed: unable to download listing: Get "https://grype.anchore.io/databases/v6/latest.json": Forbidden
+status=1

@@ -1,0 +1,54 @@
+UTC 2026-12-04T05:59:30Z
+6a617ef11ca85ce3202e519338b6000863130699
+42540047c640d51b40fd97557a9b8c01249ab1ec
+docs/issue-4-frontend-as-is
+Arquivos versionados no baseline:
+README.md
+docker-compose.yml
+docs/use-cases.md
+legado/GerenciadorCrDigital.cs
+legado/Legado.csproj
+legado/MotorIndicadoresLegado.cs
+legado/ProcessadorOcorrenciasRotina.cs
+legado/Program.cs
+legado/README.md
+scripts/carga.ps1
+scripts/carga.sh
+scripts/gerar-dados.js
+sql/dados/comentario.csv
+sql/dados/dashboard_snapshot.csv
+sql/dados/escalonamento.csv
+sql/dados/indicador.csv
+sql/dados/indicador_valor.csv
+sql/dados/meta_indicador.csv
+sql/dados/pessoa.csv
+sql/dados/piap.csv
+sql/dados/pilar.csv
+sql/dados/plano_acao.csv
+sql/dados/planta.csv
+sql/dados/reuniao.csv
+sql/dados/reuniao_pilar.csv
+sql/dados/reuniao_usuario.csv
+sql/schema.sql
+Diferenças em legado, SQL e scripts:
+Rotas, métodos, limites, formato:
+baseline-legado:legado/Program.cs:38:    public static int LimitePadraoReunioes = 12;
+baseline-legado:legado/Program.cs:39:    public static int LimitePadraoSnapshots = 10;
+baseline-legado:legado/Program.cs:40:    public static int LimitePadraoPiaps = 12;
+baseline-legado:legado/Program.cs:41:    public static int LimitePadraoEscalonamentos = 15;
+baseline-legado:legado/Program.cs:265:            if (metodo != "GET")
+baseline-legado:legado/Program.cs:275:            if (caminho == "/health" || caminho == "/health/")
+baseline-legado:legado/Program.cs:286:            if (caminho == "/api/reunioes" || caminho == "/api/reunioes/")
+baseline-legado:legado/Program.cs:288:                var plantaIdParam = req.QueryString["plantaId"];
+baseline-legado:legado/Program.cs:289:                var nivelParam = req.QueryString["nivel"];
+baseline-legado:legado/Program.cs:290:                var turnoParam = req.QueryString["turno"];
+baseline-legado:legado/Program.cs:305:            if (caminho.StartsWith("/api/dashboard/", StringComparison.Ordinal))
+baseline-legado:legado/Program.cs:309:                var janelaDiasTexto = req.QueryString["dias"];
+baseline-legado:legado/Program.cs:323:            if (caminho == "/api/piaps" || caminho == "/api/piaps/")
+baseline-legado:legado/Program.cs:325:                var statusFiltro = req.QueryString["status"];
+baseline-legado:legado/Program.cs:326:                var apenasTop3 = req.QueryString["top3"];
+baseline-legado:legado/Program.cs:339:            if (caminho == "/api/escalonamentos" || caminho == "/api/escalonamentos/")
+baseline-legado:legado/Program.cs:341:                var nivelOrigemFiltro = req.QueryString["nivelOrigem"];
+baseline-legado:legado/Program.cs:342:                var nivelDestinoFiltro = req.QueryString["nivelDestino"];
+baseline-legado:legado/Program.cs:355:            if (caminho.StartsWith("/api/reunioes/", StringComparison.Ordinal) &&
+baseline-legado:legado/Program.cs:452:        res.ContentType = "application/json; charset=utf-8";

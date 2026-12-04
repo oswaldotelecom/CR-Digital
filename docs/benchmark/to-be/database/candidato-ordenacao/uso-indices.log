@@ -1,0 +1,27 @@
+ schemaname |      relname       |                indexrelname                 | idx_scan | idx_tup_read | idx_tup_fetch 
+------------+--------------------+---------------------------------------------+----------+--------------+---------------
+ public     | comentario         | comentario_pkey                             |        2 |        50000 |             0
+ public     | comentario         | idx_comentario_entidade_criado_em           |      435 |          342 |           342
+ public     | dashboard_snapshot | dashboard_snapshot_pkey                     |        2 |        24000 |             0
+ public     | dashboard_snapshot | idx_dashboard_snapshot_planta_periodo_id    |       39 |          390 |           390
+ public     | escalonamento      | escalonamento_pkey                          |      344 |        27880 |          1434
+ public     | escalonamento      | idx_escalonamento_piap_id                   |      402 |          699 |           699
+ public     | indicador          | indicador_pkey                              |      264 |          264 |           264
+ public     | indicador_valor    | idx_indicador_valor_planta_periodo          |      337 |        69124 |          1056
+ public     | indicador_valor    | idx_indicador_valor_reuniao                 |       39 |          156 |             0
+ public     | indicador_valor    | indicador_valor_pkey                        |        1 |        64000 |             0
+ public     | meta_indicador     | idx_meta_indicador_planta_indicador_periodo |     2778 |         2778 |          2778
+ public     | meta_indicador     | meta_indicador_pkey                         |        0 |            0 |             0
+ public     | pessoa             | pessoa_pkey                                 |        0 |            0 |             0
+ public     | piap               | idx_piap_reuniao                            |      436 |         8369 |           369
+ public     | piap               | piap_pkey                                   |     1069 |         9926 |          1926
+ public     | pilar              | pilar_pkey                                  |      396 |          396 |           396
+ public     | plano_acao         | idx_plano_acao_reuniao                      |      436 |        18369 |           369
+ public     | plano_acao         | plano_acao_pkey                             |        1 |        18000 |             0
+ public     | planta             | planta_codigo_key                           |        0 |            0 |             0
+ public     | planta             | planta_pkey                                 |      924 |          924 |           924
+ public     | reuniao            | reuniao_pkey                                |      158 |        42634 |          2634
+ public     | reuniao_pilar      | reuniao_pilar_pkey                          |      870 |         5220 |          5220
+ public     | reuniao_usuario    | reuniao_usuario_pkey                        |      870 |         3480 |          3480
+(23 rows)
+

@@ -1,0 +1,81 @@
+ Network cr-digital-db-integracao-final_default  Creating
+ Network cr-digital-db-integracao-final_default  Created
+ Volume cr-digital-db-integracao-final_pgr_postgres_data  Creating
+ Volume cr-digital-db-integracao-final_pgr_postgres_data  Created
+ Container pgr-postgres-integracao-final  Creating
+ Container pgr-postgres-integracao-final  Created
+ Container pgr-postgres-integracao-final  Starting
+ Container pgr-postgres-integracao-final  Started
+ Container pgr-postgres-integracao-final  Waiting
+ Container pgr-postgres-integracao-final  Healthy
+BEGIN
+ pg_advisory_xact_lock
+-----------------------
+
+(1 row)
+
+SET
+DO
+Inicializando esquema e CSVs versionados
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 12
+COPY 180
+COPY 6
+COPY 4
+COPY 20000
+COPY 80000
+COPY 120000
+COPY 64000
+COPY 64000
+COPY 12000
+COPY 18000
+COPY 8000
+COPY 13223
+COPY 25000
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+Aplicando oito indices aprovados
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+OK: 14 tabelas, 424425 registros, oito indices aprovados

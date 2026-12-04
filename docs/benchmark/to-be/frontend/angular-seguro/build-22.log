@@ -1,0 +1,23 @@
+
+> cr-digital-frontend@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-JCPHRQ7O.js    | main          | 272.72 kB |                74.90 kB
+styles-Y5QEEWSF.css | styles        |   7.42 kB |                 2.05 kB
+
+                    | Initial total | 280.14 kB |                76.94 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-DcNeyJ-t.js   | dashboard     |   6.01 kB |                 2.38 kB
+chunk-CmN9af4g.js   | piaps         |   4.21 kB |                 1.80 kB
+chunk-B1lIjQdz.js   | meetings      |   3.91 kB |                 1.69 kB
+chunk-Bw58myCX.js   | summary       |   3.79 kB |                 1.49 kB
+chunk-B_9V5rQn.js   | escalations   |   3.64 kB |                 1.57 kB
+chunk--555afR5.js   | -             |   3.52 kB |                 1.47 kB
+
+Application bundle generation complete. [3.770 seconds] - 2026-12-04T08:19:36.429Z
+
+Output location: /workspace/CR-Digital/frontend/dist/cr-digital

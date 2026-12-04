@@ -1,0 +1,23 @@
+CREATE DATABASE
+BEGIN
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+pgr_issue4_integracao|PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+idx_comentario_entidade
+idx_dashboard_snapshot_planta_periodo_id
+idx_escalonamento_piap_id
+idx_indicador_valor_planta_periodo
+idx_indicador_valor_reuniao
+idx_meta_indicador_planta_indicador_periodo
+idx_piap_reuniao
+idx_plano_acao_reuniao
+20000
+8000
+12000

@@ -1,0 +1,37 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 823B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 740B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 ...
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#4 ERROR: failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://[URL assinada omitida]": Forbidden
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 CANCELED
+------
+ > [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0:
+------
+Dockerfile:11
+
+--------------------
+
+   9 |     COPY CrDigital.Api/ CrDigital.Api/
+
+  10 |     RUN dotnet publish CrDigital.Api/CrDigital.Api.csproj -c Release --no-restore -o /app
+
+  11 | >>> FROM ${DOTNET_ASPNET_IMAGE}
+
+  12 |     WORKDIR /app
+
+  13 |     COPY --from=build /app .
+
+--------------------
+
+failed to solve: mcr.microsoft.com/dotnet/aspnet:10.0: failed to resolve source metadata for mcr.microsoft.com/dotnet/aspnet:10.0: failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://[URL assinada omitida]": Forbidden
+

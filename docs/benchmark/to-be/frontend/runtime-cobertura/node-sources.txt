@@ -1,0 +1,3 @@
+deps/openssl/openssl/VERSION.dat status=0
+deps/zlib/zlib.h status=0
+deps/zlib/zlib.gyp status=0

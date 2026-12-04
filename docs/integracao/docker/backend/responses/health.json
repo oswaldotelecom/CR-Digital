@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "servico": "cr-digital-legado",
+  "banco": "postgres",
+  "ultimaRequisicaoEm": "2026-12-04T07:30:37.0514385Z",
+  "consultasAcumuladas": 12
+}

@@ -1,0 +1,40 @@
+pgr-postgres  | waiting for server to shut down....2026-12-04 05:30:17.788 UTC [41] LOG:  received fast shutdown request
+pgr-postgres  | 2026-12-04 05:30:17.788 UTC [41] LOG:  aborting any active transactions
+pgr-postgres  | 2026-12-04 05:30:17.790 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+pgr-postgres  | 2026-12-04 05:30:17.792 UTC [42] LOG:  shutting down
+pgr-postgres  | 2026-12-04 05:30:17.792 UTC [42] LOG:  checkpoint starting: shutdown immediate
+pgr-postgres  | 2026-12-04 05:30:17.916 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.116 s, total=0.125 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE8, redo lsn=0/1949CE8
+pgr-postgres  | 2026-12-04 05:30:17.921 UTC [41] LOG:  database system is shut down
+pgr-postgres  |  done
+pgr-postgres  | server stopped
+pgr-postgres  | 
+pgr-postgres  | PostgreSQL init process complete; ready for start up.
+pgr-postgres  | 
+pgr-postgres  | 2026-12-04 05:30:18.007 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres  | 2026-12-04 05:30:18.008 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres  | 2026-12-04 05:30:18.008 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres  | 2026-12-04 05:30:18.009 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres  | 2026-12-04 05:30:18.011 UTC [57] LOG:  database system was shut down at 2026-12-04 05:30:17 UTC
+pgr-postgres  | 2026-12-04 05:30:18.014 UTC [1] LOG:  database system is ready to accept connections
+pgr-postgres  | 2026-12-04 05:32:43.535 UTC [55] LOG:  checkpoint starting: immediate force wait
+pgr-postgres  | 2026-12-04 05:32:43.868 UTC [55] LOG:  checkpoint complete: wrote 7764 buffers (47.4%); 0 WAL file(s) added, 0 removed, 9 recycled; write=0.234 s, sync=0.089 s, total=0.333 s; sync files=142, longest=0.012 s, average=0.001 s; distance=149996 kB, estimate=149996 kB; lsn=0/ABC50C0, redo lsn=0/ABC5088
+pgr-postgres  | 
+pgr-postgres  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+pgr-postgres  | 
+pgr-postgres  | 2026-12-04 05:59:01.163 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres  | 2026-12-04 05:59:01.163 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres  | 2026-12-04 05:59:01.163 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres  | 2026-12-04 05:59:01.166 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres  | 2026-12-04 05:59:01.171 UTC [35] LOG:  database system was interrupted; last known up at 2026-12-04 05:32:43 UTC
+pgr-postgres  | 2026-12-04 05:59:01.314 UTC [42] FATAL:  the database system is starting up
+pgr-postgres  | 2026-12-04 05:59:03.743 UTC [35] LOG:  database system was not properly shut down; automatic recovery in progress
+pgr-postgres  | 2026-12-04 05:59:03.754 UTC [35] LOG:  redo starts at 0/ABC5088
+pgr-postgres  | 2026-12-04 05:59:03.755 UTC [35] WARNING:  could not open directory "base/16616": No such file or directory
+pgr-postgres  | 2026-12-04 05:59:03.755 UTC [35] CONTEXT:  WAL redo at 0/ABC5138 for Database/DROP: dir 1663/16616
+pgr-postgres  | 2026-12-04 05:59:03.755 UTC [35] WARNING:  some useless files may be left behind in old database directory "base/16616"
+pgr-postgres  | 2026-12-04 05:59:03.755 UTC [35] CONTEXT:  WAL redo at 0/ABC5138 for Database/DROP: dir 1663/16616
+pgr-postgres  | 2026-12-04 05:59:03.756 UTC [35] LOG:  invalid record length at 0/ABC5200: expected at least 24, got 0
+pgr-postgres  | 2026-12-04 05:59:03.756 UTC [35] LOG:  redo done at 0/ABC51C8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+pgr-postgres  | 2026-12-04 05:59:03.760 UTC [33] LOG:  checkpoint starting: end-of-recovery immediate wait
+pgr-postgres  | 2026-12-04 05:59:03.764 UTC [33] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/ABC5200, redo lsn=0/ABC5200
+pgr-postgres  | 2026-12-04 05:59:03.771 UTC [1] LOG:  database system is ready to accept connections

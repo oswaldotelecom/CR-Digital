@@ -1,0 +1,5 @@
+PASS: código legado e massa originais preservados
+PASS: evidências AS-IS preservadas
+PASS: inventário de índices inalterado
+PASS: contagens originais
+PASS: 198 respostas HTTP 200, 420 consultas, 198 equivalências, 39 regressões, 6 rotas OpenAPI, 6 prints, 12 amostras cumulativas DB

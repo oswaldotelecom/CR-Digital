@@ -1,0 +1,110 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.31kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 98B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/node:22-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#5 DONE 0.0s
+
+#6 [stage-1 1/9] FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 2.31kB done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [build 3/6] COPY package*.json ./
+#9 ...
+
+#10 [stage-1 2/9] RUN addgroup -g 1000 node && adduser -D -u 1000 -G node node
+#10 DONE 0.7s
+
+#9 [build 3/6] COPY package*.json ./
+#9 DONE 2.7s
+
+#11 [build 4/6] RUN --mount=type=secret,id=proxy_ca,required=false if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm ci --strict-ssl=true
+#11 9.204
+#11 9.204 added 267 packages, and audited 268 packages in 8s
+#11 9.204
+#11 9.204 79 packages are looking for funding
+#11 9.204   run `npm fund` for details
+#11 9.205
+#11 9.205 found 0 vulnerabilities
+#11 9.206 npm notice
+#11 9.206 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#11 9.206 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 9.206 npm notice To update run: npm install -g npm@12.2.3
+#11 9.206 npm notice
+#11 DONE 9.3s
+
+#12 [build 5/6] COPY . .
+#12 DONE 2.9s
+
+#13 [build 6/6] RUN npm run build
+#13 3.681
+#13 3.681 > cr-digital-frontend@1.0.0 build
+#13 3.681 > ng build
+#13 3.681
+#13 4.663 ❯ Building...
+#13 9.091 ✔ Building...
+#13 9.093 Initial chunk files | Names         |  Raw size | Estimated transfer size
+#13 9.093 main-7JWCO3RT.js    | main          | 276.49 kB |                75.65 kB
+#13 9.093 styles-Y5QEEWSF.css | styles        |   7.42 kB |                 2.05 kB
+#13 9.093
+#13 9.093                     | Initial total | 283.91 kB |                77.70 kB
+#13 9.093
+#13 9.093 Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+#13 9.093 chunk-BZilf3gF.js   | dashboard     |   6.06 kB |                 2.40 kB
+#13 9.093 chunk-BSF5wym3.js   | piaps         |   4.22 kB |                 1.82 kB
+#13 9.093 chunk-CQqU6W5t.js   | meetings      |   3.92 kB |                 1.69 kB
+#13 9.093 chunk-bmwCaOem.js   | summary       |   3.80 kB |                 1.50 kB
+#13 9.093 chunk-DQsMigAk.js   | escalations   |   3.68 kB |                 1.58 kB
+#13 9.093 chunk-tK9GpzpT.js   | -             |   3.57 kB |                 1.48 kB
+#13 9.093
+#13 9.093 Application bundle generation complete. [4.427 seconds] - 2026-12-04T08:54:05.569Z
+#13 9.093
+#13 9.096 Output location: /app/dist/cr-digital
+#13 9.096
+#13 DONE 9.2s
+
+#14 [stage-1 3/9] COPY --from=build /usr/local/bin/node /usr/local/bin/node
+#14 DONE 0.4s
+
+#15 [stage-1 4/9] COPY --from=build /usr/lib/libstdc++.so.6* /usr/lib/
+#15 DONE 0.4s
+
+#16 [stage-1 5/9] COPY --from=build /usr/lib/libgcc_s.so.1 /usr/lib/
+#16 DONE 0.4s
+
+#17 [stage-1 6/9] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#17 DONE 0.4s
+
+#18 [stage-1 7/9] WORKDIR /app
+#18 DONE 0.4s
+
+#19 [stage-1 8/9] COPY --from=build --chown=node:node /app/dist ./dist
+#19 DONE 0.7s
+
+#20 [stage-1 9/9] COPY --chown=node:node server.cjs ./
+#20 DONE 0.5s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.7s done
+#21 writing image sha256:045fe1a09f9c805665ffb7111e2c84acbe79837ff70d6ad860a0bce52485f978 done
+#21 naming to docker.io/library/cr-digital-runtime-seguro-frontend done
+#21 DONE 0.7s

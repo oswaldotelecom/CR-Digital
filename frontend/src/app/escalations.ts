@@ -1,0 +1,11 @@
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Api } from './api';
+import { Envelope,Escalation } from './models';
+import { Badge,Resource,State,levels } from './shared';
+@Component({standalone:true,imports:[Badge,State],changeDetection: ChangeDetectionStrategy.Eager,
+template:`
+<div class="page-head"><div><div class="eyebrow">GOVERNANÇA HIERÁRQUICA</div><h1>Escalonamentos</h1><p>Rastreie a evolução de desvios entre níveis de decisão.</p></div><span class="tag">N1 → N5</span></div>
+<form class="filters" (submit)="$event.preventDefault();load(o.value,d.value)"><label>Nível de origem<select #o><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><label>Nível de destino<select #d><option value="">Todos</option>@for(l of levels;track l){<option>{{l}}</option>}</select></label><button class="primary">Aplicar filtros</button><button type="reset" (click)="load()">Limpar</button></form>
+<cr-state [loading]="r.loading()" [error]="r.error()" [empty]="!!r.data() && !r.data()?.itens?.length" (retry)="r.retry()">
+@if(r.data();as d){<div class="section-head"><div><h2>{{d.total}} eventos retornados</h2><p>Vínculos reais por identificador; a consulta pode conter apenas parte da cadeia.</p></div></div><div class="timeline">@for(e of d.itens;track e.id){<article class="panel event" [id]="'event-'+e.id"><div class="event-head"><div class="movement"><span class="level">{{e.nivel_origem}}</span><span>→</span><span class="level">{{e.nivel_destino}}</span></div><small>Evento #{{e.id}} · PIAP #{{e.piap_id}} · {{e.criado_em}}</small><cr-badge [label]="$safeNavigationMigration(e.piap_resumo?.status)"/></div><h3>{{e.piap_resumo?.problema || 'Problema não informado'}}</h3><p>{{e.motivo}}</p><p class="muted">@if(e.campo_escalonado_id){Evento anterior: #{{e.campo_escalonado_id}} @if(e.escalonamento_anterior){· {{e.escalonamento_anterior.nivel_origem}} → {{e.escalonamento_anterior.nivel_destino}} · {{e.escalonamento_anterior.motivo}}}}@else{Sem vínculo anterior informado.}</p></article>}</div>}</cr-state>`})
+export class Escalations {api=inject(Api);r=new Resource<Envelope<Escalation>>();levels=levels;constructor(){this.load()}load(nivelOrigem='',nivelDestino=''){this.r.load(()=>this.api.escalations({nivelOrigem,nivelDestino}))}}

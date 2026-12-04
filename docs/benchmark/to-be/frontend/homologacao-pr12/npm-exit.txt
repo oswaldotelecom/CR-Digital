@@ -1,0 +1,3 @@
+audit antes status=1
+audit fix status=1
+audit depois status=1

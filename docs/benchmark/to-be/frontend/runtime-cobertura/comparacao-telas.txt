@@ -1,0 +1,5 @@
+dashboard: idêntico
+reunioes: idêntico
+resumo: idêntico
+piaps: idêntico
+escalonamentos: idêntico

@@ -1,0 +1,4 @@
+cr-digital-frontend@1.0.0 /workspace/CR-Digital/frontend
+└── (empty)
+
+npm ls tar=1

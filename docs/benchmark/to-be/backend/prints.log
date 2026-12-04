@@ -1,0 +1,6 @@
+health: HTTP 200 http://127.0.0.1:3300/health
+reunioes: HTTP 200 http://127.0.0.1:3300/api/reunioes
+dashboard: HTTP 200 http://127.0.0.1:3300/api/dashboard/1
+piaps: HTTP 200 http://127.0.0.1:3300/api/piaps
+escalonamentos: HTTP 200 http://127.0.0.1:3300/api/escalonamentos
+resumo: HTTP 200 http://127.0.0.1:3300/api/reunioes/1/resumo

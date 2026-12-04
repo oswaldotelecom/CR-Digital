@@ -1,0 +1,275 @@
+/tmp/tmp.ONXlQwwCfn/dotnet.tar.gz: OK
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 888B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/debian:bookworm-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 243.18MB 1.7s done
+#5 DONE 1.7s
+
+#6 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu72 libssl3 libstdc++6 tzdata zlib1g     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 1654 app && useradd --uid 1654 --gid 1654 --create-home app
+#6 2.477 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 2.518 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 2.543 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 2.588 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#6 2.938 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#6 2.960 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#6 3.731 Fetched 9425 kB in 1s (7130 kB/s)
+#6 3.731 Reading package lists...
+#6 4.153 Reading package lists...
+#6 4.655 Building dependency tree...
+#6 4.761 Reading state information...
+#6 4.880 libc6 is already the newest version (2.36-9+deb12u14).
+#6 4.880 libc6 set to manually installed.
+#6 4.880 libgcc-s1 is already the newest version (12.2.0-14+deb12u1).
+#6 4.880 libgcc-s1 set to manually installed.
+#6 4.880 libstdc++6 is already the newest version (12.2.0-14+deb12u1).
+#6 4.880 libstdc++6 set to manually installed.
+#6 4.880 tzdata is already the newest version (2026f-0+deb12u1).
+#6 4.880 tzdata set to manually installed.
+#6 4.880 The following additional packages will be installed:
+#6 4.882   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 openssl
+#6 4.882 Suggested packages:
+#6 4.882   krb5-doc krb5-user
+#6 4.882 Recommended packages:
+#6 4.882   krb5-locales
+#6 4.944 The following NEW packages will be installed:
+#6 4.944   ca-certificates libgssapi-krb5-2 libicu72 libk5crypto3 libkeyutils1
+#6 4.944   libkrb5-3 libkrb5support0 libssl3 openssl
+#6 4.946 The following packages will be upgraded:
+#6 4.946   zlib1g
+#6 4.998 1 upgraded, 9 newly installed, 0 to remove and 5 not upgraded.
+#6 4.998 Need to get 13.7 MB of archives.
+#6 4.998 After this operation, 48.0 MB of additional disk space will be used.
+#6 4.998 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#6 5.028 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#6 5.090 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#6 5.148 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#6 5.175 Get:5 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#6 5.223 Get:6 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#6 5.243 Get:7 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#6 5.267 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#6 5.304 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#6 5.340 Get:10 http://deb.debian.org/debian bookworm/main amd64 libicu72 amd64 72.1-3+deb12u1 [9376 kB]
+#6 5.598 debconf: delaying package configuration, since apt-utils is not installed
+#6 5.617 Fetched 13.7 MB in 1s (24.4 MB/s)
+#6 5.642 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#6 5.648 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#6 5.656 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#6 5.682 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#6 5.706 Selecting previously unselected package libssl3:amd64.
+#6 5.706 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#6 5.708 Preparing to unpack .../0-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#6 5.710 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 5.851 Selecting previously unselected package openssl.
+#6 5.851 Preparing to unpack .../1-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#6 5.852 Unpacking openssl (3.0.22-1~deb12u2) ...
+#6 5.968 Selecting previously unselected package ca-certificates.
+#6 5.968 Preparing to unpack .../2-ca-certificates_20250419~deb12u2_all.deb ...
+#6 5.969 Unpacking ca-certificates (20250419~deb12u2) ...
+#6 6.027 Selecting previously unselected package libkrb5support0:amd64.
+#6 6.027 Preparing to unpack .../3-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#6 6.028 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#6 6.054 Selecting previously unselected package libk5crypto3:amd64.
+#6 6.054 Preparing to unpack .../4-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#6 6.056 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#6 6.082 Selecting previously unselected package libkeyutils1:amd64.
+#6 6.082 Preparing to unpack .../5-libkeyutils1_1.6.3-2_amd64.deb ...
+#6 6.084 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#6 6.104 Selecting previously unselected package libkrb5-3:amd64.
+#6 6.104 Preparing to unpack .../6-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#6 6.105 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#6 6.154 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#6 6.154 Preparing to unpack .../7-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#6 6.155 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#6 6.190 Selecting previously unselected package libicu72:amd64.
+#6 6.190 Preparing to unpack .../8-libicu72_72.1-3+deb12u1_amd64.deb ...
+#6 6.192 Unpacking libicu72:amd64 (72.1-3+deb12u1) ...
+#6 6.655 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#6 6.660 Setting up libicu72:amd64 (72.1-3+deb12u1) ...
+#6 6.663 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 6.667 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#6 6.670 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#6 6.673 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#6 6.676 Setting up openssl (3.0.22-1~deb12u2) ...
+#6 6.688 Setting up ca-certificates (20250419~deb12u2) ...
+#6 6.762 debconf: unable to initialize frontend: Dialog
+#6 6.762 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 6.762 debconf: falling back to frontend: Readline
+#6 6.762 debconf: unable to initialize frontend: Readline
+#6 6.762 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#6 6.762 debconf: falling back to frontend: Teletype
+#6 7.372 Updating certificates in /etc/ssl/certs...
+#6 8.432 148 added, 0 removed; done.
+#6 8.453 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#6 8.459 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#6 8.471 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#6 8.482 Updating certificates in /etc/ssl/certs...
+#6 9.196 0 added, 0 removed; done.
+#6 9.196 Running hooks in /etc/ca-certificates/update.d...
+#6 9.198 done.
+#6 DONE 9.3s
+
+#7 [3/4] COPY dotnet.tar.gz /tmp/dotnet.tar.gz
+#7 DONE 0.8s
+
+#8 [4/4] RUN echo "577d0eb17fec33d029104c5c63a1ab0accc3e28776274abef2218dbac5af18d2109b5406d26b31d76f5c245215e3ba0926a94c20246c672c41847c9e1eb1dc50  /tmp/dotnet.tar.gz" | sha512sum -c -     && mkdir -p /usr/share/dotnet && tar -xzf /tmp/dotnet.tar.gz -C /usr/share/dotnet     && rm /tmp/dotnet.tar.gz
+#8 1.428 /tmp/dotnet.tar.gz: OK
+#8 DONE 7.9s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 1.9s done
+#9 writing image sha256:9b8bf148d47215fe084e15f1e471c0075a9973ff41d87bddbce5ab6800e79078 done
+#9 naming to docker.io/cr-digital/dotnet-sdk:10.0.404 done
+#9 DONE 2.0s
+/tmp/tmp.ONXlQwwCfn/dotnet.tar.gz: OK
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 888B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/debian:bookworm-slim
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 49.46MB 0.4s done
+#5 DONE 0.4s
+
+#6 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu72 libssl3 libstdc++6 tzdata zlib1g     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 1654 app && useradd --uid 1654 --gid 1654 --create-home app
+#6 0.538 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 0.567 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 0.592 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 0.663 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#6 0.837 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#6 0.863 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#6 1.764 Fetched 9425 kB in 1s (7497 kB/s)
+#6 1.764 Reading package lists...
+#6 2.310 Reading package lists...
+#6 2.897 Building dependency tree...
+#6 2.985 Reading state information...
+#6 3.106 libc6 is already the newest version (2.36-9+deb12u14).
+#6 3.106 libc6 set to manually installed.
+#6 3.106 libgcc-s1 is already the newest version (12.2.0-14+deb12u1).
+#6 3.106 libgcc-s1 set to manually installed.
+#6 3.106 libstdc++6 is already the newest version (12.2.0-14+deb12u1).
+#6 3.106 libstdc++6 set to manually installed.
+#6 3.106 tzdata is already the newest version (2026f-0+deb12u1).
+#6 3.106 tzdata set to manually installed.
+#6 3.106 The following additional packages will be installed:
+#6 3.106   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 openssl
+#6 3.107 Suggested packages:
+#6 3.107   krb5-doc krb5-user
+#6 3.107 Recommended packages:
+#6 3.107   krb5-locales
+#6 3.171 The following NEW packages will be installed:
+#6 3.172   ca-certificates libgssapi-krb5-2 libicu72 libk5crypto3 libkeyutils1
+#6 3.172   libkrb5-3 libkrb5support0 libssl3 openssl
+#6 3.174 The following packages will be upgraded:
+#6 3.174   zlib1g
+#6 3.221 1 upgraded, 9 newly installed, 0 to remove and 5 not upgraded.
+#6 3.221 Need to get 13.7 MB of archives.
+#6 3.221 After this operation, 48.0 MB of additional disk space will be used.
+#6 3.221 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#6 3.257 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#6 3.304 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#6 3.347 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#6 3.377 Get:5 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#6 3.497 Get:6 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#6 3.519 Get:7 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#6 3.545 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#6 3.585 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#6 3.609 Get:10 http://deb.debian.org/debian bookworm/main amd64 libicu72 amd64 72.1-3+deb12u1 [9376 kB]
+#6 3.909 debconf: delaying package configuration, since apt-utils is not installed
+#6 3.932 Fetched 13.7 MB in 1s (22.9 MB/s)
+#6 3.950 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#6 3.959 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#6 3.965 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#6 3.991 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#6 4.014 Selecting previously unselected package libssl3:amd64.
+#6 4.014 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#6 4.014 Preparing to unpack .../0-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#6 4.015 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 4.160 Selecting previously unselected package openssl.
+#6 4.160 Preparing to unpack .../1-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#6 4.161 Unpacking openssl (3.0.22-1~deb12u2) ...
+#6 4.272 Selecting previously unselected package ca-certificates.
+#6 4.272 Preparing to unpack .../2-ca-certificates_20250419~deb12u2_all.deb ...
+#6 4.274 Unpacking ca-certificates (20250419~deb12u2) ...
+#6 4.319 Selecting previously unselected package libkrb5support0:amd64.
+#6 4.319 Preparing to unpack .../3-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#6 4.321 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#6 4.349 Selecting previously unselected package libk5crypto3:amd64.
+#6 4.349 Preparing to unpack .../4-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#6 4.350 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#6 4.372 Selecting previously unselected package libkeyutils1:amd64.
+#6 4.372 Preparing to unpack .../5-libkeyutils1_1.6.3-2_amd64.deb ...
+#6 4.374 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#6 4.389 Selecting previously unselected package libkrb5-3:amd64.
+#6 4.389 Preparing to unpack .../6-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#6 4.390 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#6 4.434 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#6 4.434 Preparing to unpack .../7-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#6 4.435 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#6 4.465 Selecting previously unselected package libicu72:amd64.
+#6 4.465 Preparing to unpack .../8-libicu72_72.1-3+deb12u1_amd64.deb ...
+#6 4.465 Unpacking libicu72:amd64 (72.1-3+deb12u1) ...
+#6 5.094 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#6 5.099 Setting up libicu72:amd64 (72.1-3+deb12u1) ...
+#6 5.102 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 5.106 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#6 5.109 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#6 5.112 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#6 5.115 Setting up openssl (3.0.22-1~deb12u2) ...
+#6 5.125 Setting up ca-certificates (20250419~deb12u2) ...
+#6 5.197 debconf: unable to initialize frontend: Dialog
+#6 5.197 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 5.197 debconf: falling back to frontend: Readline
+#6 5.197 debconf: unable to initialize frontend: Readline
+#6 5.197 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#6 5.197 debconf: falling back to frontend: Teletype
+#6 5.791 Updating certificates in /etc/ssl/certs...
+#6 6.711 148 added, 0 removed; done.
+#6 6.732 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#6 6.737 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#6 6.748 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#6 6.755 Updating certificates in /etc/ssl/certs...
+#6 7.507 0 added, 0 removed; done.
+#6 7.507 Running hooks in /etc/ca-certificates/update.d...
+#6 7.509 done.
+#6 DONE 7.6s
+
+#7 [3/4] COPY dotnet.tar.gz /tmp/dotnet.tar.gz
+#7 DONE 0.7s
+
+#8 [4/4] RUN echo "704751c6d671b720935a18849e8f10cdb6938549e9cf25493050ebc838a95eb5cb1caa9936d2edae3b85c5975778ed926e9b736e3a2582d861411babba3229c3  /tmp/dotnet.tar.gz" | sha512sum -c -     && mkdir -p /usr/share/dotnet && tar -xzf /tmp/dotnet.tar.gz -C /usr/share/dotnet     && rm /tmp/dotnet.tar.gz
+#8 0.810 /tmp/dotnet.tar.gz: OK
+#8 DONE 2.5s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.5s done
+#9 writing image sha256:a65b3abe8bceb757fe5e1c9b3d23f7347eead92af593dd29ee08b5fc6c53d447
+#9 writing image sha256:a65b3abe8bceb757fe5e1c9b3d23f7347eead92af593dd29ee08b5fc6c53d447 done
+#9 naming to docker.io/cr-digital/aspnet:10.0.15 done
+#9 DONE 0.5s

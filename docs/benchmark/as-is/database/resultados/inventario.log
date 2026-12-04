@@ -1,0 +1,179 @@
+Pager usage is off.
+BEGIN
+                                         version                                          | current_database |              now              
+------------------------------------------------------------------------------------------+------------------+-------------------------------
+ PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit | pgr_teste        | 2026-12-04 05:59:49.641938+00
+(1 row)
+
+              name               | setting | unit |       source       
+---------------------------------+---------+------+--------------------
+ TimeZone                        | UTC     |      | configuration file
+ autovacuum                      | on      |      | default
+ block_size                      | 8192    |      | default
+ default_statistics_target       | 100     |      | default
+ effective_cache_size            | 524288  | 8kB  | default
+ effective_io_concurrency        | 1       |      | default
+ jit                             | on      |      | default
+ maintenance_work_mem            | 65536   | kB   | default
+ max_connections                 | 100     |      | configuration file
+ max_parallel_workers_per_gather | 2       |      | default
+ random_page_cost                | 4       |      | default
+ seq_page_cost                   | 1       |      | default
+ server_encoding                 | UTF8    |      | default
+ shared_buffers                  | 16384   | 8kB  | configuration file
+ track_io_timing                 | off     |      | default
+ work_mem                        | 4096    | kB   | default
+(16 rows)
+
+ schemaname |     tablename      |        indexname        |                                                indexdef                                                
+------------+--------------------+-------------------------+--------------------------------------------------------------------------------------------------------
+ public     | comentario         | comentario_pkey         | CREATE UNIQUE INDEX comentario_pkey ON public.comentario USING btree (id)
+ public     | dashboard_snapshot | dashboard_snapshot_pkey | CREATE UNIQUE INDEX dashboard_snapshot_pkey ON public.dashboard_snapshot USING btree (id)
+ public     | escalonamento      | escalonamento_pkey      | CREATE UNIQUE INDEX escalonamento_pkey ON public.escalonamento USING btree (id)
+ public     | indicador          | indicador_pkey          | CREATE UNIQUE INDEX indicador_pkey ON public.indicador USING btree (id)
+ public     | indicador_valor    | indicador_valor_pkey    | CREATE UNIQUE INDEX indicador_valor_pkey ON public.indicador_valor USING btree (id)
+ public     | meta_indicador     | meta_indicador_pkey     | CREATE UNIQUE INDEX meta_indicador_pkey ON public.meta_indicador USING btree (id)
+ public     | pessoa             | pessoa_pkey             | CREATE UNIQUE INDEX pessoa_pkey ON public.pessoa USING btree (id)
+ public     | piap               | piap_pkey               | CREATE UNIQUE INDEX piap_pkey ON public.piap USING btree (id)
+ public     | pilar              | pilar_pkey              | CREATE UNIQUE INDEX pilar_pkey ON public.pilar USING btree (id)
+ public     | plano_acao         | plano_acao_pkey         | CREATE UNIQUE INDEX plano_acao_pkey ON public.plano_acao USING btree (id)
+ public     | planta             | planta_codigo_key       | CREATE UNIQUE INDEX planta_codigo_key ON public.planta USING btree (codigo)
+ public     | planta             | planta_pkey             | CREATE UNIQUE INDEX planta_pkey ON public.planta USING btree (id)
+ public     | reuniao            | reuniao_pkey            | CREATE UNIQUE INDEX reuniao_pkey ON public.reuniao USING btree (id)
+ public     | reuniao_pilar      | reuniao_pilar_pkey      | CREATE UNIQUE INDEX reuniao_pilar_pkey ON public.reuniao_pilar USING btree (reuniao_id, pilar_id)
+ public     | reuniao_usuario    | reuniao_usuario_pkey    | CREATE UNIQUE INDEX reuniao_usuario_pkey ON public.reuniao_usuario USING btree (reuniao_id, pessoa_id)
+(15 rows)
+
+       tabela       | contype |              conname              |                      definicao                      
+--------------------+---------+-----------------------------------+-----------------------------------------------------
+ planta             | p       | planta_pkey                       | PRIMARY KEY (id)
+ planta             | u       | planta_codigo_key                 | UNIQUE (codigo)
+ pessoa             | f       | pessoa_planta_id_fkey             | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ pessoa             | p       | pessoa_pkey                       | PRIMARY KEY (id)
+ pilar              | p       | pilar_pkey                        | PRIMARY KEY (id)
+ reuniao            | f       | reuniao_planta_id_fkey            | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ reuniao            | p       | reuniao_pkey                      | PRIMARY KEY (id)
+ reuniao_usuario    | f       | reuniao_usuario_pessoa_id_fkey    | FOREIGN KEY (pessoa_id) REFERENCES pessoa(id)
+ reuniao_usuario    | f       | reuniao_usuario_reuniao_id_fkey   | FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+ reuniao_usuario    | p       | reuniao_usuario_pkey              | PRIMARY KEY (reuniao_id, pessoa_id)
+ reuniao_pilar      | f       | reuniao_pilar_pilar_id_fkey       | FOREIGN KEY (pilar_id) REFERENCES pilar(id)
+ reuniao_pilar      | f       | reuniao_pilar_reuniao_id_fkey     | FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+ reuniao_pilar      | p       | reuniao_pilar_pkey                | PRIMARY KEY (reuniao_id, pilar_id)
+ indicador          | p       | indicador_pkey                    | PRIMARY KEY (id)
+ indicador_valor    | f       | indicador_valor_indicador_id_fkey | FOREIGN KEY (indicador_id) REFERENCES indicador(id)
+ indicador_valor    | f       | indicador_valor_planta_id_fkey    | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ indicador_valor    | f       | indicador_valor_reuniao_id_fkey   | FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+ indicador_valor    | p       | indicador_valor_pkey              | PRIMARY KEY (id)
+ meta_indicador     | f       | meta_indicador_indicador_id_fkey  | FOREIGN KEY (indicador_id) REFERENCES indicador(id)
+ meta_indicador     | f       | meta_indicador_planta_id_fkey     | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ meta_indicador     | p       | meta_indicador_pkey               | PRIMARY KEY (id)
+ plano_acao         | f       | plano_acao_dono_id_fkey           | FOREIGN KEY (dono_id) REFERENCES pessoa(id)
+ plano_acao         | f       | plano_acao_planta_id_fkey         | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ plano_acao         | f       | plano_acao_reuniao_id_fkey        | FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+ plano_acao         | p       | plano_acao_pkey                   | PRIMARY KEY (id)
+ piap               | f       | piap_criado_por_fkey              | FOREIGN KEY (criado_por) REFERENCES pessoa(id)
+ piap               | f       | piap_planta_id_fkey               | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ piap               | f       | piap_reuniao_id_fkey              | FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+ piap               | p       | piap_pkey                         | PRIMARY KEY (id)
+ escalonamento      | f       | escalonamento_piap_id_fkey        | FOREIGN KEY (piap_id) REFERENCES piap(id)
+ escalonamento      | p       | escalonamento_pkey                | PRIMARY KEY (id)
+ comentario         | f       | comentario_pessoa_id_fkey         | FOREIGN KEY (pessoa_id) REFERENCES pessoa(id)
+ comentario         | p       | comentario_pkey                   | PRIMARY KEY (id)
+ dashboard_snapshot | f       | dashboard_snapshot_planta_id_fkey | FOREIGN KEY (planta_id) REFERENCES planta(id)
+ dashboard_snapshot | p       | dashboard_snapshot_pkey           | PRIMARY KEY (id)
+(35 rows)
+
+   tabela   | registros 
+------------+-----------
+ comentario |     25000
+(1 row)
+
+       tabela       | registros 
+--------------------+-----------
+ dashboard_snapshot |     12000
+(1 row)
+
+    tabela     | registros 
+---------------+-----------
+ escalonamento |     13223
+(1 row)
+
+  tabela   | registros 
+-----------+-----------
+ indicador |         4
+(1 row)
+
+     tabela      | registros 
+-----------------+-----------
+ indicador_valor |     64000
+(1 row)
+
+     tabela     | registros 
+----------------+-----------
+ meta_indicador |     64000
+(1 row)
+
+ tabela | registros 
+--------+-----------
+ pessoa |       180
+(1 row)
+
+ tabela | registros 
+--------+-----------
+ piap   |      8000
+(1 row)
+
+ tabela | registros 
+--------+-----------
+ pilar  |         6
+(1 row)
+
+   tabela   | registros 
+------------+-----------
+ plano_acao |     18000
+(1 row)
+
+ tabela | registros 
+--------+-----------
+ planta |        12
+(1 row)
+
+ tabela  | registros 
+---------+-----------
+ reuniao |     20000
+(1 row)
+
+    tabela     | registros 
+---------------+-----------
+ reuniao_pilar |    120000
+(1 row)
+
+     tabela      | registros 
+-----------------+-----------
+ reuniao_usuario |     80000
+(1 row)
+
+      relname       | n_live_tup | n_dead_tup | last_analyze | last_autoanalyze |  bytes   
+--------------------+------------+------------+--------------+------------------+----------
+ comentario         |          0 |          0 |              |                  |  5079040
+ dashboard_snapshot |          0 |          0 |              |                  |  2859008
+ escalonamento      |          0 |          0 |              |                  |  2383872
+ indicador          |          0 |          0 |              |                  |    24576
+ indicador_valor    |          0 |          0 |              |                  | 13352960
+ meta_indicador     |          0 |          0 |              |                  |  5373952
+ pessoa             |          0 |          0 |              |                  |    65536
+ piap               |          0 |          0 |              |                  |  2490368
+ pilar              |          0 |          0 |              |                  |    24576
+ plano_acao         |          0 |          0 |              |                  |  3809280
+ planta             |          0 |          0 |              |                  |    40960
+ reuniao            |          0 |          0 |              |                  |  4833280
+ reuniao_pilar      |          0 |          0 |              |                  | 15679488
+ reuniao_usuario    |          0 |          0 |              |                  |  7397376
+(14 rows)
+
+ outras_sessoes_ativas 
+-----------------------
+                     0
+(1 row)
+
+ROLLBACK

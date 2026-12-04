@@ -1,0 +1,14 @@
+comentario|25000
+dashboard_snapshot|12000
+escalonamento|13223
+indicador|4
+indicador_valor|64000
+meta_indicador|64000
+pessoa|180
+piap|8000
+pilar|6
+plano_acao|18000
+planta|12
+reuniao|20000
+reuniao_pilar|120000
+reuniao_usuario|80000

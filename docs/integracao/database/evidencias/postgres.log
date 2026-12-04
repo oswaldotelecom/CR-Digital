@@ -1,0 +1,74 @@
+pgr-postgres-integracao-final  | The files belonging to this database system will be owned by user "postgres".
+pgr-postgres-integracao-final  | This user must also own the server process.
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | The database cluster will be initialized with locale "en_US.utf8".
+pgr-postgres-integracao-final  | The default database encoding has accordingly been set to "UTF8".
+pgr-postgres-integracao-final  | The default text search configuration will be set to "english".
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | Data page checksums are disabled.
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+pgr-postgres-integracao-final  | creating subdirectories ... ok
+pgr-postgres-integracao-final  | selecting dynamic shared memory implementation ... posix
+pgr-postgres-integracao-final  | selecting default max_connections ... 100
+pgr-postgres-integracao-final  | selecting default shared_buffers ... 128MB
+pgr-postgres-integracao-final  | selecting default time zone ... UTC
+pgr-postgres-integracao-final  | creating configuration files ... ok
+pgr-postgres-integracao-final  | running bootstrap script ... ok
+pgr-postgres-integracao-final  | sh: locale: not found
+pgr-postgres-integracao-final  | 2026-12-04 07:28:59.223 UTC [35] WARNING:  no usable system locales were found
+pgr-postgres-integracao-final  | performing post-bootstrap initialization ... ok
+pgr-postgres-integracao-final  | syncing data to disk ... ok
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | Success. You can now start the database server using:
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | initdb: warning: enabling "trust" authentication for local connections
+pgr-postgres-integracao-final  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+pgr-postgres-integracao-final  | waiting for server to start....2026-12-04 07:29:00.129 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.131 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.133 UTC [44] LOG:  database system was shut down at 2026-12-04 07:28:59 UTC
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.137 UTC [41] LOG:  database system is ready to accept connections
+pgr-postgres-integracao-final  |  done
+pgr-postgres-integracao-final  | server started
+pgr-postgres-integracao-final  | CREATE DATABASE
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | waiting for server to shut down....2026-12-04 07:29:00.272 UTC [41] LOG:  received fast shutdown request
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.272 UTC [41] LOG:  aborting any active transactions
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.274 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.276 UTC [42] LOG:  shutting down
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.276 UTC [42] LOG:  checkpoint starting: shutdown immediate
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.384 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.100 s, total=0.109 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE8, redo lsn=0/1949CE8
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.388 UTC [41] LOG:  database system is shut down
+pgr-postgres-integracao-final  |  done
+pgr-postgres-integracao-final  | server stopped
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | PostgreSQL init process complete; ready for start up.
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.487 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.488 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.488 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.489 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.491 UTC [57] LOG:  database system was shut down at 2026-12-04 07:29:00 UTC
+pgr-postgres-integracao-final  | 2026-12-04 07:29:00.494 UTC [1] LOG:  database system is ready to accept connections
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.378 UTC [1] LOG:  received fast shutdown request
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.379 UTC [1] LOG:  aborting any active transactions
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.381 UTC [1] LOG:  background worker "logical replication launcher" (PID 60) exited with exit code 1
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.385 UTC [55] LOG:  shutting down
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.385 UTC [55] LOG:  checkpoint starting: shutdown immediate
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.575 UTC [55] LOG:  checkpoint complete: wrote 7679 buffers (46.9%); 0 WAL file(s) added, 0 removed, 5 recycled; write=0.112 s, sync=0.073 s, total=0.190 s; sync files=111, longest=0.006 s, average=0.001 s; distance=74538 kB, estimate=74538 kB; lsn=0/62144F0, redo lsn=0/62144F0
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.583 UTC [1] LOG:  database system is shut down
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+pgr-postgres-integracao-final  | 
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.906 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.906 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.906 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.908 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.910 UTC [29] LOG:  database system was shut down at 2026-12-04 07:29:29 UTC
+pgr-postgres-integracao-final  | 2026-12-04 07:29:29.914 UTC [1] LOG:  database system is ready to accept connections

@@ -1,0 +1,169 @@
+{
+  "reuniao": {
+    "id": 1,
+    "fim": "2026-02-13 15:45:00",
+    "nivel": "N4",
+    "inicio": "2026-02-13 15:00:00",
+    "planta": {
+      "nome": "Unidade Industrial Beta",
+      "codigo": "PL-02"
+    },
+    "status": "CONCLUIDA",
+    "planta_id": 2,
+    "dia_semana": "sexta-feira",
+    "data_reuniao": "2026-02-13",
+    "resumo_texto": "Síntese da reunião N4 da unidade 2 em 2026-02-13 com revisão de KPIs e tratativas de rotina.",
+    "campo_timer_segundos": 953
+  },
+  "tempo_total_pilares_segundos": 1228,
+  "participantes": [
+    {
+      "nome": "Colaborador Simulado 038",
+      "cargo": "Técnico de Processo",
+      "email": "colaborador38@simulado.local",
+      "papel": "Facilitador",
+      "presente": true,
+      "pessoa_id": 38
+    },
+    {
+      "nome": "Colaborador Simulado 039",
+      "cargo": "Operador de Linha",
+      "email": "colaborador39@simulado.local",
+      "papel": "Especialista",
+      "presente": true,
+      "pessoa_id": 39
+    },
+    {
+      "nome": "Colaborador Simulado 098",
+      "cargo": "Supervisor de Turno",
+      "email": "colaborador98@simulado.local",
+      "papel": "Secretário",
+      "presente": true,
+      "pessoa_id": 98
+    },
+    {
+      "nome": "Colaborador Simulado 158",
+      "cargo": "Coordenador de Área",
+      "email": "colaborador158@simulado.local",
+      "papel": "Especialista",
+      "presente": true,
+      "pessoa_id": 158
+    }
+  ],
+  "pilares": [
+    {
+      "ordem": 1,
+      "pilar_id": 1,
+      "descricao": "Segurança",
+      "observacao": "Pauta Segurança revisada na reunião 1 (N4).",
+      "timer_segundos": 96
+    },
+    {
+      "ordem": 2,
+      "pilar_id": 2,
+      "descricao": "Qualidade",
+      "observacao": "Pauta Qualidade revisada na reunião 1 (N4).",
+      "timer_segundos": 200
+    },
+    {
+      "ordem": 3,
+      "pilar_id": 3,
+      "descricao": "Entrega",
+      "observacao": "Pauta Entrega revisada na reunião 1 (N4).",
+      "timer_segundos": 168
+    },
+    {
+      "ordem": 4,
+      "pilar_id": 4,
+      "descricao": "Custo",
+      "observacao": "Pauta Custo revisada na reunião 1 (N4).",
+      "timer_segundos": 244
+    },
+    {
+      "ordem": 5,
+      "pilar_id": 5,
+      "descricao": "Gente",
+      "observacao": "Pauta Gente revisada na reunião 1 (N4).",
+      "timer_segundos": 324
+    },
+    {
+      "ordem": 6,
+      "pilar_id": 6,
+      "descricao": "Meio Ambiente",
+      "observacao": "Pauta Meio Ambiente revisada na reunião 1 (N4).",
+      "timer_segundos": 196
+    }
+  ],
+  "indicadores": [
+    {
+      "id": 1,
+      "indicador_id": 1,
+      "nome": "Delay",
+      "unidade": "%",
+      "real": 7.64,
+      "acumulado": 8.11,
+      "override_valor": null,
+      "valor_efetivo": 7.64,
+      "origem": "SISTEMA",
+      "semaforo": "AMARELO",
+      "periodo": "2026-02-13"
+    },
+    {
+      "id": 20001,
+      "indicador_id": 1,
+      "nome": "Delay",
+      "unidade": "%",
+      "real": 4.16,
+      "acumulado": 4.03,
+      "override_valor": null,
+      "valor_efetivo": 4.16,
+      "origem": "TELEMETRIA",
+      "semaforo": "AMARELO",
+      "periodo": "2026-02-13"
+    },
+    {
+      "id": 40001,
+      "indicador_id": 1,
+      "nome": "Delay",
+      "unidade": "%",
+      "real": 10.22,
+      "acumulado": 9.75,
+      "override_valor": null,
+      "valor_efetivo": 10.22,
+      "origem": "TELEMETRIA",
+      "semaforo": "VERMELHO",
+      "periodo": "2026-02-13"
+    },
+    {
+      "id": 60001,
+      "indicador_id": 1,
+      "nome": "Delay",
+      "unidade": "%",
+      "real": 13.05,
+      "acumulado": 13.02,
+      "override_valor": null,
+      "valor_efetivo": 13.05,
+      "origem": "TELEMETRIA",
+      "semaforo": "VERMELHO",
+      "periodo": "2026-02-13"
+    }
+  ],
+  "planos_acao": [],
+  "piaps": [],
+  "comentarios": [
+    {
+      "id": 5518,
+      "autor": "Colaborador Simulado 165",
+      "texto": "Registro de acompanhamento #5518 referente a REUNIAO 1, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-02-20 12:30:00"
+    },
+    {
+      "id": 24443,
+      "autor": "Colaborador Simulado 037",
+      "texto": "Registro de acompanhamento #24443 referente a REUNIAO 1, com status operacional e próximo passo acordado.",
+      "criado_em": "2026-04-10 12:30:00"
+    }
+  ],
+  "tempo_ms": 12,
+  "consultas_sql": 7
+}

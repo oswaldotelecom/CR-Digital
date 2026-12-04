@@ -1,0 +1,59 @@
+2026-12-04T11:04:34Z
+296bbc6697605e49364a2ef6abf4f0ec7339984b
+true
+i/lf    w/lf    attr/text eol=lf      	sql/dados/comentario.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/dashboard_snapshot.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/escalonamento.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/indicador.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/indicador_valor.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/meta_indicador.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/pessoa.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/piap.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/pilar.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/plano_acao.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/planta.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao_pilar.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao_usuario.csv
+sql/dados/comentario.csv: text: set
+sql/dados/comentario.csv: eol: lf
+sql/dados/dashboard_snapshot.csv: text: set
+sql/dados/dashboard_snapshot.csv: eol: lf
+sql/dados/escalonamento.csv: text: set
+sql/dados/escalonamento.csv: eol: lf
+sql/dados/indicador.csv: text: set
+sql/dados/indicador.csv: eol: lf
+sql/dados/indicador_valor.csv: text: set
+sql/dados/indicador_valor.csv: eol: lf
+sql/dados/meta_indicador.csv: text: set
+sql/dados/meta_indicador.csv: eol: lf
+sql/dados/pessoa.csv: text: set
+sql/dados/pessoa.csv: eol: lf
+sql/dados/piap.csv: text: set
+sql/dados/piap.csv: eol: lf
+sql/dados/pilar.csv: text: set
+sql/dados/pilar.csv: eol: lf
+sql/dados/plano_acao.csv: text: set
+sql/dados/plano_acao.csv: eol: lf
+sql/dados/planta.csv: text: set
+sql/dados/planta.csv: eol: lf
+sql/dados/reuniao.csv: text: set
+sql/dados/reuniao.csv: eol: lf
+sql/dados/reuniao_pilar.csv: text: set
+sql/dados/reuniao_pilar.csv: eol: lf
+sql/dados/reuniao_usuario.csv: text: set
+sql/dados/reuniao_usuario.csv: eol: lf
+sql/dados/comentario.csv: OK
+sql/dados/dashboard_snapshot.csv: OK
+sql/dados/escalonamento.csv: OK
+sql/dados/indicador.csv: OK
+sql/dados/indicador_valor.csv: OK
+sql/dados/meta_indicador.csv: OK
+sql/dados/pessoa.csv: OK
+sql/dados/piap.csv: OK
+sql/dados/pilar.csv: OK
+sql/dados/plano_acao.csv: OK
+sql/dados/planta.csv: OK
+sql/dados/reuniao.csv: OK
+sql/dados/reuniao_pilar.csv: OK
+sql/dados/reuniao_usuario.csv: OK

@@ -1,0 +1,13 @@
+version,path,requests,elapsed_s,db_cpu_s,db_mem_start_mib,db_mem_end_mib
+as-is,/health,30,0.241893,0.375808,364.8,367.76
+as-is,/api/reunioes,30,14.947848,24.66927,377.34,449.86
+as-is,/api/dashboard/1,30,23.545191,35.498294,462.7,519.89
+as-is,/api/piaps,30,11.836607,17.340885,520.14,520.29
+as-is,/api/escalonamentos,30,4.602424,6.948799,520.32,520.84
+as-is,/api/reunioes/1/resumo,30,6.645048,10.087996,522.01,522.3
+to-be,/health,30,0.033464,0.058676,521.95,522.0
+to-be,/api/reunioes,30,0.25314,0.508056,522.26,526.2
+to-be,/api/dashboard/1,30,0.366616,0.465583,526.1,526.31
+to-be,/api/piaps,30,0.170419,0.275635,526.27,526.85
+to-be,/api/escalonamentos,30,0.088034,0.211381,526.8,526.86
+to-be,/api/reunioes/1/resumo,30,0.35874,0.548149,526.88,527.03

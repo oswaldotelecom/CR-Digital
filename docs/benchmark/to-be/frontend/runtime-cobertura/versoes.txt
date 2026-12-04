@@ -1,0 +1,5 @@
+cr-digital-frontend@1.0.0 /workspace/CR-Digital/frontend
+├── @angular/build@22.3.0
+├── @angular/cli@22.3.0
+├── @angular/core@22.3.2
+└── typescript@6.0.3

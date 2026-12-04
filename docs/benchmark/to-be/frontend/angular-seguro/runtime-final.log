@@ -1,0 +1,10 @@
+uid=1000(node) gid=1000(node) groups=1000(node),1000(node)
+3.24.4
+v22.23.5
+npm ausente
+npx ausente
+npm global ausente
+node_modules da aplicação ausente
+runtime user status=0
+nenhum tar/package.json no filesystem raiz da imagem
+runtime filesystem status=0

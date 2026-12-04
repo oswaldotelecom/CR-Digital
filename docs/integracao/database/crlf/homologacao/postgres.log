@@ -1,0 +1,58 @@
+pgr-postgres-homologacao-lf  | The files belonging to this database system will be owned by user "postgres".
+pgr-postgres-homologacao-lf  | This user must also own the server process.
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | The database cluster will be initialized with locale "en_US.utf8".
+pgr-postgres-homologacao-lf  | The default database encoding has accordingly been set to "UTF8".
+pgr-postgres-homologacao-lf  | The default text search configuration will be set to "english".
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | Data page checksums are disabled.
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+pgr-postgres-homologacao-lf  | creating subdirectories ... ok
+pgr-postgres-homologacao-lf  | selecting dynamic shared memory implementation ... posix
+pgr-postgres-homologacao-lf  | selecting default max_connections ... 100
+pgr-postgres-homologacao-lf  | selecting default shared_buffers ... 128MB
+pgr-postgres-homologacao-lf  | selecting default time zone ... UTC
+pgr-postgres-homologacao-lf  | creating configuration files ... ok
+pgr-postgres-homologacao-lf  | running bootstrap script ... ok
+pgr-postgres-homologacao-lf  | sh: locale: not found
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:37.555 UTC [35] WARNING:  no usable system locales were found
+pgr-postgres-homologacao-lf  | performing post-bootstrap initialization ... ok
+pgr-postgres-homologacao-lf  | initdb: warning: enabling "trust" authentication for local connections
+pgr-postgres-homologacao-lf  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+pgr-postgres-homologacao-lf  | syncing data to disk ... ok
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | Success. You can now start the database server using:
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | waiting for server to start....2026-12-04 11:04:38.360 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.362 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.365 UTC [44] LOG:  database system was shut down at 2026-12-04 11:04:37 UTC
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.370 UTC [41] LOG:  database system is ready to accept connections
+pgr-postgres-homologacao-lf  |  done
+pgr-postgres-homologacao-lf  | server started
+pgr-postgres-homologacao-lf  | CREATE DATABASE
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | waiting for server to shut down....2026-12-04 11:04:38.494 UTC [41] LOG:  received fast shutdown request
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.495 UTC [41] LOG:  aborting any active transactions
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.499 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.499 UTC [42] LOG:  shutting down
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.501 UTC [42] LOG:  checkpoint starting: shutdown immediate
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.659 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.018 s, sync=0.138 s, total=0.161 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE8, redo lsn=0/1949CE8
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.663 UTC [41] LOG:  database system is shut down
+pgr-postgres-homologacao-lf  |  done
+pgr-postgres-homologacao-lf  | server stopped
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | PostgreSQL init process complete; ready for start up.
+pgr-postgres-homologacao-lf  | 
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.710 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.710 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.710 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.712 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.714 UTC [57] LOG:  database system was shut down at 2026-12-04 11:04:38 UTC
+pgr-postgres-homologacao-lf  | 2026-12-04 11:04:38.719 UTC [1] LOG:  database system is ready to accept connections

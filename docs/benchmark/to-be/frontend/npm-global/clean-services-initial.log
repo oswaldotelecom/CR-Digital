@@ -1,0 +1,16 @@
+happy_napier aquasec/trivy:latest Up 15 seconds
+npm-global-backend-backend-1 npm-global-backend-backend Up About a minute (healthy) 0.0.0.0:3304->3300/tcp, [::]:3304->3300/tcp
+pgr-postgres-integracao-final postgres:16-alpine Up 2 minutes (healthy) 127.0.0.1:55440->5432/tcp
+cr-digital-angular-seguro-frontend-1 cr-digital-angular-seguro-frontend Up 12 minutes 0.0.0.0:4203->4200/tcp, [::]:4203->4200/tcp
+frontend-frontend-1 frontend-frontend Up 23 minutes 0.0.0.0:4202->4200/tcp, [::]:4202->4200/tcp
+backend-backend-1 backend-backend Up 40 minutes (healthy) 0.0.0.0:3303->3300/tcp, [::]:3303->3300/tcp
+pgr-postgres postgres:16-alpine Up 42 minutes (healthy) 0.0.0.0:55432->5432/tcp, [::]:55432->5432/tcp
+pgr-postgres-integracao-final
+npm-global-backend-backend-1
+
+service "frontend" is not running
+
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+8
+curl: (7) Failed to connect to localhost port 4204 after 0 ms: Could not connect to server

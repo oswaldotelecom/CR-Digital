@@ -1,0 +1,3 @@
+uid=1000(node) gid=1000(node) groups=1000(node),1000(node)
+v22.23.5
+npm, npx e node_modules ausentes
