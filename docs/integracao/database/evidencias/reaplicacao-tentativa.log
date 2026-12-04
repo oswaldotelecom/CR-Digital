@@ -1,0 +1,12 @@
+ Container pgr-postgres-integracao-cleitinho  Running
+ Container pgr-postgres-integracao-cleitinho  Waiting
+ Container pgr-postgres-integracao-cleitinho  Healthy
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+SET
+invalid command \.
+Inicialização interrompida: spawnSync docker EPIPE

@@ -1,0 +1,49 @@
+ Container pgr-postgres  Recreate
+ Container pgr-postgres  Recreated
+ Container pgr-postgres  Starting
+ Container pgr-postgres  Started
+ Container pgr-postgres  Waiting
+ Container pgr-postgres  Healthy
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+SET
+DO
+Banco existente: preservando dados, sem COPY
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+Aplicando oito indices aprovados
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+OK: 14 tabelas, 424425 registros, oito indices aprovados
