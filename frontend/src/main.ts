@@ -1,9 +1,10 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Component, inject, signal, provideZonelessChangeDetection } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { Component, inject, signal, provideZonelessChangeDetection, ChangeDetectionStrategy } from '@angular/core';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideRouter, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Api } from './app/api';
-@Component({selector:'cr-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet],template:`
+@Component({selector:'cr-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet],changeDetection: ChangeDetectionStrategy.Eager,
+template:`
  <a class="skip" href="#main">Ir para conteúdo</a>
  <aside [class.open]="menu()"><div class="brand"><span class="brand-mark">CR</span><div><strong>CR Digital</strong><small>EXCELÊNCIA OPERACIONAL</small></div></div>
  <div class="nav-caption">GESTÃO INDUSTRIAL</div>
@@ -13,7 +14,7 @@ import { Api } from './app/api';
  <div class="workspace"><header><button class="menu-toggle" aria-label="Alternar menu" [attr.aria-expanded]="menu()" (click)="menu.set(!menu())">☰</button><div class="breadcrumb">Operação industrial <span>/</span> Central de rotinas</div><div class="health"><i [class.up]="health()==='Disponível'"></i>{{health()}}</div></header><main id="main"><router-outlet/></main><footer>CR Digital · Gestão de rotinas industriais <span>Somente consulta</span></footer></div>
  `})
 class App { menu=signal(false); health=signal('Verificando serviço'); links=[{path:'/dashboard',label:'Visão operacional',icon:'▥'},{path:'/reunioes',label:'Reuniões',icon:'▤'},{path:'/piaps',label:'PIAPS',icon:'◉'},{path:'/escalonamentos',label:'Escalonamentos',icon:'⇧'}]; constructor(){inject(Api).health().subscribe({next:x=>this.health.set(x.status==='ok'?'Disponível':'Indisponível'),error:()=>this.health.set('Indisponível')})}}
-bootstrapApplication(App,{providers:[provideZonelessChangeDetection(),provideHttpClient(),provideRouter([
+bootstrapApplication(App,{providers:[provideZonelessChangeDetection(),provideHttpClient(withXhr()),provideRouter([
  {path:'',pathMatch:'full',redirectTo:'dashboard'},
  {path:'dashboard',loadComponent:()=>import('./app/dashboard').then(m=>m.Dashboard)},
  {path:'reunioes',loadComponent:()=>import('./app/meetings').then(m=>m.Meetings)},
