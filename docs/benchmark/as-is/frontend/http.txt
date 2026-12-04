@@ -1,0 +1,65 @@
+Método: GET, sequencial, uma requisição por caso, timeout 120s. Sem limpeza de cache.
+GET /
+HTTP=404 content_type=application/json; charset=utf-8 bytes=49 segundos=0.078860
+chaves: erro, caminho
+erro = Rota não encontrada
+GET /health
+HTTP=200 content_type=application/json; charset=utf-8 bytes=140 segundos=0.159357
+chaves: status, servico, banco, ultimaRequisicaoEm, consultasAcumuladas
+status = ok
+GET /api/reunioes
+HTTP=200 content_type=application/json; charset=utf-8 bytes=5580 segundos=0.520476
+chaves: total, tempo_ms, consultas_sql, itens
+total = 12
+tempo_ms = 515
+consultas_sql = 61
+itens quantidade= 12
+GET /api/reunioes?plantaId=1&nivel=N1
+HTTP=200 content_type=application/json; charset=utf-8 bytes=5575 segundos=0.486741
+chaves: total, tempo_ms, consultas_sql, itens
+total = 12
+tempo_ms = 486
+consultas_sql = 61
+itens quantidade= 12
+GET /api/reunioes?plantaId=999999
+HTTP=200 content_type=application/json; charset=utf-8 bytes=54 segundos=0.027688
+chaves: total, tempo_ms, consultas_sql, itens
+total = 0
+tempo_ms = 14
+consultas_sql = 1
+itens quantidade= 0
+GET /api/dashboard/1
+HTTP=200 content_type=application/json; charset=utf-8 bytes=18727 segundos=0.850858
+chaves: planta, tempo_ms, consultas_sql, snapshots
+tempo_ms = 841
+consultas_sql = 96
+snapshots quantidade= 10
+GET /api/piaps
+HTTP=200 content_type=application/json; charset=utf-8 bytes=12330 segundos=0.403510
+chaves: total, tempo_ms, consultas_sql, itens
+total = 12
+tempo_ms = 402
+consultas_sql = 45
+itens quantidade= 12
+GET /api/escalonamentos
+HTTP=200 content_type=application/json; charset=utf-8 bytes=6050 segundos=0.159989
+chaves: total, tempo_ms, consultas_sql, itens
+total = 15
+tempo_ms = 159
+consultas_sql = 20
+itens quantidade= 15
+GET /api/reunioes/1/resumo
+HTTP=200 content_type=application/json; charset=utf-8 bytes=3196 segundos=0.279895
+chaves: tempo_ms, consultas_sql, reuniao, tempo_total_pilares_segundos, participantes, pilares, indicadores, planos_acao, piaps, comentarios
+tempo_ms = 279
+consultas_sql = 28
+participantes quantidade= 4
+pilares quantidade= 6
+indicadores quantidade= 4
+planos_acao quantidade= 0
+piaps quantidade= 0
+comentarios quantidade= 2
+GET /api/reunioes/999999999/resumo
+HTTP=404 content_type=application/json; charset=utf-8 bytes=43 segundos=0.007132
+chaves: erro
+erro = Reunião não encontrada
