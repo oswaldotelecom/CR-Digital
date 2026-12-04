@@ -1,0 +1,1757 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "CrDigital.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3301/"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Disponibilidade do serviço e PostgreSQL",
+        "operationId": "Health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reunioes": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Lista reuniões (até 12)",
+        "operationId": "Reunioes",
+        "parameters": [
+          {
+            "name": "plantaId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nivel",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "turno",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseOfReuniaoItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/{plantaId}": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Snapshots e indicadores da planta (dias: limite 1–30)",
+        "operationId": "Dashboard",
+        "parameters": [
+          {
+            "name": "plantaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dias",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/piaps": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Anomalias, escalonamentos e comentários",
+        "operationId": "Piaps",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "top3",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseOfPiapItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/escalonamentos": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Trilha de escalonamento",
+        "operationId": "Escalonamentos",
+        "parameters": [
+          {
+            "name": "nivelOrigem",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nivelDestino",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseOfEscalamentoItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reunioes/{id}/resumo": {
+      "get": {
+        "tags": [
+          "CrDigital.Api"
+        ],
+        "summary": "Documento completo da reunião",
+        "operationId": "Resumo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Comentario": {
+        "required": [
+          "id",
+          "autor",
+          "texto",
+          "criado_em"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "autor": {
+            "type": "string"
+          },
+          "texto": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "criado_em": {
+            "type": "string"
+          }
+        }
+      },
+      "ComentarioPlano": {
+        "required": [
+          "texto",
+          "criado_em"
+        ],
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "criado_em": {
+            "type": "string"
+          }
+        }
+      },
+      "DashboardResponse": {
+        "required": [
+          "planta",
+          "tempo_ms",
+          "consultas_sql",
+          "snapshots"
+        ],
+        "type": "object",
+        "properties": {
+          "planta": {
+            "$ref": "#/components/schemas/Planta"
+          },
+          "tempo_ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "consultas_sql": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "snapshots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Snapshot"
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "required": [
+          "erro"
+        ],
+        "type": "object",
+        "properties": {
+          "erro": {
+            "type": "string"
+          }
+        }
+      },
+      "EscalamentoAnterior": {
+        "required": [
+          "id",
+          "nivel_origem",
+          "nivel_destino"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "nivel_origem": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nivel_destino": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "EscalamentoBase": {
+        "required": [
+          "id",
+          "nivel_origem",
+          "nivel_destino",
+          "campo_escalonado_id",
+          "motivo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "nivel_origem": {
+            "type": "string"
+          },
+          "nivel_destino": {
+            "type": "string"
+          },
+          "campo_escalonado_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "motivo": {
+            "type": "string"
+          }
+        }
+      },
+      "EscalamentoItem": {
+        "required": [
+          "id",
+          "piap_id",
+          "nivel_origem",
+          "nivel_destino",
+          "campo_escalonado_id",
+          "escalonamento_anterior",
+          "motivo",
+          "criado_em",
+          "piap_resumo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "piap_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "nivel_origem": {
+            "type": "string"
+          },
+          "nivel_destino": {
+            "type": "string"
+          },
+          "campo_escalonado_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "escalonamento_anterior": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EscalamentoAnterior"
+              }
+            ]
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "criado_em": {
+            "type": "string"
+          },
+          "piap_resumo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PiapReferencia"
+              }
+            ]
+          }
+        }
+      },
+      "EscalamentoPiap": {
+        "required": [
+          "id",
+          "nivel_origem",
+          "nivel_destino",
+          "campo_escalonado_id",
+          "motivo",
+          "criado_em"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "nivel_origem": {
+            "type": "string"
+          },
+          "nivel_destino": {
+            "type": "string"
+          },
+          "campo_escalonado_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "criado_em": {
+            "type": "string"
+          }
+        }
+      },
+      "HealthResponse": {
+        "required": [
+          "status",
+          "servico",
+          "banco",
+          "ultimaRequisicaoEm",
+          "consultasAcumuladas"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "servico": {
+            "type": "string"
+          },
+          "banco": {
+            "type": "string"
+          },
+          "ultimaRequisicaoEm": {
+            "type": "string"
+          },
+          "consultasAcumuladas": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "KpiDashboard": {
+        "required": [
+          "medicao_id",
+          "indicador_id",
+          "nome",
+          "unidade",
+          "real",
+          "acumulado",
+          "override_valor",
+          "valor_efetivo",
+          "meta",
+          "tipo_periodo",
+          "origem",
+          "semaforo"
+        ],
+        "type": "object",
+        "properties": {
+          "medicao_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "indicador_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "unidade": {
+            "type": "string"
+          },
+          "real": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "acumulado": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "override_valor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "valor_efetivo": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "meta": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tipo_periodo": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string"
+          },
+          "semaforo": {
+            "type": "string"
+          }
+        }
+      },
+      "KpiResumo": {
+        "required": [
+          "id",
+          "indicador_id",
+          "nome",
+          "unidade",
+          "periodo",
+          "real",
+          "acumulado",
+          "override_valor",
+          "valor_efetivo",
+          "origem",
+          "semaforo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "indicador_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "unidade": {
+            "type": "string"
+          },
+          "periodo": {
+            "type": "string"
+          },
+          "real": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "acumulado": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "override_valor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "valor_efetivo": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "origem": {
+            "type": "string"
+          },
+          "semaforo": {
+            "type": "string"
+          }
+        }
+      },
+      "ListResponseOfEscalamentoItem": {
+        "required": [
+          "total",
+          "tempo_ms",
+          "consultas_sql",
+          "itens"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tempo_ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "consultas_sql": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EscalamentoItem"
+            }
+          }
+        }
+      },
+      "ListResponseOfPiapItem": {
+        "required": [
+          "total",
+          "tempo_ms",
+          "consultas_sql",
+          "itens"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tempo_ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "consultas_sql": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PiapItem"
+            }
+          }
+        }
+      },
+      "ListResponseOfReuniaoItem": {
+        "required": [
+          "total",
+          "tempo_ms",
+          "consultas_sql",
+          "itens"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tempo_ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "consultas_sql": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReuniaoItem"
+            }
+          }
+        }
+      },
+      "Participante": {
+        "required": [
+          "pessoa_id",
+          "nome",
+          "email",
+          "cargo",
+          "presente",
+          "papel"
+        ],
+        "type": "object",
+        "properties": {
+          "pessoa_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cargo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "presente": {
+            "type": "boolean"
+          },
+          "papel": {
+            "type": "string"
+          }
+        }
+      },
+      "Pessoa": {
+        "required": [
+          "id",
+          "nome",
+          "cargo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cargo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "PiapItem": {
+        "required": [
+          "id",
+          "planta_id",
+          "reuniao_id",
+          "criado_por",
+          "problema",
+          "impacto",
+          "acao_imediata",
+          "top3",
+          "go_and_see",
+          "suporte_solicitado",
+          "status",
+          "criado_em",
+          "escalonamentos",
+          "comentarios"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "planta_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reuniao_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "criado_por": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Pessoa"
+              }
+            ]
+          },
+          "problema": {
+            "type": "string"
+          },
+          "impacto": {
+            "type": "string"
+          },
+          "acao_imediata": {
+            "type": "string"
+          },
+          "top3": {
+            "type": "boolean"
+          },
+          "go_and_see": {
+            "type": "boolean"
+          },
+          "suporte_solicitado": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "criado_em": {
+            "type": "string"
+          },
+          "escalonamentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EscalamentoPiap"
+            }
+          },
+          "comentarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comentario"
+            }
+          }
+        }
+      },
+      "PiapReferencia": {
+        "required": [
+          "problema",
+          "status",
+          "planta_id"
+        ],
+        "type": "object",
+        "properties": {
+          "problema": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "planta_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PiapResumo": {
+        "required": [
+          "id",
+          "criado_por_id",
+          "problema",
+          "impacto",
+          "acao_imediata",
+          "top3",
+          "go_and_see",
+          "suporte_solicitado",
+          "status",
+          "criado_em",
+          "escalonamentos"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "criado_por_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "problema": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "impacto": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "acao_imediata": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "top3": {
+            "type": "boolean"
+          },
+          "go_and_see": {
+            "type": "boolean"
+          },
+          "suporte_solicitado": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "criado_em": {
+            "type": "string"
+          },
+          "escalonamentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EscalamentoBase"
+            }
+          }
+        }
+      },
+      "Pilar": {
+        "required": [
+          "pilar_id",
+          "descricao",
+          "ordem",
+          "timer_segundos",
+          "observacao"
+        ],
+        "type": "object",
+        "properties": {
+          "pilar_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "ordem": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timer_segundos": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      },
+      "Plano": {
+        "required": [
+          "id",
+          "dono",
+          "descricao",
+          "prazo",
+          "status",
+          "semaforo",
+          "concluido",
+          "comentarios"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "dono": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Pessoa"
+              }
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "prazo": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "semaforo": {
+            "type": "string"
+          },
+          "concluido": {
+            "type": "boolean"
+          },
+          "comentarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComentarioPlano"
+            }
+          }
+        }
+      },
+      "Planta": {
+        "required": [
+          "id",
+          "nome",
+          "codigo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          }
+        }
+      },
+      "PlantaResumo": {
+        "required": [
+          "nome",
+          "codigo"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          }
+        }
+      },
+      "ResumoResponse": {
+        "required": [
+          "tempo_ms",
+          "consultas_sql",
+          "reuniao",
+          "tempo_total_pilares_segundos",
+          "participantes",
+          "pilares",
+          "indicadores",
+          "planos_acao",
+          "piaps",
+          "comentarios"
+        ],
+        "type": "object",
+        "properties": {
+          "tempo_ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "consultas_sql": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reuniao": {
+            "$ref": "#/components/schemas/ReuniaoResumo"
+          },
+          "tempo_total_pilares_segundos": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "participantes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Participante"
+            }
+          },
+          "pilares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pilar"
+            }
+          },
+          "indicadores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiResumo"
+            }
+          },
+          "planos_acao": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plano"
+            }
+          },
+          "piaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PiapResumo"
+            }
+          },
+          "comentarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comentario"
+            }
+          }
+        }
+      },
+      "ReuniaoItem": {
+        "required": [
+          "id",
+          "planta_id",
+          "planta_nome",
+          "nivel",
+          "data_reuniao",
+          "dia_semana",
+          "inicio",
+          "fim",
+          "status",
+          "campo_timer_segundos",
+          "resumo_texto",
+          "total_participantes",
+          "total_presentes",
+          "total_piaps",
+          "total_planos_abertos"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "planta_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "planta_nome": {
+            "type": "string"
+          },
+          "nivel": {
+            "type": "string"
+          },
+          "data_reuniao": {
+            "type": "string"
+          },
+          "dia_semana": {
+            "type": "string"
+          },
+          "inicio": {
+            "type": "string"
+          },
+          "fim": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "campo_timer_segundos": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "resumo_texto": {
+            "type": "string"
+          },
+          "total_participantes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "total_presentes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "total_piaps": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "total_planos_abertos": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ReuniaoResumo": {
+        "required": [
+          "id",
+          "planta_id",
+          "planta",
+          "nivel",
+          "data_reuniao",
+          "dia_semana",
+          "inicio",
+          "fim",
+          "status",
+          "campo_timer_segundos",
+          "resumo_texto"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "planta_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "planta": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PlantaResumo"
+              }
+            ]
+          },
+          "nivel": {
+            "type": "string"
+          },
+          "data_reuniao": {
+            "type": "string"
+          },
+          "dia_semana": {
+            "type": "string"
+          },
+          "inicio": {
+            "type": "string"
+          },
+          "fim": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "campo_timer_segundos": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "resumo_texto": {
+            "type": "string"
+          }
+        }
+      },
+      "Snapshot": {
+        "required": [
+          "id",
+          "planta_id",
+          "periodo",
+          "delay",
+          "speed_loss",
+          "waste",
+          "oee",
+          "tendencia",
+          "recalculado",
+          "kpis"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "planta_id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "periodo": {
+            "type": "string"
+          },
+          "delay": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "speed_loss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "waste": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "oee": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tendencia": {
+            "type": "string"
+          },
+          "recalculado": {
+            "type": "boolean"
+          },
+          "kpis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiDashboard"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "CrDigital.Api"
+    }
+  ]
+}

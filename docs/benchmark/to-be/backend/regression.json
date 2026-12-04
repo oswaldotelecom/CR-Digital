@@ -1,0 +1,275 @@
+[
+  {
+    "name": "baseline",
+    "path": "/health",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "baseline",
+    "path": "/api/reunioes",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "baseline",
+    "path": "/api/dashboard/1",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "baseline",
+    "path": "/api/piaps",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "baseline",
+    "path": "/api/escalonamentos",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "baseline",
+    "path": "/api/reunioes/1/resumo",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/health",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/1",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/escalonamentos",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/1/resumo",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?plantaId=1&nivel=n1&turno=A",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?turno=TARDE",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?turno=NOITE",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?turno=invalido",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?plantaId=999999",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?plantaId=abc",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes?nivel=N9",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/2?dias=1",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/1?dias=30",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/1?dias=abc",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/999999",
+    "expected_http": 404,
+    "actual_http": 404,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/dashboard/abc",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps?status=ABERTO&top3=sim",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps?top3=0",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps?top3=outro",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps?status=EM_TRATATIVA",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/piaps?status=em%20tratativa",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/escalonamentos?nivelOrigem=N1&nivelDestino=N2",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/escalonamentos?nivelDestino=n5",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/escalonamentos?nivelOrigem=N6",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/escalonamentos?nivelDestino=N0",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/2/resumo",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/3/resumo",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/10/resumo",
+    "expected_http": 200,
+    "actual_http": 200,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/999999/resumo",
+    "expected_http": 404,
+    "actual_http": 404,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/api/reunioes/abc/resumo",
+    "expected_http": 400,
+    "actual_http": 400,
+    "ok": true
+  },
+  {
+    "name": "live",
+    "path": "/rota-inexistente",
+    "expected_http": 404,
+    "actual_http": 404,
+    "ok": true
+  }
+]

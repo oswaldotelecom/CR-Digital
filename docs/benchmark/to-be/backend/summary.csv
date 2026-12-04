@@ -1,0 +1,7 @@
+route,path,requests,success,errors,p50_ms,p95_ms,min_ms,max_ms,sql_min,sql_median,sql_max,elapsed_s,requests_per_s,api_cpu_seconds,api_cpu_core_pct,api_rss_start_mib,api_rss_peak_mib,api_rss_end_mib
+health,/health,30,30,0,1.182,4.519,1.022,5.799,1,1.0,1,0.047,633.385,0.05,105.56,58.3,60.17,60.17
+reunioes,/api/reunioes,30,30,0,7.43,8.6,6.898,19.611,1,1.0,1,0.243,123.69,0.06,24.74,60.67,62.05,62.05
+dashboard,/api/dashboard/1,30,30,0,12.75,21.72,11.543,22.393,3,3.0,3,0.438,68.474,0.2,45.65,63.67,65.92,65.92
+piaps,/api/piaps,30,30,0,6.281,17.1,5.668,28.549,1,1.0,1,0.242,123.846,0.12,49.54,66.17,66.55,66.55
+escalonamentos,/api/escalonamentos,30,30,0,2.391,2.671,2.14,2.856,1,1.0,1,0.077,387.561,0.05,64.59,66.55,66.55,66.55
+resumo,/api/reunioes/1/resumo,30,30,0,12.599,15.306,11.386,15.64,7,7.0,7,0.392,76.445,0.31,78.99,66.55,67.8,67.8
