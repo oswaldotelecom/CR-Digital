@@ -1,0 +1,37 @@
+ Network cr-digital-crlf-teste_default  Creating
+ Network cr-digital-crlf-teste_default  Created
+ Volume cr-digital-crlf-teste_pgr_postgres_data  Creating
+ Volume cr-digital-crlf-teste_pgr_postgres_data  Created
+ Container pgr-postgres-crlf-teste  Creating
+ Container pgr-postgres-crlf-teste  Created
+ Container pgr-postgres-crlf-teste  Starting
+ Container pgr-postgres-crlf-teste  Started
+ Container pgr-postgres-crlf-teste  Waiting
+ Container pgr-postgres-crlf-teste  Healthy
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+SET
+DO
+Inicializando esquema e CSVs versionados
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ERROR:  unquoted newline found in data
+HINT:  Use quoted CSV field to represent newline.
+CONTEXT:  COPY planta, line 13
+Inicialização interrompida: spawnSync docker EPIPE

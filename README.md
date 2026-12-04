@@ -24,20 +24,17 @@ O sistema simula rituais de governança operacional de plantas industriais, cobr
 ## 2. Como Executar o Ambiente
 
 ### Pré-requisitos
-- Docker e Docker Compose instalados e em execução.
+- Docker e Docker Compose v2 instalados e em execução (suporte a `up --wait`).
 - Node.js (versão 20 ou superior).
 - .NET 8 SDK para compilar e executar a aplicação de referência existente em `legado/`.
 
 ### Inicialização e Carga (Linux / macOS / WSL)
 
 ```bash
-# 1. Gerar os dados sintéticos (caso deseje regenerar a massa de dados)
-node scripts/gerar-dados.js
-
-# 2. Subir o banco de dados e carregar os dados
+# 1. Subir o banco e carregar os CSVs versionados, sem regenerar a massa
 PGR_DB_PORT=55432 ./scripts/carga.sh
 
-# 3. Compilar e iniciar a aplicação de referência .NET 8 (porta padrão: 3300)
+# 2. Compilar e iniciar a aplicação de referência .NET 8 (porta padrão: 3300)
 dotnet build legado/Legado.csproj
 PORT=3300 dotnet run --project legado
 ```
@@ -45,18 +42,44 @@ PORT=3300 dotnet run --project legado
 ### Inicialização e Carga (Windows PowerShell)
 
 ```powershell
-# 1. Gerar os dados sintéticos
-node .\scripts\gerar-dados.js
-
-# 2. Configurar a porta e executar a carga
+# 1. Configurar a porta e carregar os CSVs versionados, sem regenerar a massa
 $env:PGR_DB_PORT = "55432"
 .\scripts\carga.ps1
 
-# 3. Compilar e iniciar a aplicação de referência .NET 8
+# 2. Compilar e iniciar a aplicação de referência .NET 8
 $env:PORT = "3300"
 dotnet build .\legado\Legado.csproj
 dotnet run --project .\legado
 ```
+
+### Solução de problemas no Windows — CSVs CRLF
+
+**LF** (Line Feed, byte `0A` ou `\n`) é a quebra de linha típica de Linux/macOS. **CRLF** (Carriage Return + Line Feed, bytes `0D 0A` ou `\r\n`) é comum no Windows. Os dois formatos representam o fim de uma linha, mas misturá-los em um mesmo fluxo de importação pode fazer o PostgreSQL interpretar uma quebra como parte inválida do registro.
+
+Na homologação Windows, a importação dos CSVs apresentou falha associada a terminações CRLF. A conversão para LF resolveu o problema. A causa provável é a mistura de terminações CRLF dos CSVs (por exemplo, após checkout com `core.autocrlf=true`) e LF dos comandos SQL e do terminador `\.` no fluxo `COPY FROM STDIN` do psql.
+
+A solução definitiva é a regra `/sql/dados/*.csv text eol=lf` no arquivo `.gitattributes`, que fixa os CSVs em LF mesmo com conversão automática do Git, sem mudar as regras de outros arquivos. O inicializador também normaliza CRLF em memória como defesa para cópias anteriores, sem reescrever os arquivos.
+
+Em instalações existentes, atualize primeiro para a revisão que contém a correção e preserve o volume Docker atual. Em seguida:
+
+```powershell
+# Confira primeiro que não existem mudanças de dados locais a preservar.
+git status --short -- sql/dados
+git ls-files --eol -- sql/dados
+```
+
+Se o checkout ainda mostrar `w/crlf` ou `w/mixed`, e você tiver confirmado que não existem alterações locais de conteúdo, normalize apenas os terminadores com Node.js (não use o gerador):
+
+```powershell
+node -e "const fs=require('node:fs');const p='sql/dados/';for(const f of fs.readdirSync(p).filter(x=>x.endsWith('.csv'))){const s=fs.readFileSync(p+f,'utf8');const n=s.replace(/\r\n/g,'\n');if(n!==s)fs.writeFileSync(p+f,n,'utf8')}"
+git ls-files --eol -- sql/dados
+git diff --exit-code HEAD -- sql/dados
+# Prossiga somente se não houver diferenças (exit code 0).
+.\scripts\carga.ps1
+docker compose ps
+```
+
+O esperado é `i/lf`, `w/lf`, `attr/text eol=lf`, nenhuma alteração de conteúdo no Git e a mensagem `OK: 14 tabelas, 424425 registros, oito indices aprovados`. A carga é reaplicável; não execute `TRUNCATE`, `docker compose down -v` ou `gerar-dados.js` para corrigir a falha. Em qualquer divergência de conteúdo, preserve os arquivos e consulte o Tech Lead. Veja também [validação do PostgreSQL](docs/integracao/database/README.md) e [evidências da correção CRLF](docs/integracao/database/crlf/README.md).
 
 ---
 

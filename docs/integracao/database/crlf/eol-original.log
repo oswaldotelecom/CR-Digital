@@ -1,0 +1,14 @@
+i/lf    w/lf    attr/text eol=lf      	sql/dados/comentario.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/dashboard_snapshot.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/escalonamento.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/indicador.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/indicador_valor.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/meta_indicador.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/pessoa.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/piap.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/pilar.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/plano_acao.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/planta.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao_pilar.csv
+i/lf    w/lf    attr/text eol=lf      	sql/dados/reuniao_usuario.csv

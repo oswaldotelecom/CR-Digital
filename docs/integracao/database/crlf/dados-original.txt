@@ -1,0 +1,146 @@
+comentario|25000|5cd7fdc3826f5f0e2dc86e04cb7e211f
+dashboard_snapshot|12000|d46d4e9de9c9201e9135e03e3f2af036
+escalonamento|13223|9a6ef49a55132984af4c4443931493f1
+indicador|4|00b8e8feeaff15b63593161d66785559
+indicador_valor|64000|befa9917365021aa399f52d39d0b4b95
+meta_indicador|64000|4997630b4df66673a79cb2f4dc83099c
+pessoa|180|03076d96bce12f07d58dd4a6d7d58e00
+piap|8000|335e273332f85cebe176134c373bc9c0
+pilar|6|9bbad6834782ba7efcc3746dc713d604
+plano_acao|18000|57419e800ef03f648684a1e947ed13d0
+planta|12|c7d78095a2c7666d6b8141378dbcd2b4
+reuniao|20000|b3122b48002b4628663470e02f7f3378
+reuniao_pilar|120000|c76ff0155e54173d0245aba16d968ebf
+reuniao_usuario|80000|fc4bc36d783cb7f5572e9542a27593da
+planta|planta_codigo_key|t|UNIQUE (codigo)
+planta|planta_pkey|t|PRIMARY KEY (id)
+pessoa|pessoa_pkey|t|PRIMARY KEY (id)
+pessoa|pessoa_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+pilar|pilar_pkey|t|PRIMARY KEY (id)
+reuniao|reuniao_pkey|t|PRIMARY KEY (id)
+reuniao|reuniao_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+reuniao_usuario|reuniao_usuario_pessoa_id_fkey|t|FOREIGN KEY (pessoa_id) REFERENCES pessoa(id)
+reuniao_usuario|reuniao_usuario_pkey|t|PRIMARY KEY (reuniao_id, pessoa_id)
+reuniao_usuario|reuniao_usuario_reuniao_id_fkey|t|FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+reuniao_pilar|reuniao_pilar_pilar_id_fkey|t|FOREIGN KEY (pilar_id) REFERENCES pilar(id)
+reuniao_pilar|reuniao_pilar_pkey|t|PRIMARY KEY (reuniao_id, pilar_id)
+reuniao_pilar|reuniao_pilar_reuniao_id_fkey|t|FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+indicador|indicador_pkey|t|PRIMARY KEY (id)
+indicador_valor|indicador_valor_indicador_id_fkey|t|FOREIGN KEY (indicador_id) REFERENCES indicador(id)
+indicador_valor|indicador_valor_pkey|t|PRIMARY KEY (id)
+indicador_valor|indicador_valor_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+indicador_valor|indicador_valor_reuniao_id_fkey|t|FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+meta_indicador|meta_indicador_indicador_id_fkey|t|FOREIGN KEY (indicador_id) REFERENCES indicador(id)
+meta_indicador|meta_indicador_pkey|t|PRIMARY KEY (id)
+meta_indicador|meta_indicador_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+plano_acao|plano_acao_dono_id_fkey|t|FOREIGN KEY (dono_id) REFERENCES pessoa(id)
+plano_acao|plano_acao_pkey|t|PRIMARY KEY (id)
+plano_acao|plano_acao_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+plano_acao|plano_acao_reuniao_id_fkey|t|FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+piap|piap_criado_por_fkey|t|FOREIGN KEY (criado_por) REFERENCES pessoa(id)
+piap|piap_pkey|t|PRIMARY KEY (id)
+piap|piap_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+piap|piap_reuniao_id_fkey|t|FOREIGN KEY (reuniao_id) REFERENCES reuniao(id)
+escalonamento|escalonamento_piap_id_fkey|t|FOREIGN KEY (piap_id) REFERENCES piap(id)
+escalonamento|escalonamento_pkey|t|PRIMARY KEY (id)
+comentario|comentario_pessoa_id_fkey|t|FOREIGN KEY (pessoa_id) REFERENCES pessoa(id)
+comentario|comentario_pkey|t|PRIMARY KEY (id)
+dashboard_snapshot|dashboard_snapshot_pkey|t|PRIMARY KEY (id)
+dashboard_snapshot|dashboard_snapshot_planta_id_fkey|t|FOREIGN KEY (planta_id) REFERENCES planta(id)
+comentario|id|1|bigint|NO|nextval('comentario_id_seq'::regclass)
+comentario|entidade_tipo|2|character varying|YES|
+comentario|entidade_id|3|bigint|YES|
+comentario|pessoa_id|4|integer|YES|
+comentario|texto|5|text|YES|
+comentario|criado_em|6|timestamp without time zone|YES|
+dashboard_snapshot|id|1|bigint|NO|nextval('dashboard_snapshot_id_seq'::regclass)
+dashboard_snapshot|planta_id|2|integer|YES|
+dashboard_snapshot|periodo|3|date|YES|
+dashboard_snapshot|delay|4|double precision|YES|
+dashboard_snapshot|speed_loss|5|double precision|YES|
+dashboard_snapshot|waste|6|double precision|YES|
+dashboard_snapshot|oee|7|double precision|YES|
+dashboard_snapshot|kpi_json|8|jsonb|YES|
+dashboard_snapshot|recalculado|9|boolean|YES|false
+escalonamento|id|1|bigint|NO|nextval('escalonamento_id_seq'::regclass)
+escalonamento|piap_id|2|bigint|YES|
+escalonamento|nivel_origem|3|character varying|YES|
+escalonamento|nivel_destino|4|character varying|YES|
+escalonamento|campo_escalonado_id|5|bigint|YES|
+escalonamento|motivo|6|text|YES|
+escalonamento|criado_em|7|timestamp without time zone|YES|
+indicador|id|1|integer|NO|nextval('indicador_id_seq'::regclass)
+indicador|nome|2|character varying|NO|
+indicador|unidade|3|character varying|YES|
+indicador|meta|4|double precision|YES|
+indicador|limite_verde|5|double precision|YES|
+indicador|limite_amarelo|6|double precision|YES|
+indicador|ativo|7|boolean|YES|true
+indicador_valor|id|1|bigint|NO|nextval('indicador_valor_id_seq'::regclass)
+indicador_valor|planta_id|2|integer|YES|
+indicador_valor|reuniao_id|3|bigint|YES|
+indicador_valor|indicador_id|4|integer|YES|
+indicador_valor|periodo|5|date|YES|
+indicador_valor|real|6|double precision|YES|
+indicador_valor|acumulado|7|double precision|YES|
+indicador_valor|override_valor|8|character varying|YES|
+indicador_valor|origem|9|character varying|YES|
+indicador_valor|payload|10|jsonb|YES|
+meta_indicador|id|1|bigint|NO|nextval('meta_indicador_id_seq'::regclass)
+meta_indicador|planta_id|2|integer|YES|
+meta_indicador|indicador_id|3|integer|YES|
+meta_indicador|periodo|4|date|YES|
+meta_indicador|valor|5|character varying|YES|
+meta_indicador|tipo_periodo|6|character varying|YES|
+pessoa|id|1|integer|NO|nextval('pessoa_id_seq'::regclass)
+pessoa|nome|2|character varying|NO|
+pessoa|email|3|character varying|YES|
+pessoa|cargo|4|character varying|YES|
+pessoa|planta_id|5|integer|YES|
+piap|id|1|bigint|NO|nextval('piap_id_seq'::regclass)
+piap|planta_id|2|integer|YES|
+piap|reuniao_id|3|bigint|YES|
+piap|criado_por|4|integer|YES|
+piap|problema|5|text|YES|
+piap|impacto|6|text|YES|
+piap|acao_imediata|7|text|YES|
+piap|top3|8|boolean|YES|false
+piap|go_and_see|9|boolean|YES|false
+piap|suporte_solicitado|10|boolean|YES|false
+piap|status|11|character varying|YES|
+piap|criado_em|12|timestamp without time zone|YES|
+pilar|id|1|integer|NO|nextval('pilar_id_seq'::regclass)
+pilar|descricao|2|character varying|NO|
+pilar|ordem|3|smallint|NO|
+plano_acao|id|1|bigint|NO|nextval('plano_acao_id_seq'::regclass)
+plano_acao|reuniao_id|2|bigint|YES|
+plano_acao|planta_id|3|integer|YES|
+plano_acao|dono_id|4|integer|YES|
+plano_acao|descricao|5|text|YES|
+plano_acao|prazo|6|date|YES|
+plano_acao|status|7|character varying|YES|
+plano_acao|semaforo|8|character varying|YES|
+plano_acao|concluido|9|boolean|YES|false
+planta|id|1|integer|NO|nextval('planta_id_seq'::regclass)
+planta|nome|2|character varying|NO|
+planta|codigo|3|character varying|NO|
+planta|ativa|4|boolean|YES|true
+reuniao|id|1|bigint|NO|nextval('reuniao_id_seq'::regclass)
+reuniao|planta_id|2|integer|YES|
+reuniao|nivel|3|character varying|NO|
+reuniao|data_reuniao|4|date|NO|
+reuniao|dia_semana|5|character varying|YES|
+reuniao|inicio|6|timestamp without time zone|YES|
+reuniao|fim|7|timestamp without time zone|YES|
+reuniao|status|8|character varying|YES|
+reuniao|campo_timer_segundos|9|integer|YES|0
+reuniao|resumo_texto|10|text|YES|
+reuniao|calculado_at|11|timestamp without time zone|YES|
+reuniao_pilar|reuniao_id|1|bigint|NO|
+reuniao_pilar|pilar_id|2|integer|NO|
+reuniao_pilar|timer_segundos|3|integer|YES|0
+reuniao_pilar|observacao|4|text|YES|
+reuniao_usuario|reuniao_id|1|bigint|NO|
+reuniao_usuario|pessoa_id|2|integer|NO|
+reuniao_usuario|presente|3|boolean|YES|false
+reuniao_usuario|papel|4|character varying|YES|

@@ -1,0 +1,14 @@
+sql/dados/comentario.csv: OK
+sql/dados/dashboard_snapshot.csv: OK
+sql/dados/escalonamento.csv: OK
+sql/dados/indicador.csv: OK
+sql/dados/indicador_valor.csv: OK
+sql/dados/meta_indicador.csv: OK
+sql/dados/pessoa.csv: OK
+sql/dados/piap.csv: OK
+sql/dados/pilar.csv: OK
+sql/dados/plano_acao.csv: OK
+sql/dados/planta.csv: OK
+sql/dados/reuniao.csv: OK
+sql/dados/reuniao_pilar.csv: OK
+sql/dados/reuniao_usuario.csv: OK
