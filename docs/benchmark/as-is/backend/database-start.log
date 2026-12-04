@@ -1,0 +1,6 @@
+ Container pgr-postgres  Starting
+ Container pgr-postgres  Started
+/run/postgresql:5432 - accepting connections
+12
+20000
+64000
