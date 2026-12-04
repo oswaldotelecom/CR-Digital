@@ -1,0 +1,19 @@
+2026-12-04T06:31:23Z
+fe42e9a19eac385fc1cd9ebb97ef388da9cacb22
+cleitinho/issue-3-indexes
+Linux 1d1721d1d094 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+NUMA node0 CPU(s):                       0-4
+400000 100000
+17179869184
+               total        used        free      shared  buff/cache   available
+Mem:           18007        1195       16812         142         447       16811
+Swap:              0           0           0
+8.0.428 [/workspace/.cr-digital-tools/dotnet/sdk]
+10.0.404 [/workspace/.cr-digital-tools/dotnet/sdk]
+Microsoft.AspNetCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.34 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.15 [/workspace/.cr-digital-tools/dotnet/shared/Microsoft.NETCore.App]
+29.9.2
