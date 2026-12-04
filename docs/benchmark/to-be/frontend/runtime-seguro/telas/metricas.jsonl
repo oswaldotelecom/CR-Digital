@@ -1,0 +1,5 @@
+{"route":"/dashboard","elapsedMs":696,"requests":[{"url":"/health","status":200,"ms":182},{"url":"/api/dashboard/1?dias=10","status":200,"ms":110}]}
+{"route":"/reunioes","elapsedMs":358,"requests":[{"url":"/health","status":200,"ms":36},{"url":"/api/reunioes","status":200,"ms":34}]}
+{"route":"/reunioes/1/resumo","elapsedMs":616,"requests":[{"url":"/health","status":200,"ms":33},{"url":"/api/reunioes/1/resumo","status":200,"ms":101}]}
+{"route":"/piaps","elapsedMs":314,"requests":[{"url":"/health","status":200,"ms":39},{"url":"/api/piaps","status":200,"ms":11}]}
+{"route":"/escalonamentos","elapsedMs":473,"requests":[{"url":"/health","status":200,"ms":148},{"url":"/api/escalonamentos","status":200,"ms":25}]}

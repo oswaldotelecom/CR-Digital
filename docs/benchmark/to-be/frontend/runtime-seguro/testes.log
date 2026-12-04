@@ -1,0 +1,27 @@
+
+> cr-digital-frontend@1.0.0 test
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+(node:137165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/frontend.spec.ts:8:2 › integração real: Visão operacional (1.1s)
+  ✓   2 tests/frontend.spec.ts:8:2 › integração real: Reuniões de rotina (651ms)
+  ✓   3 tests/frontend.spec.ts:8:2 › integração real: Resumo da reunião #1 (918ms)
+  ✓   4 tests/frontend.spec.ts:8:2 › integração real: PIAPS (572ms)
+  ✓   5 tests/frontend.spec.ts:8:2 › integração real: Escalonamentos (693ms)
+  ✓   6 tests/frontend.spec.ts:23:1 › navegação, filtros, estados e tratamento de falha (1.8s)
+  ✓   7 tests/frontend.spec.ts:33:1 › serviço HTTP transmite filtros e consulta somente GET (557ms)
+  ✓   8 tests/frontend.spec.ts:39:1 › viewport móvel e navegação (789ms)
+  ✓   9 tests/frontend.spec.ts:44:1 › filtros de reunião e escalonamento, abas e 404 (1.3s)
+  ✓  10 tests/integration-docker.spec.ts:2:1 › dashboard exibe quatro KPIs e gráficos do contrato (523ms)
+  ✓  11 tests/integration-docker.spec.ts:17:1 › status e detalhes de PIAPS preservam consulta e histórico (532ms)
+
+  11 passed (11.7s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
