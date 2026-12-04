@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Coleta HTTP controlada (somente loopback). Executar apenas após autorização."""
 from __future__ import annotations
-import argparse, concurrent.futures, csv, hashlib, http.client, json, math, os
-import pathlib, socket, statistics, threading, time, urllib.error, urllib.request
+import argparse, concurrent.futures, csv, hashlib, json
+import pathlib, threading, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 # Reutiliza rotas, estrutura básica e percentil nearest-rank do AS-IS aprovado.
 import sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[2]/"as-is"/"backend"))
-from benchmark import ROUTES, EXPECTED, percentile, proc, write_csv
+from benchmark import ROUTES, EXPECTED, percentile, proc
+
+def write_csv(path,rows):
+    # Explicit UTF-8 for Windows and Linux; historical AS-IS remains unchanged.
+    if rows:
+        with path.open("w",newline="",encoding="utf-8") as f:
+            writer=csv.DictWriter(f,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
 
 VOLATILE = {"tempo_ms", "consultas_sql", "ultimaRequisicaoEm", "consultasAcumuladas"}
 def utc(): return datetime.now(timezone.utc).isoformat()
@@ -17,32 +23,15 @@ def normalized(body):
 def digest(body):
     return hashlib.sha256(json.dumps(normalized(body),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
 
-class UnixHTTP(http.client.HTTPConnection):
-    def __init__(self, path):
-        super().__init__("localhost", timeout=10)
-        self.path=path
-    def connect(self):
-        self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-        self.sock.settimeout(self.timeout)
-        self.sock.connect(self.path)
+from resources import resource_monitor
 
-def db_stats(container):
-    """Read-only Docker stats, one-shot (no 2s blind spot)."""
-    conn=UnixHTTP("/var/run/docker.sock")
-    try:
-        conn.request("GET",f"/containers/{container}/stats?stream=false&one-shot=true")
-        response=conn.getresponse()
-        if response.status!=200: raise RuntimeError(f"Docker stats HTTP {response.status}")
-        data=json.load(response)
-        mem=data["memory_stats"]
-        inactive=mem.get("stats",{}).get("total_inactive_file",mem.get("stats",{}).get("inactive_file",0))
-        return data["cpu_stats"]["cpu_usage"]["total_usage"]/1e9, max(0,mem["usage"]-inactive)/1048576
-    finally: conn.close()
+# Loopback only: do not send benchmark traffic through a system HTTP proxy.
+OPENER=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 def request(url,name,path,i):
     start=time.perf_counter_ns(); status=None; data=None; error=""; payload=b""
     try:
-        with urllib.request.urlopen(url+path,timeout=120) as r:
+        with OPENER.open(url+path,timeout=120) as r:
             status=r.status; payload=r.read()
     except urllib.error.HTTPError as e:
         status=e.code; payload=e.read(); error=f"HTTP {status}"
@@ -105,14 +94,22 @@ def main():
     if a.round<1 or a.warmup<1 or a.repeat<100: p.error("round/warmup positivos, repeat >=100 para p99")
     if a.out.exists(): p.error("Diretório de resultado já existe; não sobrescreva")
     a.out.mkdir(parents=True)
+    monitor=resource_monitor(a.pid,a.db_container,proc)
+    try:
+        return collect(a,monitor)
+    finally:
+        monitor.close()
+
+def collect(a,monitor):
     manifest=dict(version=a.version,profile=a.profile,round=a.round,concurrency=a.concurrency,warmup=a.warmup,repeat=a.repeat,
-                 url=a.url,db_container=a.db_container,api_pid=a.pid,started_utc=utc(),routes=ROUTES)
-    (a.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+                 url=a.url,db_container=a.db_container,api_pid=a.pid,started_utc=utc(),routes=ROUTES,
+                 platform=monitor.platform,api_resource_method=monitor.api_method,db_resource_method=monitor.db_method)
+    (a.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     all_rows=[]; summaries=[]; resource_rows=[]
     def batch(pool,name,path,total):
         # Futures are replenished by fixed-size executor; time is measured only inside each worker.
         return list(pool.map(lambda i:request(a.url,name,path,i),range(1,total+1)))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=a.concurrency) as pool, (a.out/"responses.jsonl").open("w") as raw:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=a.concurrency) as pool, (a.out/"responses.jsonl").open("w",encoding="utf-8") as raw:
         for name,path in ROUTES:
             warm=batch(pool,name,path,a.warmup)
             if not all(r["ok"] for r,_ in warm): raise RuntimeError(f"Aquecimento falhou: {name}; não medir cenário")
@@ -121,21 +118,21 @@ def main():
                 r,d=request(a.url,name,path,0)
                 if not r["ok"]: raise RuntimeError("Sonda inicial de health falhou")
                 before=d.get("consultasAcumuladas")
-            sample_start=utc(); cpu0,rss0=proc(a.pid); db0,dm0=db_stats(a.db_container)
+            sample_start=utc(); cpu0,rss0=monitor.api(); db0,dm0=monitor.db()
             samples=[]; stop=threading.Event(); monitor_errors=[]
-            def monitor():
+            def sample_resources():
                 while not stop.wait(.2):
                     try:
-                        c,m=proc(a.pid); dc,dm=db_stats(a.db_container)
+                        c,m=monitor.api(); dc,dm=monitor.db()
                         samples.append((utc(),c,m,dc,dm))
                     except Exception as e:
                         monitor_errors.append(str(e)); return
-            thread=threading.Thread(target=monitor,daemon=True);thread.start()
+            thread=threading.Thread(target=sample_resources,daemon=True);thread.start()
             t0=time.perf_counter()
             try: results=batch(pool,name,path,a.repeat)
             finally:
                 elapsed=time.perf_counter()-t0;stop.set();thread.join()
-            cpu1,rss1=proc(a.pid);db1,dm1=db_stats(a.db_container); sample_end=utc()
+            cpu1,rss1=monitor.api();db1,dm1=monitor.db(); sample_end=utc()
             if monitor_errors: raise RuntimeError("Monitor falhou: "+monitor_errors[0])
             if cpu1<cpu0 or db1<db0: raise RuntimeError("Contador CPU zerado/reiniciado")
             health_total=None
@@ -154,7 +151,7 @@ def main():
             summaries.append(summary);print(json.dumps(summary),flush=True)
             write_csv(a.out/"requests.csv",all_rows);write_csv(a.out/"resources.csv",resource_rows);write_csv(a.out/"summary.csv",summaries)
     manifest.update(finished_utc=utc(),complete=True)
-    (a.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    (a.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     # A complete measurement with HTTP errors remains valid evidence; compare.py signals quality failure.
     return 0
 if __name__=="__main__": raise SystemExit(main())

@@ -10,7 +10,8 @@
 |---|---|
 | Data, executor, autorização | Pendente |
 | SHA legado / SHA TO-BE / hashes DLL | Pendente |
-| SO, hardware, quota CPU/RAM, swap | Pendente |
+| SO, hardware, CPU/RAM/swap e recursos Docker VM (se Windows) | Pendente |
+| Plataforma, método CPU/RSS/working set, transporte Docker | Pendente |
 | Runtime, SDK, Npgsql, imagem DB | Pendente |
 | Base original/otimizada, inventário e checksums | Pendente |
 | Concorrência, aquecimento, amostras, rodadas | Pendente |

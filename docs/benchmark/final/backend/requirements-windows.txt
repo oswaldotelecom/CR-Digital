@@ -1,0 +1,4 @@
+# Dependências somente no Windows. Docker SDK usa pywin32 para named pipe.
+psutil==7.2.2
+docker==7.1.0
+pywin32==311; sys_platform == "win32"
