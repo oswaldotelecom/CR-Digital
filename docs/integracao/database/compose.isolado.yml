@@ -1,0 +1,5 @@
+services:
+  pgr-postgres:
+    container_name: pgr-postgres-integracao-final
+    ports: !override
+      - "127.0.0.1:55440:5432"

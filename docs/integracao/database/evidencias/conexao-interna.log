@@ -1,0 +1,10 @@
+ current_database | current_user |                                         version                                          
+------------------+--------------+------------------------------------------------------------------------------------------
+ pgr_teste        | pgr_dev      | PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ indices 
+---------
+      23
+(1 row)
+

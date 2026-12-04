@@ -1,0 +1,2 @@
+NAME                            IMAGE                COMMAND                  SERVICE        CREATED          STATUS                   PORTS
+pgr-postgres-integracao-final   postgres:16-alpine   "docker-entrypoint.s…"   pgr-postgres   41 seconds ago   Up 6 seconds (healthy)   127.0.0.1:55440->5432/tcp

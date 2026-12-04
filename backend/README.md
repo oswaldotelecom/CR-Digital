@@ -31,15 +31,68 @@ Não usar as credenciais de desenvolvimento em produção. Forneça requisitos r
 
 ### Docker
 
-Na raiz, inicie o banco com o comando anterior; confirme a rede `cr-digital_default` (ou ajuste `PGR_DOCKER_NETWORK`).
+Na raiz, inicialize e carregue o banco com o script anterior. O backend reutiliza
+a rede externa do Compose de PostgreSQL (padrão `cr-digital_default`) e não
+cria, migra nem trunca tabelas. Aplique migrations aprovadas apenas no banco
+de teste dedicado, conforme a documentação do banco.
 
 ```bash
-docker compose -f backend/compose.yml up --build -d
+docker compose -f backend/compose.yml up --build -d --wait --wait-timeout 60
 curl -fsS http://localhost:3300/health
 docker compose -f backend/compose.yml down
 ```
 
-Pare o processo local da API antes de usar a mesma porta, ou configure `CR_API_PORT`. O Compose backend reutiliza o PostgreSQL, não cria nem migra tabelas.
+A prontidão do contêiner usa o próprio `GET /health`, que consulta PostgreSQL.
+Como o banco pertence a outro projeto Compose, não há `depends_on` entre os
+projetos. Se o banco estiver indisponível, a API pode iniciar, mas fica não
+saudável e responde HTTP 500 no health até recuperar. Não reinicialize nem
+remova o volume do banco a partir do Compose backend. Para executar em paralelo
+com a API nativa, altere `CR_API_PORT`.
+
+Variáveis do Compose (padrões para desenvolvimento local):
+
+| Variável externa | Mapeamento ou finalidade | Padrão |
+|---|---|---|
+| PGR_DB_HOST | PGR_DB_HOST no contêiner | pgr-postgres |
+| CR_DB_PORT | PGR_DB_PORT no contêiner | 5432 |
+| PGR_DB_NAME | PGR_DB_NAME no contêiner | pgr_teste |
+| PGR_DB_USER | PGR_DB_USER no contêiner | pgr_dev |
+| PGR_DB_PASSWORD | PGR_DB_PASSWORD no contêiner | senha fictícia original |
+| PGR_DOCKER_NETWORK | rede externa | cr-digital_default |
+| CR_API_PORT | porta publicada no host | 3300 |
+| DOTNET_SDK_IMAGE | base SDK | mcr.microsoft.com/dotnet/sdk:10.0 |
+| DOTNET_ASPNET_IMAGE | base ASP.NET | mcr.microsoft.com/dotnet/aspnet:10.0 |
+
+`CR_DB_PORT` evita confundir a porta interna PostgreSQL (5432) com
+`PGR_DB_PORT` usada pelo Compose original para publicar a porta no host
+(55432). Não use as credenciais fictícias fora do ambiente de teste.
+
+#### Alternativa para ambiente com CDN Microsoft indisponível
+
+As imagens Microsoft permanecem o padrão. Em linux/amd64, a alternativa usa
+Debian oficial e os arquivos SDK/ASP.NET Runtime oficiais da Microsoft,
+fixados por versão e verificados por SHA-512 do release. Executa o mesmo
+Dockerfile multi-stage e o mesmo código da API:
+
+```bash
+bash backend/build-dotnet-bases.sh
+export DOTNET_SDK_IMAGE=cr-digital/dotnet-sdk:10.0.404
+export DOTNET_ASPNET_IMAGE=cr-digital/aspnet:10.0.15
+docker compose -f backend/compose.yml build
+docker compose -f backend/compose.yml up -d --no-build --wait --wait-timeout 60
+```
+
+Se houver proxy HTTPS gerenciado e o NuGet indicar cadeia de certificados
+não confiável, use o bundle CA confiável do host como secret temporário de
+build. Não desabilite TLS e não inclua o certificado na imagem.
+
+```bash
+export CR_BUILD_CA_FILE=/etc/ssl/certs/ca-certificates.crt
+docker compose -f backend/compose.yml -f backend/compose.build-ca.yml build
+docker compose -f backend/compose.yml up -d --no-build --wait --wait-timeout 60
+```
+
+[Relatório e evidências da integração Docker](../docs/integracao/docker/backend/README.md).
 
 ## Contratos
 

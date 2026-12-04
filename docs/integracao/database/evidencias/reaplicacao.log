@@ -1,0 +1,38 @@
+ Container pgr-postgres-integracao-final  Running
+ Container pgr-postgres-integracao-final  Waiting
+ Container pgr-postgres-integracao-final  Healthy
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+SET
+DO
+Banco existente: preservando dados, sem COPY
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+Validando indices existentes sem recriar
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+OK: 14 tabelas, 424425 registros, oito indices aprovados

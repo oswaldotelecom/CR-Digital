@@ -1,0 +1,6 @@
+PASS HTTP 200 /health, JSON equivalente ao TO-BE
+PASS HTTP 200 /api/dashboard/1, JSON equivalente ao TO-BE
+PASS HTTP 200 /api/reunioes, JSON equivalente ao TO-BE
+PASS HTTP 200 /api/reunioes/1/resumo, JSON equivalente ao TO-BE
+PASS HTTP 200 /api/piaps, JSON equivalente ao TO-BE
+PASS HTTP 200 /api/escalonamentos, JSON equivalente ao TO-BE
