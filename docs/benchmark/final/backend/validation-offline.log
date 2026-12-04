@@ -1,0 +1,25 @@
+test_compare_synthetic_artifacts (test_preparation.PreparationTests.test_compare_synthetic_artifacts) ... ok
+test_docker_context_named_pipe (test_preparation.PreparationTests.test_docker_context_named_pipe) ... ok
+test_docker_stats_cgroup_v1_v2 (test_preparation.PreparationTests.test_docker_stats_cgroup_v1_v2) ... ok
+test_gain (test_preparation.PreparationTests.test_gain) ... ok
+test_health_aggregate (test_preparation.PreparationTests.test_health_aggregate) ... ok
+test_health_metrics (test_preparation.PreparationTests.test_health_metrics) ... ok
+test_linux_resources_reuses_proc (test_preparation.PreparationTests.test_linux_resources_reuses_proc) ... ok
+test_metrics (test_preparation.PreparationTests.test_metrics) ... ok
+test_normalize (test_preparation.PreparationTests.test_normalize) ... ok
+test_percentiles (test_preparation.PreparationTests.test_percentiles) ... ok
+test_utf8_csv_artifact (test_preparation.PreparationTests.test_utf8_csv_artifact) ... ok
+test_windows_dispatch_does_not_read_proc (test_preparation.PreparationTests.test_windows_dispatch_does_not_read_proc) ... ok
+test_windows_rejects_wrong_container_os (test_preparation.PreparationTests.test_windows_rejects_wrong_container_os) ... ok
+test_windows_resources_mocked (test_preparation.PreparationTests.test_windows_resources_mocked) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.015s
+
+OK
+PASS: bash -n run_pair.sh (runner Linux preservado)
+PASS: CLIs --help (sem carga)
+PASS: runner Linux sem autorização rejeitado
+PASS: Docker SDK 7.1.0 wheel inspecionado: método stats(..., one_shot=...) e transporte npipe disponíveis (sem conexão Docker).
+LIMITAÇÃO: ambiente Linux; Windows e pwsh indisponíveis. Adaptador Windows validado apenas com mocks; não executado runner PowerShell, processo Windows ou named pipe real.
+Nenhuma chamada HTTP às APIs ou execução de benchmark realizada.
