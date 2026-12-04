@@ -34,14 +34,25 @@ O arquivo `frontend/compose.yml` integra somente o frontend à rede externa já 
 Na raiz, com Docker Compose v2 e Node 20+ para o bootstrap do banco, execute os comandos abaixo (não é necessário instalar SDK .NET nem Angular CLI globalmente). Use a massa versionada; não regenere os CSVs. Consulte [bootstrap do banco](../docs/integracao/database/README.md) e [backend](../backend/README.md):
 
 ```sh
-bash scripts/carga.sh # Windows: .\scripts\carga.ps1
+bash scripts/carga.sh
 docker compose -f backend/compose.yml up --build -d --wait --wait-timeout 60
 docker compose -f frontend/compose.yml up --build -d
-curl http://localhost:4200/health
+curl -fsS http://localhost:4200/health
 # Abra http://localhost:4200 após health OK
 # finalizar somente o serviço frontend
 docker compose -f frontend/compose.yml down
 ```
+
+No Windows PowerShell, na raiz do repositório:
+
+```powershell
+.\scripts\carga.ps1
+docker compose -f backend/compose.yml up --build -d --wait --wait-timeout 60
+docker compose -f frontend/compose.yml up --build -d
+Invoke-RestMethod http://localhost:4200/health
+```
+
+Abra http://localhost:4200 após o health retornar `status: ok`. Para conferir os serviços, execute `docker compose ps`, `docker compose -f backend/compose.yml ps` e `docker compose -f frontend/compose.yml ps`. O frontend publica 4200, a API 3300 e o PostgreSQL 55432 por padrão. Não execute `down -v` nem regenere dados para a homologação. Os testes opcionais são executados na pasta frontend, com Node compatível com Angular 22: `npm ci`, `npx playwright install chromium`, `npm test`. Para a alternativa de bases .NET quando o registry Microsoft estiver indisponível, consulte o [README backend](../backend/README.md#alternativa-para-ambiente-com-cdn-microsoft-indisponível).
 
 Em ambiente com CA corporativa, mantenha a validação TLS ativa e passe o certificado de sessão opcional apenas como segredo do BuildKit (não é incorporado à imagem):
 ```sh
@@ -56,7 +67,7 @@ cd frontend
 FRONTEND_URL=http://localhost:4202 npm test
 ```
 
-Os testes adicionais verificam quatro KPIs, gráficos, semáforos e consulta de snapshots, além de status e detalhes de PIAPS. Evidências da integração e topologia efetivamente validada: `docs/benchmark/to-be/frontend/integracao-docker/`.
+Os testes adicionais verificam quatro KPIs, gráficos, semáforos e consulta de snapshots, além de status e detalhes de PIAPS. Evidências da integração final dos três contêineres e resultados separados Cloud/Windows: [parecer consolidado](../docs/benchmark/to-be/frontend/entrega-final/README.md#homologação-funcional-e-índice-de-evidências). A pasta integracao-docker registra a etapa híbrida anterior.
 
 Em ambiente Cloud com daemon separado, `host.docker.internal` pode não apontar para a máquina que executa a API. Nesse caso, configure API_TARGET com o endereço alcançável do executor validado por uma consulta health; não altere URLs no bundle Angular.
 

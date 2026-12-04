@@ -2,12 +2,12 @@
 
 **Dudu | Destinatários: Clarinha e Tech Lead | 04/12/2026 | Issue #4 / PR #12**
 
-Candidato para homologação funcional e revisão final, **não autorização de merge**. O Tech Lead encerrou as investigações de segurança e considerou satisfatório o nível alcançado para o escopo do desafio, condicionando a entrega ao registro das limitações. As conclusões históricas e os impedimentos permanecem preservados. Não se afirma certificação de segurança integral.
+Homologação local concluída; candidato aguardando homologação final integrada da squad, **não autorização de merge**. O Tech Lead encerrou as investigações de segurança e considerou satisfatório o nível alcançado para o escopo do desafio, condicionando a entrega ao registro das limitações. As conclusões históricas e os impedimentos permanecem preservados. Não se afirma certificação de segurança integral.
 
 ## Referências e versões definitivas
 
 - Base integrada: develop `34e1f72` (PRs #11 e #13); PR #12 originalmente `1168a61`.
-- Candidato Angular `73dcb7e`; investigação npm global `0eab9d1`; runtime funcional `f4f005e`; comprovação de cobertura `bd7243e`. Commits originais mantidos nas branches de investigação e reaplicados no PR #12 sem alterar o código homologado. Referência de implementação no PR: `887226e`; evidência de cobertura `1d390c3`. O commit desta consolidação é o candidato documental final.
+- Candidato Angular `73dcb7e`; investigação npm global `0eab9d1`; runtime funcional `f4f005e`; comprovação de cobertura `bd7243e`. Commits originais mantidos nas branches de investigação e reaplicados no PR #12 sem alterar o código homologado. Referência de implementação no PR: `887226e`; evidência de cobertura `1d390c3`. O commit funcional homologado localmente é `2e1b88c`; a revisão posterior é exclusivamente documental.
 - Angular 22.3.2; CLI/build 22.3.0; TypeScript 6.0.3. Node compatível ^22.22.3, ^24.15.0 ou >=26; host homologado 24.22.3.
 - Builder: `node:22-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a`, Node 22.23.5, npm 10.9.9, tar global 7.5.22.
 - Runtime: `alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc`; executável Node 22.23.5; UID 1000; sem npm, npx ou tar do npm. Imagem homologada `sha256:045fe1a09f9c805665ffb7111e2c84acbe79837ff70d6ad860a0bce52485f978`.
@@ -42,24 +42,45 @@ Contagens de scanners e npm representam escopos diferentes e não devem ser soma
 - npm global do builder permanece vulnerável (tar 7.5.22). Sua ausência no runtime reduz exposição, mas não corrige a cadeia de compilação. A etapa pnpm/alternativas de bootstrap não foi iniciada. Nenhuma investigação adicional nesta consolidação.
 - A aceitação de risco para o desafio pelo Tech Lead não equivale a comprovação de correção desses riscos. Recomenda-se acompanhar releases oficiais em etapa futura autorizada, sem condicionar este fechamento documental a novos experimentos.
 
-## Homologação funcional
+## Homologação funcional e índice de evidências
 
-Build limpo e instalação limpa previamente executados: [npm ci](../npm-global/clean-host-ci.log), [build Docker runtime](../runtime-seguro/docker-build.log), [comparação visual](../runtime-cobertura/comparacao-telas.txt). Cinco capturas reais do candidato, idênticas às da homologação anterior:
+### Cinco telas — capturas reais Cloud
 
-[Dashboard](../runtime-cobertura/telas/dashboard.png) · [Reuniões](../runtime-cobertura/telas/reunioes.png) · [Resumo](../runtime-cobertura/telas/resumo.png) · [PIAPS](../runtime-cobertura/telas/piaps.png) · [Escalonamentos](../runtime-cobertura/telas/escalonamentos.png).
+Conjunto de referência único: [runtime-cobertura/telas](../runtime-cobertura/telas/). As cinco imagens foram comparadas byte a byte com a homologação anterior ([resultado](../runtime-cobertura/comparacao-telas.txt)); os conjuntos históricos permanecem intactos. A validação visual no Windows foi relatada pelo Tech Lead, sem novas capturas disponibilizadas neste registro.
 
-Reexecução nesta entrega (sem reconstrução, mesma imagem homologada): [11/11 testes](testes.log), [três contêineres ativos na mesma rede e health OK](servicos.txt). Os cenários abrangem as cinco telas, filtros, gráficos, quatro KPIs, navegação, abas, erros/retry, viewport móvel e método GET. Nenhuma regressão identificada nos cenários testados. Não houve benchmark definitivo, alterações de design, backend, banco ou legado.
+| Tela | Rota frontend | Evidência Cloud |
+|---|---|---|
+| Dashboard operacional | `/dashboard` | [Captura](../runtime-cobertura/telas/dashboard.png) |
+| Listagem de reuniões | `/reunioes` | [Captura](../runtime-cobertura/telas/reunioes.png) |
+| Resumo detalhado | `/reunioes/1/resumo` | [Captura](../runtime-cobertura/telas/resumo.png) |
+| Consulta de PIAPS | `/piaps` | [Captura](../runtime-cobertura/telas/piaps.png) |
+| Trilha de escalonamentos | `/escalonamentos` | [Captura](../runtime-cobertura/telas/escalonamentos.png) |
 
-## Execução dos avaliadores
+### Execuções dos onze testes
 
-O [README frontend](../../../../../frontend/README.md) consolida as instruções de execução, build e testes. Na raiz, com Docker/Compose v2 e Node 20+ (bootstrap do banco):
-```sh
-bash scripts/carga.sh
-docker compose -f backend/compose.yml up --build -d --wait --wait-timeout 60
-docker compose -f frontend/compose.yml up --build -d
-curl -fsS http://localhost:4200/health
-```
-Abra http://localhost:4200. No Windows, utilize scripts/carga.ps1. O bootstrap oficial utiliza a massa versionada e os índices aprovados, sem regenerar dados. A API e o frontend comunicam-se por DNS interno Docker. Não é necessária instalação global de Angular CLI ou SDK .NET para a execução Docker. Para os testes locais opcionais, use Node compatível com Angular 22, `cd frontend; npm ci; npx playwright install chromium; npm test` com o ambiente ativo. Em caso de impedimento de registry da Microsoft, consulte o procedimento alternativo já documentado pelo backend; não desabilite TLS.
+| Ambiente | Candidato/etapa | Resultado | Fonte |
+|---|---|---|---|
+| Cloud (Linux) | Angular 22 | 11/11 — 9,4 s | [Log](../angular-seguro/testes-22.log) |
+| Cloud (Linux) | Build limpo na investigação npm global | 11/11 — 11,8 s | [Log](../npm-global/testes.log) |
+| Cloud (Linux) | Runtime Alpine 3.25 | 11/11 — 11,7 s | [Log](../runtime-seguro/testes.log) |
+| Cloud (Linux) | Cobertura do runtime | 11/11 — 11,5 s | [Log](../runtime-cobertura/testes.log) |
+| Cloud (Linux) | Consolidação final, mesma imagem homologada | 11/11 — 10,3 s | [Log](testes.log) |
+| Windows do Tech Lead | Homologação local de `2e1b88c` | 11/11 — 13,9 s | [Relato registrado na issue #4](https://github.com/oswaldotelecom/CR-Digital/issues/4#issuecomment-7409448839) |
+
+As cinco primeiras verificações da suíte exercitam as cinco rotas com API real e health. As seis restantes cobrem navegação, filtros, carregamento, vazio, erro/retry, serviço HTTP de leitura GET, viewport móvel, abas, 404, quatro KPIs/gráficos e detalhe/status de PIAPS. O erro 500 é interceptado exclusivamente em teste. Não houve regressão identificada nos cenários aprovados. Os tempos informados são duração da suíte, não benchmark nem comparação de desempenho entre ambientes.
+
+No Windows, a primeira execução apresentou uma falha intermitente. O Tech Lead relatou possível sobrecarga do computador; a hipótese não foi comprovada. A investigação foi dispensada e nenhuma alteração de código, testes ou timeouts foi autorizada. A execução posterior foi aprovada. Não foram disponibilizados logs brutos, detalhes de hardware, capturas Windows ou configuração exata do navegador; não se atribuem ao Windows os artefatos Cloud.
+
+### Integração e construção
+
+Fluxo: navegador → frontend Angular servido por Node (porta publicada 4200) → proxy HTTP na rede Docker → API .NET 10 (3300) → PostgreSQL (5432 interno; 55432 publicado no ambiente padrão). O Compose do frontend utiliza a mesma rede externa da API e do banco. A integração definitiva não depende de API executando no host.
+
+- Cloud, volume novo e bootstrap dos dados e oito índices: [log do banco](../npm-global/clean-db.log), [validação do PostgreSQL](../homologacao-pr12/postgres-validacao.txt), [documentação do banco](../../../../integracao/database/README.md).
+- Cloud, instalação e construção limpas: [npm ci](../npm-global/clean-host-ci.log), [build API](../npm-global/clean-backend-build.log), [build do runtime](../runtime-seguro/docker-build.log).
+- Cloud, contêineres simultâneos na rede isolada: [serviços e health final](servicos.txt), [health do candidato](../runtime-cobertura/health.json). O health retorna o identificador legado por compatibilidade de contrato; a API executada é .NET 10.
+- Windows: três contêineres integrados e cinco telas validadas visualmente, conforme [relato do Tech Lead](https://github.com/oswaldotelecom/CR-Digital/issues/4#issuecomment-7409448839). Auditoria npm reportada com zero ocorrências nas dependências auditadas; não há JSON local disponibilizado e não se presume escopo além do relatado.
+
+A documentação de execução tem como fonte única o [README frontend](../../../../../frontend/README.md#integração-via-docker-compose), com instruções Linux/macOS/WSL e Windows PowerShell, instalação e testes opcionais. Para o histórico de integração e evidências brutas, consultar [índice TO-BE](../README.md). Para apresentação objetiva aos recrutadores, consultar [resumo técnico](RESUMO-TECNICO.md).
 
 ## Checklist e recomendação
 
@@ -70,4 +91,4 @@ Abra http://localhost:4200. No Windows, utilize scripts/carga.ps1. O bootstrap o
 - [x] Documentação, execução reproduzível e evidências consolidadas.
 - [x] Candidato preparado para PR #12, sem merge nem encerramento da issue.
 
-**Recomendação:** encaminhar a versão candidata para revisão da Clarinha e homologação final do Tech Lead no escopo do desafio, com os riscos residuais acima registrados. Não recomendar como imagem certificada livre de vulnerabilidades. Aguardar autorização expressa para merge.
+**Recomendação:** encaminhar a versão homologada localmente para revisão da Clarinha e homologação final do Tech Lead após a conclusão das atividades de Cleitinho e Serjão no escopo do desafio, com os riscos residuais acima registrados. Não recomendar como imagem certificada livre de vulnerabilidades. Aguardar autorização expressa para merge.
