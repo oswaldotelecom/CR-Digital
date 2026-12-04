@@ -1,0 +1,8 @@
+  CrDigital.Api -> /workspace/CR-Digital/backend/CrDigital.Api/bin/Release/net10.0/CrDigital.Api.dll
+  CrDigital.Tests -> /workspace/CR-Digital/backend/CrDigital.Tests/bin/Release/net10.0/CrDigital.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.57

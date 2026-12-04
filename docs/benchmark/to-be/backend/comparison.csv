@@ -1,0 +1,7 @@
+route,as_is_success,to_be_success,as_is_requests,to_be_requests,p50_ms_as_is,p50_ms_to_be,p50_ms_reduction_pct,p95_ms_as_is,p95_ms_to_be,p95_ms_reduction_pct,sql_median_as_is,sql_median_to_be,sql_median_reduction_pct,api_cpu_seconds_as_is,api_cpu_seconds_to_be,api_cpu_seconds_reduction_pct,api_cpu_core_pct_as_is,api_cpu_core_pct_to_be,api_cpu_core_pct_reduction_pct,api_rss_peak_mib_as_is,api_rss_peak_mib_to_be,api_rss_peak_mib_reduction_pct,requests_per_s_as_is,requests_per_s_to_be,requests_per_s_reduction_pct
+health,30,30,30,30,8.234,1.182,85.64,11.865,4.519,61.91,1.0,1.0,0.0,0.12,0.05,58.33,46.65,105.56,-126.28,44.3,60.17,-35.82,116.614,633.385,-443.15
+reunioes,30,30,30,30,491.599,7.43,98.49,566.868,8.6,98.48,61.0,1.0,98.36,5.77,0.06,98.96,38.18,24.74,35.2,125.3,62.05,50.48,1.985,123.69,-6131.23
+dashboard,30,30,30,30,808.953,12.75,98.42,939.505,21.72,97.69,96.0,3.0,96.88,7.29,0.2,97.26,29.14,45.65,-56.66,193.06,65.92,65.86,1.199,68.474,-5610.93
+piaps,30,30,30,30,413.873,6.281,98.48,908.233,17.1,98.12,45.0,1.0,97.78,3.76,0.12,96.81,25.03,49.54,-97.92,193.19,66.55,65.55,1.997,123.846,-6101.6
+escalonamentos,30,30,30,30,159.926,2.391,98.5,221.795,2.671,98.8,20.0,1.0,95.0,1.48,0.05,96.62,29.2,64.59,-121.2,193.31,66.55,65.57,5.92,387.561,-6446.64
+resumo,30,30,30,30,234.683,12.599,94.63,302.477,15.306,94.94,28.0,7.0,75.0,2.14,0.31,85.51,29.13,78.99,-171.16,195.69,67.8,65.35,4.083,76.445,-1772.28

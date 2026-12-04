@@ -1,0 +1,23 @@
+10.0: Pulling from dotnet/aspnet
+d201034a54c9: Pulling fs layer
+4f8df5c99b94: Pulling fs layer
+7e1537ca5a26: Pulling fs layer
+5e3ee7264013: Pulling fs layer
+3e2e7f3bc669: Pulling fs layer
+0906baaf687a: Pulling fs layer
+5e3ee7264013: Waiting
+3e2e7f3bc669: Waiting
+0906baaf687a: Waiting
+d201034a54c9: Retrying in 5 seconds
+4f8df5c99b94: Retrying in 5 seconds
+7e1537ca5a26: Retrying in 5 seconds
+d201034a54c9: Retrying in 4 seconds
+4f8df5c99b94: Retrying in 4 seconds
+7e1537ca5a26: Retrying in 4 seconds
+d201034a54c9: Retrying in 3 seconds
+4f8df5c99b94: Retrying in 3 seconds
+7e1537ca5a26: Retrying in 3 seconds
+d201034a54c9: Retrying in 2 seconds
+4f8df5c99b94: Retrying in 2 seconds
+7e1537ca5a26: Retrying in 2 seconds
+error pulling image configuration: download failed after attempts=6: Forbidden

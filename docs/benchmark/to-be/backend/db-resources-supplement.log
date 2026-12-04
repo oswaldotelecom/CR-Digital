@@ -1,0 +1,12 @@
+{'version': 'as-is', 'path': '/health', 'requests': 30, 'elapsed_s': 0.241893, 'db_cpu_s': 0.375808, 'db_mem_start_mib': 364.8, 'db_mem_end_mib': 367.76}
+{'version': 'as-is', 'path': '/api/reunioes', 'requests': 30, 'elapsed_s': 14.947848, 'db_cpu_s': 24.66927, 'db_mem_start_mib': 377.34, 'db_mem_end_mib': 449.86}
+{'version': 'as-is', 'path': '/api/dashboard/1', 'requests': 30, 'elapsed_s': 23.545191, 'db_cpu_s': 35.498294, 'db_mem_start_mib': 462.7, 'db_mem_end_mib': 519.89}
+{'version': 'as-is', 'path': '/api/piaps', 'requests': 30, 'elapsed_s': 11.836607, 'db_cpu_s': 17.340885, 'db_mem_start_mib': 520.14, 'db_mem_end_mib': 520.29}
+{'version': 'as-is', 'path': '/api/escalonamentos', 'requests': 30, 'elapsed_s': 4.602424, 'db_cpu_s': 6.948799, 'db_mem_start_mib': 520.32, 'db_mem_end_mib': 520.84}
+{'version': 'as-is', 'path': '/api/reunioes/1/resumo', 'requests': 30, 'elapsed_s': 6.645048, 'db_cpu_s': 10.087996, 'db_mem_start_mib': 522.01, 'db_mem_end_mib': 522.3}
+{'version': 'to-be', 'path': '/health', 'requests': 30, 'elapsed_s': 0.033464, 'db_cpu_s': 0.058676, 'db_mem_start_mib': 521.95, 'db_mem_end_mib': 522.0}
+{'version': 'to-be', 'path': '/api/reunioes', 'requests': 30, 'elapsed_s': 0.25314, 'db_cpu_s': 0.508056, 'db_mem_start_mib': 522.26, 'db_mem_end_mib': 526.2}
+{'version': 'to-be', 'path': '/api/dashboard/1', 'requests': 30, 'elapsed_s': 0.366616, 'db_cpu_s': 0.465583, 'db_mem_start_mib': 526.1, 'db_mem_end_mib': 526.31}
+{'version': 'to-be', 'path': '/api/piaps', 'requests': 30, 'elapsed_s': 0.170419, 'db_cpu_s': 0.275635, 'db_mem_start_mib': 526.27, 'db_mem_end_mib': 526.85}
+{'version': 'to-be', 'path': '/api/escalonamentos', 'requests': 30, 'elapsed_s': 0.088034, 'db_cpu_s': 0.211381, 'db_mem_start_mib': 526.8, 'db_mem_end_mib': 526.86}
+{'version': 'to-be', 'path': '/api/reunioes/1/resumo', 'requests': 30, 'elapsed_s': 0.35874, 'db_cpu_s': 0.548149, 'db_mem_start_mib': 526.88, 'db_mem_end_mib': 527.03}

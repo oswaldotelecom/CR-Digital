@@ -1,0 +1,2 @@
+utc,route_start,phase_start,route_end,phase_end,cpu,memory
+2026-12-04T06:37:47.828235+00:00,startup,setup,piaps,measure,136.31%,516MiB / 32GiB
