@@ -1,0 +1,9 @@
+# Optional override for managed HTTPS proxies. Only mounted during NuGet restore.
+services:
+  backend:
+    build:
+      secrets:
+        - proxy_ca
+secrets:
+  proxy_ca:
+    file: ${CR_BUILD_CA_FILE:?Informe o bundle CA confiável do ambiente}
